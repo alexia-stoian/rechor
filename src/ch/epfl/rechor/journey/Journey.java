@@ -58,7 +58,7 @@ public record Journey(List<Leg> legs) {
             }
         }
 
-        record Transport(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime, List<IntermediateStop> intermediateStops, Vehicle vehicle, String route, String destination) {
+        record Transport(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime, List<IntermediateStop> intermediateStops, Vehicle vehicle, String route, String destination) implements Leg {
             public Transport{
                 intermediateStops = List.copyOf(intermediateStops);
 
