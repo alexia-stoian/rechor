@@ -1,7 +1,5 @@
 package ch.epfl.rechor.journey;
 
-import ch.epfl.rechor.Preconditions;
-
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -9,21 +7,23 @@ import java.util.Objects;
 
 public record Journey(List<Leg> legs) {
     public Journey{
+        if (legs.isEmpty())
+            throw new IllegalArgumentException();
         legs = List.copyOf(legs);
 
-        for (int i = 1; i <= legs.size(); i++){
-            if (legs.get(i).equals(legs.get(i+1)))
+        for (int i = 1; i < legs.size(); i++){
+            if (legs.get(i-1).getClass() == legs.get(i).getClass())
                 throw new IllegalArgumentException();
-            if(legs.get(i+1).depTime().isBefore(legs.get(i).arrTime()))
-                throw new IllegalArgumentException();
-            if(legs.get(i+1).depStop() != legs.get(i).arrStop())
+            if(legs.get(i).depTime().isBefore(legs.get(i-1).arrTime()))
+                   throw new IllegalArgumentException();
+            if(legs.get(i).depStop() != legs.get(i-1).arrStop())
                 throw new IllegalArgumentException();
         }
     }
 
 
     public Stop depStop(){
-        return legs.getFirst().arrStop();
+        return legs.getFirst().depStop();
     }
     public Stop arrStop(){
         return legs.getLast().arrStop();
@@ -54,7 +54,8 @@ public record Journey(List<Leg> legs) {
         record IntermediateStop(Stop stop, LocalDateTime arrTime, LocalDateTime depTime) {
             public IntermediateStop{
                 Objects.requireNonNull(stop);
-                Preconditions.checkArgument(arrTime, depTime);
+                if(depTime.isBefore(arrTime))
+                    throw new IllegalArgumentException();
             }
         }
 
@@ -68,7 +69,8 @@ public record Journey(List<Leg> legs) {
                 Objects.requireNonNull(route);
                 Objects.requireNonNull(destination);
 
-                Preconditions.checkArgument(arrTime, depTime);
+                if(arrTime.isBefore(depTime))
+                    throw new IllegalArgumentException();
             }
         }
 
@@ -76,8 +78,8 @@ public record Journey(List<Leg> legs) {
             public Foot{
                 Objects.requireNonNull(depStop);
                 Objects.requireNonNull(arrStop);
-
-                Preconditions.checkArgument(arrTime, depTime);
+                if(arrTime.isBefore(depTime))
+                    throw new IllegalArgumentException();
             }
 
             public List<IntermediateStop> intermediateStops(){
