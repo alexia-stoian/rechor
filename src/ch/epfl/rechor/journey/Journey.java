@@ -41,7 +41,7 @@ public record Journey(List<Leg> legs) {
         return Duration.between(depTime(), arrTime());
     }
 
-    public interface Leg {
+    public sealed interface Leg {
         Stop depStop();
         LocalDateTime depTime();
         Stop arrStop();

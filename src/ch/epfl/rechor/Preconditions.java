@@ -19,7 +19,7 @@ public final class Preconditions {
 
     public static void checkArgument(LocalDateTime arrTime, LocalDateTime depTime)
     {
-        if(depTime.isBefore(arrTime))
+        if(arrTime.isBefore(depTime))
             throw new IllegalArgumentException();
     }
 }
