@@ -4,6 +4,7 @@
  * @author Alexia Teodora Stoian (400482)
  * @author Diana-Andreea Ionita (392170)
  */
+
 package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.Preconditions;

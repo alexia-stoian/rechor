@@ -1,0 +1,120 @@
+/**
+ * Manipulation of augmented optimization criteria
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
+package ch.epfl.rechor.journey;
+
+public class PackedCriteria {
+    /**
+     * Returns the long value resulting from packaging the given arrival time, number of changes, and "payload".
+     *
+     * @return the long value resulting from packaging the given arrival time, number of changes, and "payload"
+     * @throws IllegalArgumentException if the arrival time is invalid, or if the number of changes does not fit in 7 bits
+     */
+    public static long pack(int arrMins, int changes, int payload) {
+        if (arrMins >= 2880 || arrMins < -240) throw new IllegalArgumentException();
+        boolean changesFitsIn7Bits = (changes >> 7) == 0;
+        if (!changesFitsIn7Bits) throw new IllegalArgumentException();
+        return ((long) arrMins << 39) | ((long) changes << 32) | payload;
+    }
+
+    /**
+     * Returns true iff the given packaged criteria includes a departure time.
+     *
+     * @return true iff the given packaged criteria includes a departure time
+     */
+    public static boolean hasDepMins(long criteria) {
+        return ((criteria >>> 51) & 0xFFF) != 0;
+    }
+
+    /**
+     * Returns the start time (in minutes after midnight) of the given packed criteria.
+     *
+     * @return the start time (in minutes after midnight) of the given packed criteria
+     * @throws IllegalArgumentException if these criteria do not include a departure time
+     */
+    public static int depMins(long criteria) {
+        if (!hasDepMins(criteria)) throw new IllegalArgumentException();
+        return (int) (criteria >>> 51) & 0xFFF;
+    }
+
+    /**
+     * Returns the arrival time (in minutes after midnight) of the given packaged criteria.
+     *
+     * @return the arrival time (in minutes after midnight) of the given packaged criteria
+     */
+    public static int arrMins(long criteria) {
+        return (int) (criteria >> 39) & 0xFFF;
+    }
+
+    /**
+     * Returns the number of changes of the given packaged criteria.
+     *
+     * @return the number of changes of the given packaged criteria
+     */
+    public static int changes(long criteria) {
+        return (int) criteria & 0x7F;
+    }
+
+    /**
+     * Returns the “payload” associated with the given packaged criteria.
+     *
+     * @return the “payload” associated with the given packaged criteria
+     */
+    public static int payload(long criteria) {
+        return (int) criteria;
+    }
+
+    /**
+     * Returns true iff the first packed criteria dominate or are equal to the second.
+     *
+     * @return true iff the first packed criteria dominate or are equal to the second
+     * @throws IllegalArgumentException if one set of criteria has a departure time but the other does not
+     */
+    public static boolean dominatesOrIsEqual(long criteria1, long criteria2) {
+        if (!hasDepMins(criteria1) && hasDepMins(criteria2)) throw new IllegalArgumentException();
+        if (!hasDepMins(criteria2) && hasDepMins(criteria1)) throw new IllegalArgumentException();
+        return (depMins(criteria1) >= depMins(criteria2)) && (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
+    }
+
+    /**
+     * Returns packaged criteria identical to those given, but without departure time.
+     *
+     * @return packaged criteria identical to those given, but without departure time
+     */
+    public static long withoutDepMins(long criteria) {
+        return (~(0xFFFL << 51)) & criteria;
+    }
+
+    /**
+     * Returns the packaged criteria identical to those given, but with the given departure time.
+     *
+     * @return the packaged criteria identical to those given, but with the given departure time
+     */
+    public static long withDepMins(long criteria, int depMins1) {
+        long criteriaNew = withoutDepMins(criteria);
+        return criteriaNew | ((long) depMins1 << 51);
+    }
+
+    /**
+     * Returns the packaged criteria identical to those given, but with one more change.
+     *
+     * @return the packaged criteria identical to those given, but with one more change
+     */
+    public static long withAdditionalChange(long criteria) {
+        long criteriaNew = (~(0x7FL << 32)) & criteria;
+        return criteriaNew | ((long) (changes(criteria) + 1) << 32);
+    }
+
+    /**
+     * Returns the packaged criteria identical to the given ones, but with the given "payload".
+     *
+     * @return the packaged criteria identical to the given ones, but with the given "payload"
+     */
+    public static long withPayload(long criteria, int payload1) {
+        long criteriaNew = criteria & ~0xFFFFFFFFL;
+        return criteriaNew | (long) payload1;
+    }
+}
