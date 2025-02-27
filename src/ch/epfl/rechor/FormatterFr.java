@@ -19,7 +19,7 @@ import java.time.temporal.ChronoField;
 
 public final class FormatterFr {
     /**
-     * The represation of a duration as text
+     * The representation of a duration as text
      *
      * @param duration the duration of a journey or of a stage
      * @return the textual representation of the duration
@@ -33,7 +33,7 @@ public final class FormatterFr {
     }
 
     /**
-     * The represation of a time as text (hour and minutes)
+     * The representation of a time as text (hour and minutes)
      *
      * @param dateTime the time
      * @return the textual representation of the time
@@ -52,7 +52,7 @@ public final class FormatterFr {
     }
 
     /**
-     * The represation of a stop as text (the platform or railway track)
+     * The representation of a stop as text (the platform or railway track)
      *
      * @param stop the stop of a stage
      * @return the textual representation of the stop or an empty string if the stop is a station or if its track/platform name is empty.
@@ -74,7 +74,7 @@ public final class FormatterFr {
     }
 
     /**
-     * The represation of a walking stage as text ( transfer or walking journey and the time)
+     * The representation of a walking stage as text ( transfer or walking journey and the time)
      *
      * @param footLeg the walking stage
      * @return the textual representation of the walking stage.
@@ -91,7 +91,7 @@ public final class FormatterFr {
     }
 
     /**
-     * The represation of a stage as text (the departure time, the station of departure,
+     * The representation of a stage as text (the departure time, the station of departure,
      * the platform (if it exists), the arrival time, the station of arrival,
      * the time of arrival, the platform( if it exists) )
      *

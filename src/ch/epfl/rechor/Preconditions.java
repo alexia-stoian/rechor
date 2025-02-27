@@ -5,13 +5,6 @@
  * @author Diana-Andreea Ionita (392170)
  */
 
-/**
- * Preconditions needed
- *
- * @author Alexia Teodora Stoian (400482)
- * @author Diana-Andreea Ionita (392170)
- */
-
 package ch.epfl.rechor;
 
 import java.time.LocalDateTime;
