@@ -1,6 +1,12 @@
+/**
+ * Represents an event builder in iCalendar format
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
+
 package ch.epfl.rechor;
 
-import javax.print.DocFlavor;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -18,44 +24,49 @@ public final class IcalBuilder {
         while (givenText.length() > MAX_LENGTH) {
             formatedLine.append(givenText, 0, MAX_LENGTH);
             formatedLine.append(CRLF);
-            givenText= givenText.subSequence(MAX_LENGTH, givenText.length()).toString();//            line = line.replace(MAX_LENGTH,  line.length(),"");
+            givenText = givenText.subSequence(MAX_LENGTH, givenText.length()).toString();
         }
         formatedLine.append(givenText).append(CRLF);
         return formatedLine;
     }
-    private StringBuilder formatLineDescription(StringBuilder lines)
-    {
-        StringBuilder formatedText=new StringBuilder();
-        String[] givenText=lines.toString().split("\n");
 
-        for(String line:givenText)
-        {
-            if(line.length()<MAX_LENGTH)
-            {
+    private StringBuilder formatLineDescription(StringBuilder lines) {
+        StringBuilder formatedText = new StringBuilder();
+        String[] givenText = lines.toString().split("\n");
+
+        for (String line : givenText) {
+            if (line.length() < MAX_LENGTH) {
                 formatedText.append(line).append(CRLF).append(" ");
-            }
-            else
-            {
-                int start=0;
-                while(start<line.length())
-                {
-                    int end= start+MAX_LENGTH<line.length() ? start+MAX_LENGTH:line.length();
-                    formatedText.append(line.substring(start,end)).append(CRLF).append(" ");
-                    start=end;
+            } else {
+                int start = 0;
+                while (start < line.length()) {
+                    int end = start + MAX_LENGTH < line.length() ? start + MAX_LENGTH : line.length();
+                    formatedText.append(line, start, end).append(CRLF).append(" ");
+                    start = end;
                 }
             }
         }
-        return new StringBuilder( formatedText.substring(0,formatedText.length()-1));
+        return new StringBuilder(formatedText.substring(0, formatedText.length() - 1));
     }
 
+    /**
+     * Returns the adding to the event being constructed a line with the given name and value, in the iCalendar format.
+     *
+     * @return the adding to the event being constructed a line with the given name and value, in the iCalendar format
+     */
     public IcalBuilder add(Name name, String value) {
         StringBuilder current = new StringBuilder();
         current.append(name).append(":").append(value);
-       if(name== Name.DESCRIPTION) events.append(formatLineDescription(current));
-       else events.append(formatLine(current));
+        if (name == Name.DESCRIPTION) events.append(formatLineDescription(current));
+        else events.append(formatLine(current));
         return this;
     }
 
+    /**
+     * Returns the adding to the event being constructed a line whose name is the given one and whose value is the textual representation of the given date/time.
+     *
+     * @return the adding to the event being constructed a line whose name is the given one and whose value is the textual representation of the given date/time.
+     */
     public IcalBuilder add(Name name, LocalDateTime dateTime) {
         StringBuilder current = new StringBuilder();
         current.append(name).append(":").append(dateTime.format(dateTimeFormatter));
@@ -63,6 +74,11 @@ public final class IcalBuilder {
         return this;
     }
 
+    /**
+     * Returns the start of a component by adding a line whose name is BEGIN and whose value is the name of the given component.
+     *
+     * @return the start of a component by adding a line whose name is BEGIN and whose value is the name of the given component
+     */
     public IcalBuilder begin(Component component) {
         StringBuilder current = new StringBuilder();
         components.add(component);
@@ -72,6 +88,12 @@ public final class IcalBuilder {
 
     }
 
+    /**
+     * Returns the end of the last component that was previously started by begin but not yet completed by a previous end call.
+     *
+     * @return the end of the last component that was previously started by begin but not yet completed by a previous end call
+     * @throws IllegalArgumentException if there is none
+     */
     public IcalBuilder end() {
 
         if (components.isEmpty()) {
@@ -85,6 +107,12 @@ public final class IcalBuilder {
         return this;
     }
 
+    /**
+     * Returns the iCalendar format string representing the event being constructed.
+     *
+     * @return the iCalendar format string representing the event being constructed
+     * @throws IllegalArgumentException if a component that was started by a call to begin has not, at this point, been ended by a call to end
+     */
     public String build() {
 
         if (!components.isEmpty()) {

@@ -1,3 +1,10 @@
+/**
+ * The journey is represented in iCalendar format
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
+
 package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.FormatterFr;
@@ -10,11 +17,16 @@ import java.util.UUID;
 
 
 public final class JourneyIcalConverter {
+    /**
+     * Returns a string in iCalendar format representing the event that corresponds to the given journey.
+     *
+     * @return a string in iCalendar format representing the event that corresponds to the given journey
+     */
     public static String toIcalendar(Journey journey)
     {
         StringBuilder description=new StringBuilder();
         description.append(journey.depStop()).append(" → ").append(journey.arrStop());
-        StringJoiner lf=new StringJoiner("\n");
+        StringJoiner lf = new StringJoiner("\n");
         UUID uid=UUID.randomUUID();
         LocalDateTime currentTime=LocalDateTime.now();
         DateTimeFormatter dateTimeFormatter=DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss");
