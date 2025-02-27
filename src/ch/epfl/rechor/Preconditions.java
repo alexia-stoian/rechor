@@ -43,15 +43,5 @@ public final class Preconditions {
     public static void checkArgument(LocalDateTime arrTime, LocalDateTime depTime) {
         if (arrTime.isBefore(depTime)) throw new IllegalArgumentException();
     }
-    public static void checkArgument(LocalDateTime arrTime, LocalDateTime depTime)
-    {
-        if(arrTime.isBefore(depTime))
-            throw new IllegalArgumentException();
-    }
-    public static void checkArgument(LocalDateTime arrTime, LocalDateTime depTime)
-    {
-        if(arrTime.isBefore(depTime))
-            throw new IllegalArgumentException();
-    }
 
 }
