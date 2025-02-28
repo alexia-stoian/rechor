@@ -17,7 +17,10 @@ public final class IcalBuilder {
     private static final DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss");
     private final ArrayList<Component> components = new ArrayList<>();
     private final StringBuilder events = new StringBuilder();
-
+    /**
+     * Returns the correct formated string adding new lines where needed
+     *
+     * @return the */
     private StringBuilder formatLine(StringBuilder line) {
         StringBuilder formatedLine = new StringBuilder();
         String givenText = line.toString();
