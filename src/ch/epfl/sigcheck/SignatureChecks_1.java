@@ -16,11 +16,9 @@ final class SignatureChecks_1 {
         v02 = ch.epfl.rechor.FormatterFr.formatRouteDestination(v03);
         v02 = ch.epfl.rechor.FormatterFr.formatTime(v06);
     }
-
     void checkPreconditions() {
         ch.epfl.rechor.Preconditions.checkArgument(v07);
     }
-
     void checkJourney() {
         v09 = (java.lang.Record) v08;
         v08 = new ch.epfl.rechor.journey.Journey(v10);

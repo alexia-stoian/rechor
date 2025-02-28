@@ -55,7 +55,7 @@ public class PackedCriteria {
      * @return the number of changes of the given packaged criteria
      */
     public static int changes(long criteria) {
-        return (int) criteria & 0x7F;
+        return (int) (criteria>>32) & 0x7F;
     }
 
     /**
@@ -76,7 +76,10 @@ public class PackedCriteria {
     public static boolean dominatesOrIsEqual(long criteria1, long criteria2) {
         if (!hasDepMins(criteria1) && hasDepMins(criteria2)) throw new IllegalArgumentException();
         if (!hasDepMins(criteria2) && hasDepMins(criteria1)) throw new IllegalArgumentException();
-        return (depMins(criteria1) >= depMins(criteria2)) && (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
+        if (!hasDepMins(criteria1) && !hasDepMins(criteria2))
+        {
+            return  (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));}
+        return (depMins(criteria1) <= depMins(criteria2)) && (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
     }
 
     /**

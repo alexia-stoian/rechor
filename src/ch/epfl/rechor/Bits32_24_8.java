@@ -19,7 +19,7 @@ public class Bits32_24_8 {
         if (!bits24FitsIn24Bits) throw new IllegalArgumentException();
         boolean bits8FitsIn8Bits = (bits8 >> 8) == 0;
         if (!bits8FitsIn8Bits) throw new IllegalArgumentException();
-        return (bits24 << 8) | bits8;
+        return ((bits24 << 8) | bits8);
     }
 
     /**

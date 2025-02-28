@@ -15,9 +15,9 @@ public class PackedRange {
      *           if this interval cannot be packed
      */
     public static int pack(int startInclusive, int endExclusive){
-        if ( startInclusive < 0 || startInclusive > (2^24) )
+        if ( startInclusive < 0 || startInclusive >> 24 != 0 )
             throw new IllegalArgumentException();
-        if ((endExclusive - startInclusive) < 256)
+        if ((endExclusive - startInclusive) >> 8 != 0)
             throw new IllegalArgumentException();
         return Bits32_24_8.pack(startInclusive, (endExclusive - startInclusive));
     }

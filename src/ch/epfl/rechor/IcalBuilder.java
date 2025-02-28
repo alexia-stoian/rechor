@@ -18,18 +18,11 @@ public final class IcalBuilder {
     private final ArrayList<Component> components = new ArrayList<>();
     private final StringBuilder events = new StringBuilder();
 
-    private StringBuilder formatLine(StringBuilder line) {
-        StringBuilder formatedLine = new StringBuilder();
-        String givenText = line.toString();
-        while (givenText.length() > MAX_LENGTH) {
-            formatedLine.append(givenText, 0, MAX_LENGTH);
-            formatedLine.append(CRLF);
-            givenText = givenText.subSequence(MAX_LENGTH, givenText.length()).toString();
-        }
-        formatedLine.append(givenText).append(CRLF);
-        return formatedLine;
-    }
-
+    /**
+     * Returns the correctly formated StringBuilder adding new lines where needed, and a space before every new line, specific to the description
+     *
+     * @return the StringBuilder that contains new lines
+     */
     private StringBuilder formatLineDescription(StringBuilder lines) {
         StringBuilder formatedText = new StringBuilder();
         String[] givenText = lines.toString().split("\n");
@@ -57,8 +50,7 @@ public final class IcalBuilder {
     public IcalBuilder add(Name name, String value) {
         StringBuilder current = new StringBuilder();
         current.append(name).append(":").append(value);
-        if (name == Name.DESCRIPTION) events.append(formatLineDescription(current));
-        else events.append(formatLine(current));
+       events.append(formatLineDescription(current));
         return this;
     }
 
@@ -70,7 +62,7 @@ public final class IcalBuilder {
     public IcalBuilder add(Name name, LocalDateTime dateTime) {
         StringBuilder current = new StringBuilder();
         current.append(name).append(":").append(dateTime.format(dateTimeFormatter));
-        events.append(formatLine(current));
+        events.append(formatLineDescription(current));
         return this;
     }
 
@@ -83,7 +75,7 @@ public final class IcalBuilder {
         StringBuilder current = new StringBuilder();
         components.add(component);
         current.append("BEGIN:").append(component);
-        events.append(formatLine(current));
+        events.append(formatLineDescription(current));
         return this;
 
     }
@@ -101,7 +93,7 @@ public final class IcalBuilder {
         } else {
             StringBuilder current = new StringBuilder();
             current.append("END:").append(components.getLast().name());
-            events.append(formatLine(current));
+            events.append(formatLineDescription(current));
             components.removeLast();
         }
         return this;
