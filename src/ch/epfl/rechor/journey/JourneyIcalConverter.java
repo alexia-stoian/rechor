@@ -50,8 +50,6 @@ public final class JourneyIcalConverter {
                 .add(IcalBuilder.Name.DTEND, journey.arrTime())
                 .add(IcalBuilder.Name.SUMMARY, journey.depStop()+" → "+journey.arrStop())
                 .add(IcalBuilder.Name.DESCRIPTION,description.toString());
-
-
         return builder.build();
 
     }
