@@ -180,7 +180,6 @@ class PackedCriteriaTest {
         for (int i = 0; i < 100; i += 1) {
             var newPayload = rng.nextInt();
             t = PackedCriteria.withPayload(t, newPayload);
-            System.out.println(depMins + " "+t);
             assertEquals(depMins, PackedCriteria.depMins(t));
            assertEquals(arrMins, PackedCriteria.arrMins(t));
            assertEquals(changes, PackedCriteria.changes(t));

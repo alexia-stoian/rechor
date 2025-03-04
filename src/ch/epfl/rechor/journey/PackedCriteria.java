@@ -6,8 +6,6 @@
  */
 package ch.epfl.rechor.journey;
 
-import jdk.jfr.Unsigned;
-
 public class PackedCriteria {
     /**
      * Returns the long value resulting from packaging the given arrival time, number of changes, and "payload".
@@ -22,8 +20,7 @@ public class PackedCriteria {
         if (arrMins >= 2880 || arrMins < -240) throw new IllegalArgumentException();
         boolean changesFitsIn7Bits = (changes >> 7) == 0;
         if (!changesFitsIn7Bits) throw new IllegalArgumentException();
-        arrMins = arrMins + 240;
-        return  ((long) (arrMins & 0xFFF) << 39) | ((long) (changes & 0x7F) << 32) | (payload & 0xFFFFFFFFL);
+        return  ((long) ((arrMins + 240) & 0xFFF) << 39) | ((long) (changes & 0x7F) << 32) | (payload & 0xFFFFFFFFL);
     }
 
     /**
@@ -45,10 +42,7 @@ public class PackedCriteria {
      */
     public static int depMins(long criteria) {
         if (!hasDepMins(criteria)) throw new IllegalArgumentException();
-        int p  =(int) (criteria >>> 51) ;//& 0xFFF;//p=4095-ora
-        System.out.println(p);
-        //System.out.println("ora:" + p);
-        return (-p+4095);
+        return  4095 - ((int) (criteria >>> 51) & 0xFFF) - 240;
     }
 
     /**
@@ -58,8 +52,7 @@ public class PackedCriteria {
      * @return the arrival time (in minutes after midnight) of the given packaged criteria
      */
     public static int arrMins(long criteria) {
-        int p = (int) (criteria >> 39) & 0xFFF;
-        return p - 240;
+        return ((int) (criteria >> 39) & 0xFFF) - 240;
     }
 
     /**
@@ -96,7 +89,7 @@ public class PackedCriteria {
         if (!hasDepMins(criteria1) && !hasDepMins(criteria2)) {
             return (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
         }
-        return (depMins(criteria1) <= depMins(criteria2)) && (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
+        return (depMins(criteria1) >= depMins(criteria2)) && (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
     }
 
     /**
@@ -117,8 +110,7 @@ public class PackedCriteria {
      * @return the packaged criteria identical to those given, but with the given departure time
      */
     public static long withDepMins(long criteria, int depMins1) {
-        long criteriaNew = withoutDepMins(criteria);
-        return criteriaNew | ((long) (depMins1+ 240) << 51);
+        return withoutDepMins(criteria) | ((long) (4095 - depMins1 - 240) << 51);
     }
 
     /**
@@ -128,8 +120,7 @@ public class PackedCriteria {
      * @return the packaged criteria identical to those given, but with one more change
      */
     public static long withAdditionalChange(long criteria) {
-        long criteriaNew = (~(0x7FL << 32)) & criteria;
-        return criteriaNew | ((long) (changes(criteria) + 1) << 32);
+        return ((~(0x7FL << 32)) & criteria) | ((long) (changes(criteria) + 1) << 32);
     }
 
     /**
@@ -140,7 +131,6 @@ public class PackedCriteria {
      * @return the packaged criteria identical to the given ones, but with the given "payload"
      */
     public static long withPayload(long criteria, int payload1) {
-        long criteriaNew = criteria & ~0xFFFFFFFFL;
-        return criteriaNew | (long) payload1;
+        return (criteria >>> 32) << 32 | Integer.toUnsignedLong(payload1);
     }
 }

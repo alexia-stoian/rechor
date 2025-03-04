@@ -99,7 +99,7 @@ public interface TimeTable {
 //    default int stationId(int stopId) {
 //        if (isStationId(stopId))
 //            return stopId;
-//        return
+//        return stopId - stations().size();
 //    }
 
     /**
