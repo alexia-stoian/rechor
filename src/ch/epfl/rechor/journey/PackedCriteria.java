@@ -6,6 +6,8 @@
  */
 package ch.epfl.rechor.journey;
 
+import jdk.jfr.Unsigned;
+
 public class PackedCriteria {
     /**
      * Returns the long value resulting from packaging the given arrival time, number of changes, and "payload".
@@ -43,9 +45,10 @@ public class PackedCriteria {
      */
     public static int depMins(long criteria) {
         if (!hasDepMins(criteria)) throw new IllegalArgumentException();
-        //int p  =(int) (criteria >>> 51) & 0xFFF;
-        //return p-240;
-        return (int) (criteria >>> 51) & 0xFFF;
+        int p  =(int) (criteria >>> 51) ;//& 0xFFF;//p=4095-ora
+        System.out.println(p);
+        //System.out.println("ora:" + p);
+        return (-p+4095);
     }
 
     /**
@@ -93,7 +96,7 @@ public class PackedCriteria {
         if (!hasDepMins(criteria1) && !hasDepMins(criteria2)) {
             return (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
         }
-        return (depMins(criteria1) >= depMins(criteria2)) && (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
+        return (depMins(criteria1) <= depMins(criteria2)) && (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
     }
 
     /**
