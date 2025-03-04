@@ -21,6 +21,7 @@ public final class IcalBuilder {
     /**
      * Returns the correctly formated StringBuilder adding new lines where needed, and a space before every new line, specific to the description
      *
+     * @param lines the given lines
      * @return the StringBuilder that contains new lines
      */
     private StringBuilder formatLineDescription(StringBuilder lines) {
@@ -45,12 +46,14 @@ public final class IcalBuilder {
     /**
      * Returns the adding to the event being constructed a line with the given name and value, in the iCalendar format.
      *
+     * @param name  the given name
+     * @param value the given value
      * @return the adding to the event being constructed a line with the given name and value, in the iCalendar format
      */
     public IcalBuilder add(Name name, String value) {
         StringBuilder current = new StringBuilder();
         current.append(name).append(":").append(value);
-       events.append(formatLineDescription(current));
+        events.append(formatLineDescription(current));
         return this;
     }
 
@@ -69,6 +72,7 @@ public final class IcalBuilder {
     /**
      * Returns the start of a component by adding a line whose name is BEGIN and whose value is the name of the given component.
      *
+     * @param component the given component
      * @return the start of a component by adding a line whose name is BEGIN and whose value is the name of the given component
      */
     public IcalBuilder begin(Component component) {

@@ -11,6 +11,8 @@ public class Bits32_24_8 {
     /**
      * Returns the 32-bit vector whose 24 most significant bits are bits24 and the 8 least significant bits are bits8.
      *
+     * @param bits24 24 given bits
+     * @param bits8  8 given bits
      * @return the 32-bit vector whose 24 most significant bits are bits24 and the 8 least significant bits are bits8
      * @throws IllegalArgumentException if either value requires more bits than it should
      */
@@ -25,6 +27,7 @@ public class Bits32_24_8 {
     /**
      * Returns the 24 most significant bits of the given 32-bit vector.
      *
+     * @param bits32 32 given bits
      * @return the 24 most significant bits of the given 32-bit vector
      */
     public static int unpack24(int bits32) {
@@ -34,6 +37,7 @@ public class Bits32_24_8 {
     /**
      * Returns the 8 least significant bits of the 32-bit vector give.
      *
+     * @param bits32 32 given bits
      * @return the 8 least significant bits of the 32-bit vector give
      */
     public static int unpack8(int bits32) {
