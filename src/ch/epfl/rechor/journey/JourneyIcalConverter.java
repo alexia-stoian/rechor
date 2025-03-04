@@ -25,21 +25,23 @@ public final class JourneyIcalConverter {
      */
     public static String toIcalendar(Journey journey) {
         StringBuilder description = new StringBuilder();
-        description.append(journey.depStop()).append(" → ").append(journey.arrStop());
-        StringJoiner lf = new StringJoiner("\n");
         UUID uid = UUID.randomUUID();
         LocalDateTime currentTime = LocalDateTime.now();
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss");
         IcalBuilder builder = new IcalBuilder();
         for (Journey.Leg leg : journey.legs()) {
-            switch (leg) {
-                case Journey.Leg.Foot f -> description.append(FormatterFr.formatLeg(f));
-                case Journey.Leg.Transport t -> description.append(FormatterFr.formatLeg(t));
+            if (leg.getClass() == Journey.Leg.Foot.class) {
+                description.append(FormatterFr.formatLeg((Journey.Leg.Foot) leg));
+            } else {
+                description.append(FormatterFr.formatLeg((Journey.Leg.Transport) leg));
             }
-            description.append("\n");
+            description.append("\\n");
         }
-        builder.begin(IcalBuilder.Component.VCALENDAR).add(IcalBuilder.Name.VERSION, "2.0").add(IcalBuilder.Name.PRODID, "ReCHor").begin(IcalBuilder.Component.VEVENT).add(IcalBuilder.Name.UID, uid.toString()).add(IcalBuilder.Name.DTSTAMP, currentTime.format(dateTimeFormatter)).add(IcalBuilder.Name.DTSTART, journey.depTime()).add(IcalBuilder.Name.DTEND, journey.arrTime()).add(IcalBuilder.Name.SUMMARY, journey.depStop() + " → " + journey.arrStop()).add(IcalBuilder.Name.DESCRIPTION, description.toString());
-        return builder.build();
+        description.deleteCharAt(description.length() - 1);
+        description.deleteCharAt(description.length() - 1);
+
+        builder.begin(IcalBuilder.Component.VCALENDAR).add(IcalBuilder.Name.VERSION, "2.0").add(IcalBuilder.Name.PRODID, "ReCHor").begin(IcalBuilder.Component.VEVENT).add(IcalBuilder.Name.UID, uid.toString()).add(IcalBuilder.Name.DTSTAMP, currentTime.format(dateTimeFormatter)).add(IcalBuilder.Name.DTSTART, journey.depTime()).add(IcalBuilder.Name.DTEND, journey.arrTime()).add(IcalBuilder.Name.SUMMARY, journey.depStop().name() + " → " + journey.arrStop().name()).add(IcalBuilder.Name.DESCRIPTION, description.toString()).end().end();
+        return (builder.build());
 
     }
 }

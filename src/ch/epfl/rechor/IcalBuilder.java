@@ -29,12 +29,12 @@ public final class IcalBuilder {
         String[] givenText = lines.toString().split("\n");
 
         for (String line : givenText) {
-            if (line.length() < MAX_LENGTH) {
+            if (line.length() <= MAX_LENGTH) {
                 formatedText.append(line).append(CRLF).append(" ");
             } else {
                 int start = 0;
                 while (start < line.length()) {
-                    int end = start + MAX_LENGTH < line.length() ? start + MAX_LENGTH : line.length();
+                    int end = (start + MAX_LENGTH-1) < line.length() ? (start + MAX_LENGTH-1) : line.length();
                     formatedText.append(line, start, end).append(CRLF).append(" ");
                     start = end;
                 }
