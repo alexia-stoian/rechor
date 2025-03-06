@@ -122,6 +122,8 @@ class PackedCriteriaTest {
         assertTrue(PackedCriteria.dominatesOrIsEqual(o1, u1));
         assertFalse(PackedCriteria.dominatesOrIsEqual(u1, o1));
 
+
+
         // 2. fewer changes
         var o2 = PackedCriteria.pack(9, 1, 1);
         var u2 = PackedCriteria.pack(9, 2, 2);
@@ -133,6 +135,23 @@ class PackedCriteriaTest {
         var u3 = PackedCriteria.withDepMins(o1, 199);
         assertTrue(PackedCriteria.dominatesOrIsEqual(o3, u3));
         assertFalse(PackedCriteria.dominatesOrIsEqual(u3, o3));
+
+        var o4 = PackedCriteria.pack(500, 2, 100);
+        var u4 = PackedCriteria.pack(400, 3, 200);
+        assertFalse(PackedCriteria.dominatesOrIsEqual(o4, u4));
+        assertFalse(PackedCriteria.dominatesOrIsEqual(u4, o4));
+
+        var o5 = PackedCriteria.pack(500, 2, 100);
+        var u5 = PackedCriteria.pack(450, 2, 100);
+        assertFalse(PackedCriteria.dominatesOrIsEqual(o5, u5));
+        assertTrue(PackedCriteria.dominatesOrIsEqual(u5, o5));
+
+        var o6 = PackedCriteria.pack(400, 3, 200);
+        var u6 = PackedCriteria.pack(450, 2, 100);
+        assertFalse(PackedCriteria.dominatesOrIsEqual(o6, u6));
+        assertFalse(PackedCriteria.dominatesOrIsEqual(u6, o6));
+
+
     }
 
     @Test
