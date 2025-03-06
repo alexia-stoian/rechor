@@ -77,7 +77,7 @@ public interface TimeTable {
      * @return true iff the given stop index is a station index (and not a track or platform index)
      */
     default boolean isStationId(int stopId) {
-        return stopId < stations().size();
+        return stopId <= stations().size();
     }
 
     /**
