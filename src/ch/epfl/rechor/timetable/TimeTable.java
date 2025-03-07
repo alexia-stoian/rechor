@@ -77,7 +77,7 @@ public interface TimeTable {
      * @return true iff the given stop index is a station index (and not a track or platform index)
      */
     default boolean isStationId(int stopId) {
-        return stopId < stations().size();
+        return stopId <= stations().size();
     }
 
     /**
@@ -87,7 +87,7 @@ public interface TimeTable {
      * @return true iff the given stop index is a track or platform index (and not a station index)
      */
     default boolean isPlatformId(int stopId) {
-        return stopId >= stations().size();
+        return stopId > stations().size();
     }
 
     /**
@@ -96,11 +96,11 @@ public interface TimeTable {
      * @param stopId the given station index
      * @return the station index of the given index stop (which may be the same if the stop in question is a station)
      */
-//    default int stationId(int stopId) {
-//        if (isStationId(stopId))
-//            return stopId;
-//        return stopId - stations().size();
-//    }
+    default int stationId(int stopId) {
+        if (isStationId(stopId))
+            return stopId;
+        return platforms().stationId(stopId);
+    }
 
     /**
      * Returns the track or platform name of the given index stop, or null if this stop is a station.
