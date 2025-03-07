@@ -183,7 +183,7 @@ public class MyParetoFrontTest {
         builder.add(0b00000000_00000000_0000000_00000010_00000000_00000000_00000000_00000000L);
         ParetoFront front = builder.build();
 
-        front.forEach(value -> System.out.println(value));
+       // front.forEach(value -> System.out.println(value));
     }
 
     @Test
