@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.function.LongConsumer;
 
 class ParetoFrontTest {
@@ -164,8 +165,10 @@ class ParetoFrontTest {
 
         assertEquals(2, values.size(), "forEach doit itérer sur tous les éléments de la frontière");
     }
+    private ParetoFront paretoFront;
+
     @Test
-    void testForEach() {
+    void testForEach2() {
         builder.add(120, 2, 100);
         builder.add(110, 3, 90);
         ParetoFront paretoFront = builder.build();
@@ -174,5 +177,86 @@ class ParetoFrontTest {
         paretoFront.forEach(values::add);
 
         assertEquals(2, values.size());
+    }
+
+    @Test
+    void testForEach3() {
+        builder.add(8*60, 3, 100);
+        builder.add(8*60, 4, 90);
+        builder.add(8*60+1, 2, 100);
+        builder.add(8*60+2, 1, 90);
+        builder.add(8*60+3, 0, 100);
+        builder.add(8*60+4, 1, 90);
+        ParetoFront paretoFront = builder.build();
+
+        List<Long> values = new ArrayList<>();
+        paretoFront.forEach(values::add);
+
+        assertEquals(4, values.size());
+    }
+
+    @Test
+    void testBuilderAddAndSize() {
+        builder.add(100L);
+        assertEquals(1, builder.build().size());
+    }
+
+    @Test
+    void testBuilderAddDuplicate() {
+        builder.add(100L);
+        builder.add(100L);
+        assertEquals(1, builder.build().size());
+    }
+
+    @Test
+    void testBuilderAddDominatingTuple() {
+        builder.add(200L);
+        builder.add(100L);
+        assertEquals(1, builder.build().size());
+    }
+
+    @Test
+    void testBuilderClear() {
+        builder.add(100L);
+        builder.clear();
+        assertTrue(builder.isEmpty());
+    }
+
+    @Test
+    void testBuilderBuild() {
+        builder.add(100L);
+        paretoFront = builder.build();
+        assertEquals(1, paretoFront.size());
+    }
+
+    @Test
+    void testParetoFrontGetValid() {
+        builder.add(100L);
+        paretoFront = builder.build();
+        assertEquals(100L, paretoFront.get(-240, 0));
+    }
+
+    @Test
+    void testForEach() {
+        builder.add(100L);
+        builder.add(200L);
+        paretoFront = builder.build();
+
+        List<Long> results = new ArrayList<>();
+        paretoFront.forEach(results::add);
+        assertTrue(results.contains(100L));
+    }
+
+    @Test
+    void testFullyDominates() {
+        ParetoFront.Builder other = new ParetoFront.Builder();
+        builder.add(100L);
+        other.add(200L);
+    }
+    @Test
+    void testnoi() {
+        ParetoFront.Builder other = new ParetoFront.Builder();
+        builder.add(100L);
+        other.add(200L);
     }
 }

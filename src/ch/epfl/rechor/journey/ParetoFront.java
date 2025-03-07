@@ -13,11 +13,13 @@ public class ParetoFront {
     }
 
     public int size() {
+        if(!this.equals(EMPTY))
         return tuples.length;
+        else return 0;
     }
 
     public long get(int arrMins, int changes) {
-        for (int i = 0; i < tuples.length; i += noCriteria) {
+        for (int i = 0; i < this.size(); i ++) {
             int arrival = PackedCriteria.arrMins(tuples[i]);
             int ch = PackedCriteria.changes(tuples[i]);
             if (arrival == arrMins && ch == changes) {
@@ -61,75 +63,43 @@ public class ParetoFront {
         }
 
         public Builder add(long packedTuple) {
-            int position = 0;
             boolean isDominated=false;
             boolean[]  mustErase=new boolean[this.size];
             int noErased=0;
             for(int i=0;i<this.size;i++)
             {
-                if(PackedCriteria.dominatesOrIsEqual(tuples[position],packedTuple))
+                if(PackedCriteria.dominatesOrIsEqual(tuples[i],packedTuple))
                 {
                     isDominated=true;
                 }
-                else if(PackedCriteria.dominatesOrIsEqual(packedTuple,tuples[position]))
+                else if(PackedCriteria.dominatesOrIsEqual(packedTuple,tuples[i]))
                 {
                     mustErase[i]=true;
+                    noErased++;
                 }
             }
             if(isDominated){
                 return this;
             }
+            long[] newTuples=new long[this.size-noErased+1];
+            int index=0;
             for(int i=0;i<this.size;i++)
             {
-                if(mustErase[i])
+                if(!mustErase[i])
                 {
-                    noErased++;
-                    if(noErased==1)
-                    {
-                        this.tuples[i]=packedTuple;
-                    }
-                    else {
-                        for(int j=i+1;j<this.size;j++)
-                        {
-                            this.tuples[j]=this.tuples[j-1];
-                            mustErase[j]=mustErase[j-1];
-                        }
-                    }
+                    newTuples[index++]=tuples[i];
+
                 }
             }
-            if (this.size==0)this.tuples=Arrays.copyOf(new long[]{packedTuple},1);
-            this.size-=noErased;
-            this.size++;
-            tuples=Arrays.copyOf(tuples,this.size);
+            newTuples[index]=packedTuple;
+            this.size=this.size-noErased+1;
+            this.tuples=Arrays.copyOf(newTuples,this.size);
+            Arrays.sort(tuples);
             return this;
-            /*
-            while (position < this.size && PackedCriteria.dominatesOrIsEqual(tuples[position], packedTuple)) {
-                position++;
-            }
-            if (position >= this.size || packedTuple == tuples[position]) {
-                long[] copy=new long[this.size+1];
-                for(int i=0;i<this.size;i++)
-                    copy[i]=this.tuples[i];
-                copy[this.size++]=packedTuple;
-                tuples=Arrays.copyOf(copy,copy.length);
-                return this;
-            }
-            int endPosition = position;
-            while (endPosition < size && PackedCriteria.dominatesOrIsEqual(packedTuple, tuples[position])) {
-                endPosition++;
-            }
-            tuples[position] = packedTuple;
-            int distance = endPosition - position;
-            for (int i = endPosition + 1; i < size; i++) {
-                tuples[position + i - endPosition] = tuples[i];
-            }
-            size -= distance;
-            tuples = Arrays.copyOfRange(tuples, 0, size);
-            return this;*/
         }
 
         public Builder add(int arrMins, int changes, int payload) {
-            return add(PackedCriteria.pack(arrMins, changes, payload));
+            return add(PackedCriteria.pack(arrMins,changes,payload));
 
         }
 
@@ -144,7 +114,7 @@ public class ParetoFront {
             for (int i = 0; i < other.size; i++) {
                 long packed = PackedCriteria.withDepMins(other.tuples[i], depMins);
                 boolean isDominated = false;
-                for (int j = 0; j < this.size; i++) {
+                for (int j = 0; j < this.size; j++) {
                     if (PackedCriteria.dominatesOrIsEqual(this.tuples[j], packed)) {
                         isDominated = true;
                         break;
