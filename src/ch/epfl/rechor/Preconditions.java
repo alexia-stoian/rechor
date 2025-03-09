@@ -7,6 +7,9 @@
 
 package ch.epfl.rechor;
 
+import ch.epfl.rechor.timetable.mapped.Structure;
+
+import java.nio.ByteBuffer;
 import java.time.LocalDateTime;
 
 public final class Preconditions {
@@ -43,5 +46,13 @@ public final class Preconditions {
     public static void checkArgument(LocalDateTime arrTime, LocalDateTime depTime) {
         if (arrTime.isBefore(depTime)) throw new IllegalArgumentException();
     }
+
+    public static void checkArgument(Structure structure, ByteBuffer buffer)
+    {
+        if(buffer.capacity()%structure.totalSize()!=0)
+            throw new IllegalArgumentException();
+
+    }
+
 
 }
