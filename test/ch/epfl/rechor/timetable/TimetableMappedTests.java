@@ -1,4 +1,4 @@
-package ch.epfl.rechor.timetable.mapped;
+package ch.epfl.rechor.timetable;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,7 +6,6 @@ import ch.epfl.rechor.timetable.mapped.*;
 import org.junit.jupiter.api.Test;
 import java.nio.ByteBuffer;
 import java.util.List;
-import java.util.Arrays;
 
 class TimetableMappedTests {
 
