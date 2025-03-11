@@ -41,7 +41,6 @@ public final class BufferedStationAliases implements StationAliases {
      */
     @Override
     public String alias(int id) {
-        if (id >= size() || id < 0) throw new IndexOutOfBoundsException();
         return stringTable.get(buffer.getU16(ALIAS_ID, id));
     }
 
@@ -54,7 +53,6 @@ public final class BufferedStationAliases implements StationAliases {
      */
     @Override
     public String stationName(int id) {
-        if (id >= size() || id < 0) throw new IndexOutOfBoundsException();
         return stringTable.get(buffer.getU16(STATION_NAME_ID, id));
     }
 

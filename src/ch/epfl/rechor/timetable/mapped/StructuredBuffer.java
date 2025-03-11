@@ -5,6 +5,7 @@ import ch.epfl.rechor.Preconditions;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 
+import static java.lang.reflect.Array.getShort;
 import static javax.swing.UIManager.getInt;
 
 public class StructuredBuffer {
@@ -26,11 +27,11 @@ public class StructuredBuffer {
         return Byte.toUnsignedInt(buffer.get(structure.offset(fieldIndex,elementIndex))); }
     public int getU16(int fieldIndex, int elementIndex)
     {
-        return Short.toUnsignedInt(buffer.get(structure.offset(fieldIndex,elementIndex)));
+        return Short.toUnsignedInt(buffer.getShort(structure.offset(fieldIndex,elementIndex)));
     }
     public int getS32(int fieldIndex, int elementIndex)
     {
-        return getInt(buffer.get(structure.offset(fieldIndex,elementIndex)));
+        return buffer.getInt(structure.offset(fieldIndex,elementIndex));
 
     }
 
