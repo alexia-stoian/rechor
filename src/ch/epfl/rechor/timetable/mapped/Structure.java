@@ -18,6 +18,8 @@ public class Structure {
      * @throws IllegalArgumentException if the fields are noy given in order
      */
     public Structure(Field... fields) {
+        offsets=new int[fields.length];
+
         int contor = 0;
         for (int i = 0; i < fields.length; i++) {
             if (fields[i].index() != i) throw new IllegalArgumentException();
@@ -65,7 +67,6 @@ public class Structure {
      * of the element with index elementIndex.
      */
     public int offset(int fieldIndex, int elementIndex) {
-        if (fieldIndex >= offsets.length) throw new IndexOutOfBoundsException();
         return elementIndex * totalSize + offsets[fieldIndex];
     }
 

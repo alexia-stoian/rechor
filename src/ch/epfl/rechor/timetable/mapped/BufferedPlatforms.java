@@ -39,7 +39,6 @@ public class BufferedPlatforms implements Platforms {
      */
     @Override
     public String name(int id) {
-        if (id >= size() || id < 0) throw new IndexOutOfBoundsException();
         return stringTable.get(buffer.getU16(NAME_ID, id));
     }
 
@@ -52,7 +51,6 @@ public class BufferedPlatforms implements Platforms {
      */
     @Override
     public int stationId(int id) {
-        if (id >= size() || id < 0) throw new IndexOutOfBoundsException();
         return buffer.getU16(STATION_ID, id);
     }
 
