@@ -43,8 +43,8 @@ public class BufferedRoutes implements Routes {
      */
     @Override
     public Vehicle vehicle(int id) {
-        Vehicle[] vehicle = Vehicle.values();
-        return vehicle[buffer.getU8(KIND, id)];
+        Vehicle[] vehicles = Vehicle.values();
+        return vehicles[buffer.getU8(KIND, id)];
     }
 
     /**
