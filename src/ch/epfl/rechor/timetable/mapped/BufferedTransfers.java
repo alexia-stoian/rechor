@@ -1,11 +1,11 @@
 package ch.epfl.rechor.timetable.mapped;
-
 import ch.epfl.rechor.PackedRange;
-import ch.epfl.rechor.journey.PackedCriteria;
 import ch.epfl.rechor.timetable.Transfers;
 
+import java.lang.reflect.Array;
 import java.nio.ByteBuffer;
-import java.util.Iterator;
+import java.util.Arrays;
+import java.util.NoSuchElementException;
 
 public class BufferedTransfers implements Transfers {
     private StructuredBuffer buffer;
@@ -26,20 +26,26 @@ public class BufferedTransfers implements Transfers {
             capacity=Math.max(capacity,this.buffer.getU16(ARR_STATION_ID,i));
         }
         int start=0;
-        range=new int[capacity];
-        for(int i=1;i<capacity;i++)
+       // int[] cop=new int[capacity+1];
+        range= new int[capacity+1];
+        for(int i=1;i<this.buffer.size();i++)
         {
-            if( this.buffer.getU16(ARR_STATION_ID,i)!=this.buffer.getU16(ARR_STATION_ID,i-1))
+            if( this.buffer.getU16(ARR_STATION_ID,  i)!=this.buffer.getU16(ARR_STATION_ID,i-1))
             {
                 range[this.buffer.getU16(ARR_STATION_ID,i)]=PackedRange.pack(start,i);
                 start=i;
             }
         }
-        range[this.buffer.getU16(ARR_STATION_ID,capacity)]=PackedRange.pack(start,capacity+1);
+
+     if(this.size()!=0)   range[this.buffer.getU16(ARR_STATION_ID,this.buffer.size()-1)]=PackedRange.pack(start,this.buffer.size());
 
     }
     @Override
     public int depStationId(int id) {
+
+        if(id<0||id>= buffer.size())
+            throw new IndexOutOfBoundsException();
+
         return buffer.getU16(DEP_STATION_ID,id);
     }
 
@@ -55,16 +61,22 @@ public class BufferedTransfers implements Transfers {
 /// exceptions
     @Override
     public int minutesBetween(int depStationId, int arrStationId) {
+
+        if(depStationId<0||depStationId>= range.length)
+            throw new IndexOutOfBoundsException();
+
+        if(arrStationId<0||arrStationId>= range.length)
+            throw new IndexOutOfBoundsException();
         int start= PackedRange.startInclusive(range[arrStationId]);
         int end=PackedRange.endExclusive(range[arrStationId]);
-        for(int i=start;i<=end;i++)
+        for(int i=start;i<end;i++)
         {
             if(this.buffer.getU16(DEP_STATION_ID,i)==depStationId)
             {
                 return this.buffer.getU8(TRANSFER_MINUTES,i);
             }
         }
-        return 0;
+        throw new NoSuchElementException();
     }
 
     @Override
