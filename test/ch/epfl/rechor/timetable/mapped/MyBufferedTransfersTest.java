@@ -18,7 +18,7 @@ class MyBufferedTransfersTest {
         for (int n = 0; n < 100; n++) {
             byte[] testBytes = new byte[5*n];
             ByteBuffer testBuffer = ByteBuffer.wrap(testBytes);
-            assertEquals(n, new BufferedTransfers(testBuffer).size());
+            assertEquals(n, (new BufferedTransfers(testBuffer)).size());
         }
     }
 
@@ -30,8 +30,8 @@ class MyBufferedTransfersTest {
 
         assertThrows(IndexOutOfBoundsException.class, () -> transfers.depStationId(-1));
         assertThrows(IndexOutOfBoundsException.class, () -> transfers.minutes(1));
-        assertThrows(IndexOutOfBoundsException.class, () -> transfers.arrivingAt(9999));
-        assertThrows(IndexOutOfBoundsException.class, () -> transfers.minutesBetween(1, 2));
+       assertThrows(IndexOutOfBoundsException.class, () -> transfers.arrivingAt(9999));
+        assertThrows(NoSuchElementException.class, () -> transfers.minutesBetween(1, 2));
     }
 
     // depStationId(), minutes() return expected values

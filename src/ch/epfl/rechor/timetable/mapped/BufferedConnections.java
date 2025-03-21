@@ -21,7 +21,7 @@ public class BufferedConnections implements Connections {
     Structure.Field structure1=new Structure.Field(DEP_MINUTES, Structure.FieldType.U16);
     Structure.Field structure2=new Structure.Field(ARR_STOP_ID, Structure.FieldType.U16);
     Structure.Field structure3=new Structure.Field(ARR_MINUTES, Structure.FieldType.U16);
-    Structure.Field structure4=new Structure.Field(TRIP_POS_ID, Structure.FieldType.U16);
+    Structure.Field structure4=new Structure.Field(TRIP_POS_ID, Structure.FieldType.S32);
 
     public BufferedConnections(ByteBuffer buffer, ByteBuffer succBuffer)
     {
