@@ -27,7 +27,7 @@ public class BufferedRoutes implements Routes {
      * @param stringTable the given string table
      * @param buffer      the given buffer
      */
-    BufferedRoutes(List<String> stringTable, ByteBuffer buffer) {
+   public BufferedRoutes(List<String> stringTable, ByteBuffer buffer) {
         this.stringTable = stringTable;
         Structure.Field field1 = new Structure.Field(NAME_ID, Structure.FieldType.U16);
         Structure.Field field2 = new Structure.Field(KIND, Structure.FieldType.U8);

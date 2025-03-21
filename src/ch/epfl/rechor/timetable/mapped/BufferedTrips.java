@@ -26,7 +26,7 @@ public class BufferedTrips implements Trips {
      * @param stringTable the given string table
      * @param buffer      the given buffer
      */
-    BufferedTrips(List<String> stringTable, ByteBuffer buffer) {
+   public BufferedTrips(List<String> stringTable, ByteBuffer buffer) {
         this.stringTable = stringTable;
         Structure.Field field1 = new Structure.Field(ROUTE_ID, Structure.FieldType.U16);
         Structure.Field field2 = new Structure.Field(DESTINATION_ID, Structure.FieldType.U16);
