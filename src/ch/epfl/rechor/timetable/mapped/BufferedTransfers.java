@@ -28,7 +28,8 @@ public class BufferedTransfers implements Transfers {
             capacity=Math.max(capacity,this.buffer.getU16(ARR_STATION_ID,i));
         }
         int start=0;
-     if(this.size()!=0)   range= new int[capacity+1];
+        if(this.size()!=0)
+            range= new int[capacity+1];
         if(this.size()!=0){
             range[this.buffer.getU16(ARR_STATION_ID,0)]=PackedRange.pack(0,1);
         }
@@ -44,13 +45,6 @@ public class BufferedTransfers implements Transfers {
         {
             range[this.buffer.getU16(ARR_STATION_ID,this.buffer.size()-1)]=PackedRange.pack(start,this.buffer.size());
         }
-//     if(this.size()!=0) {
-//         range[this.buffer.getU16(ARR_STATION_ID, this.buffer.size() - 1)] = PackedRange.pack(start, this.buffer.size());
-//     }
-//     if(this.size()==0)
-//     {
-//         range[this.buffer.getU16(ARR_STATION_ID,0)]=PackedRange.pack(0,1);
-//     }
     }
     @Override
     public int depStationId(int id) {
@@ -72,19 +66,18 @@ public class BufferedTransfers implements Transfers {
         if(this.size()==0)throw new IndexOutOfBoundsException();
         return range[stationId];
     }
-/// exceptions
     @Override
     public int minutesBetween(int depStationId, int arrStationId) {
+
         if(depStationId<0)
             throw new IndexOutOfBoundsException();
-
         if(arrStationId<0||arrStationId> capacity||this.size()==0)
             throw new IndexOutOfBoundsException();
         int start= PackedRange.startInclusive(range[arrStationId]);
         int end=PackedRange.endExclusive(range[arrStationId]);
         for(int i=start;i<end;i++)
         {
-            if(this.buffer.getU16(DEP_STATION_ID,i)==depStationId(depStationId))
+            if(this.buffer.getU16(DEP_STATION_ID,i)==depStationId)
             {
                 return this.buffer.getU8(TRANSFER_MINUTES,i);
             }

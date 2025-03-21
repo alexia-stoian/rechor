@@ -23,8 +23,8 @@ public final class BufferedStations implements Stations {
     /**
      * Constructs an instance providing access to the flattened data available in the array buffer, using the string
      * table stringTable to determine the value of the strings referenced by that data
-     * @param stringTable
-     * @param buffer
+     * @param stringTable the given string table
+     * @param buffer the given buffer
      */
     public BufferedStations(List<String> stringTable, ByteBuffer buffer)
     {
@@ -56,7 +56,7 @@ public final class BufferedStations implements Stations {
     /**
      * Returns the latitude, in degrees, of the station with the given index.
      * @param id the given index
-     * @return
+     * @return the latitude, in degrees, of the station with the given index
      */
     @Override
     public double latitude(int id) {
