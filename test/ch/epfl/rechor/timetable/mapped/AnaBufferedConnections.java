@@ -87,7 +87,7 @@ public class AnaBufferedConnections {
         assertEquals(1, connections.depStopId(1));
         assertEquals(550, connections.depMins(1));
         assertEquals(2, connections.arrStopId(1));
-        assertEquals(580, connections.depMins(1));
+        assertEquals(580, connections.arrMins(1));
         // Expected composite 25601 = (100 << 8) | 1
         assertEquals(1, connections.tripPos(1), "Connection 1 trip position should be 1");
         assertEquals(100, connections.tripId(1), "Connection 1 trip id should be 100");
@@ -99,7 +99,7 @@ public class AnaBufferedConnections {
         assertEquals(2, connections.depStopId(2));
         assertEquals(500, connections.depMins(2));
         assertEquals(3, connections.arrStopId(2));
-        assertEquals(530, connections.depMins(2));
+        assertEquals(530, connections.arrMins(2));
         // Expected composite 51200 = (200 << 8) | 0
         assertEquals(0, connections.tripPos(2), "Connection 2 trip position should be 0");
         assertEquals(200, connections.tripId(2), "Connection 2 trip id should be 200");

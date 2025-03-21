@@ -27,7 +27,6 @@ public class BufferedConnections implements Connections {
     {
     this.buffer=new StructuredBuffer(new Structure(structure0,structure1,structure2,structure3,structure4),buffer);
     this.succBuffer=succBuffer.asIntBuffer();
-    //new StructuredBuffer(new Structure(new Structure.Field(0, Structure.FieldType.S32)),succBuffer);
     }
 
     @Override
