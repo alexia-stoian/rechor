@@ -9,24 +9,24 @@ import static ch.epfl.rechor.Bits32_24_8.unpack24;
 import static ch.epfl.rechor.Bits32_24_8.unpack8;
 
 public class BufferedConnections implements Connections {
-   private static int	DEP_STOP_ID=0;
-    private static int DEP_MINUTES =1;
-   private static int ARR_STOP_ID=2;
-    private static int ARR_MINUTES =3;
-    private static int	TRIP_POS_ID =4;
+   private static final int	DEP_STOP_ID=0;
+    private static final int DEP_MINUTES =1;
+   private static final int ARR_STOP_ID=2;
+    private static final int ARR_MINUTES =3;
+    private static final int TRIP_POS_ID =4;
 
-    private StructuredBuffer buffer;
-    private IntBuffer succBuffer;
-    Structure.Field structure0=new Structure.Field(DEP_STOP_ID, Structure.FieldType.U16);
-    Structure.Field structure1=new Structure.Field(DEP_MINUTES, Structure.FieldType.U16);
-    Structure.Field structure2=new Structure.Field(ARR_STOP_ID, Structure.FieldType.U16);
-    Structure.Field structure3=new Structure.Field(ARR_MINUTES, Structure.FieldType.U16);
-    Structure.Field structure4=new Structure.Field(TRIP_POS_ID, Structure.FieldType.S32);
+    private final StructuredBuffer buffer;
+    private final IntBuffer succBuffer;
+    Structure.Field structure0 = new Structure.Field(DEP_STOP_ID, Structure.FieldType.U16);
+    Structure.Field structure1 = new Structure.Field(DEP_MINUTES, Structure.FieldType.U16);
+    Structure.Field structure2 = new Structure.Field(ARR_STOP_ID, Structure.FieldType.U16);
+    Structure.Field structure3 = new Structure.Field(ARR_MINUTES, Structure.FieldType.U16);
+    Structure.Field structure4 = new Structure.Field(TRIP_POS_ID, Structure.FieldType.S32);
 
     public BufferedConnections(ByteBuffer buffer, ByteBuffer succBuffer)
     {
-    this.buffer=new StructuredBuffer(new Structure(structure0,structure1,structure2,structure3,structure4),buffer);
-    this.succBuffer=succBuffer.asIntBuffer();
+    this.buffer = new StructuredBuffer(new Structure(structure0, structure1, structure2, structure3, structure4), buffer);
+    this.succBuffer = succBuffer.asIntBuffer();
     }
 
     @Override

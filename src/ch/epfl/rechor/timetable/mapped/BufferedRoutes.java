@@ -18,6 +18,9 @@ public class BufferedRoutes implements Routes {
     private final int NAME_ID = 0;
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
+    Structure.Field structure0 = new Structure.Field(NAME_ID, Structure.FieldType.U16);
+    Structure.Field structure1 = new Structure.Field(KIND, Structure.FieldType.U8);
+
 
     /**
      * Constructs an instance providing access to the flattened data available in the
@@ -29,9 +32,7 @@ public class BufferedRoutes implements Routes {
      */
    public BufferedRoutes(List<String> stringTable, ByteBuffer buffer) {
         this.stringTable = stringTable;
-        Structure.Field field1 = new Structure.Field(NAME_ID, Structure.FieldType.U16);
-        Structure.Field field2 = new Structure.Field(KIND, Structure.FieldType.U8);
-        this.buffer = new StructuredBuffer(new Structure(field1, field2), buffer);
+        this.buffer = new StructuredBuffer( new Structure( structure0, structure1), buffer);
     }
 
     /**

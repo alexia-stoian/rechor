@@ -9,16 +9,20 @@ package ch.epfl.rechor.timetable.mapped;
 import ch.epfl.rechor.timetable.Stations;
 
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
 import java.util.List;
 
 
 public final class BufferedStations implements Stations {
-    private List<String> stringTable;
-    private StructuredBuffer buffer;
+    private final List<String> stringTable;
+    private final StructuredBuffer buffer;
     private static final int STATION_NAME_ID = 0;
     private static final int LONGITUDE = 1;
     private static final int LATITUDE = 2;
+    Structure.Field structure0 = new Structure.Field(STATION_NAME_ID, Structure.FieldType.U16);
+    Structure.Field structure1 = new Structure.Field(LONGITUDE, Structure.FieldType.S32);
+    Structure.Field structure2 = new Structure.Field(LATITUDE,Structure.FieldType.S32);
+
+
 
     /**
      * Constructs an instance providing access to the flattened data available in the array buffer, using the string
@@ -29,10 +33,7 @@ public final class BufferedStations implements Stations {
     public BufferedStations(List<String> stringTable, ByteBuffer buffer)
     {
         this.stringTable=stringTable;
-
-        this.buffer = new StructuredBuffer(new Structure(new Structure.Field(STATION_NAME_ID, Structure.FieldType.U16),
-                new Structure.Field(LONGITUDE, Structure.FieldType.S32),new Structure.Field(LATITUDE,Structure.FieldType.S32)), buffer);
-
+        this.buffer = new StructuredBuffer(new Structure(structure0, structure1, structure2), buffer);
     }
 
     /**

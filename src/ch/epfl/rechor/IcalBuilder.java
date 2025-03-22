@@ -34,7 +34,7 @@ public final class IcalBuilder {
             } else {
                 int start = 0;
                 while (start < line.length()) {
-                    int end = (start + MAX_LENGTH-1) < line.length() ? (start + MAX_LENGTH-1) : line.length();
+                    int end = Math.min((start + MAX_LENGTH - 1), line.length());
                     formatedText.append(line, start, end).append(CRLF).append(" ");
                     start = end;
                 }

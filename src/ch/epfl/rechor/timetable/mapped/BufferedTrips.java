@@ -17,6 +17,8 @@ public class BufferedTrips implements Trips {
     private static final int DESTINATION_ID = 1;
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
+    Structure.Field structure0 = new Structure.Field(ROUTE_ID, Structure.FieldType.U16);
+    Structure.Field structure1 = new Structure.Field(DESTINATION_ID, Structure.FieldType.U16);
 
     /**
      * Constructs an instance providing access to the flattened data available in the
@@ -28,9 +30,7 @@ public class BufferedTrips implements Trips {
      */
    public BufferedTrips(List<String> stringTable, ByteBuffer buffer) {
         this.stringTable = stringTable;
-        Structure.Field field1 = new Structure.Field(ROUTE_ID, Structure.FieldType.U16);
-        Structure.Field field2 = new Structure.Field(DESTINATION_ID, Structure.FieldType.U16);
-        this.buffer = new StructuredBuffer(new Structure(field1, field2), buffer);
+        this.buffer = new StructuredBuffer(new Structure(structure0, structure1), buffer);
     }
 
     /**
