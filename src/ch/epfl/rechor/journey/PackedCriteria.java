@@ -42,7 +42,7 @@ public class PackedCriteria {
      */
     public static int depMins(long criteria) {
         if (!hasDepMins(criteria)) throw new IllegalArgumentException();
-        return  4095 - ((int) (criteria >>> 51) & 0xFFF) - 240;
+        return  3855 - ((int) (criteria >>> 51) & 0xFFF) ;
     }
 
     /**
@@ -86,9 +86,8 @@ public class PackedCriteria {
     public static boolean dominatesOrIsEqual(long criteria1, long criteria2) {
         if (!hasDepMins(criteria1) && hasDepMins(criteria2)) throw new IllegalArgumentException();
         if (!hasDepMins(criteria2) && hasDepMins(criteria1)) throw new IllegalArgumentException();
-        if (!hasDepMins(criteria1) && !hasDepMins(criteria2)) {
+        if (!hasDepMins(criteria1) && !hasDepMins(criteria2))
             return (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
-        }
         return (depMins(criteria1) >= depMins(criteria2)) && (arrMins(criteria1) <= arrMins(criteria2)) && (changes(criteria1) <= changes(criteria2));
     }
 
@@ -110,7 +109,7 @@ public class PackedCriteria {
      * @return the packaged criteria identical to those given, but with the given departure time
      */
     public static long withDepMins(long criteria, int depMins1) {
-        return withoutDepMins(criteria) | ((long) (4095 - depMins1 - 240) << 51);
+        return withoutDepMins(criteria) | ((long) (3855 - depMins1) << 51);
     }
 
     /**
