@@ -61,15 +61,6 @@ public interface TimeTable {
      */
     Connections connectionsFor(LocalDate date);
 
-
-
-
-
-
-
-
-
-
     /**
      * Returns true iff the given stop index is a station index (and not a track or platform index).
      *
