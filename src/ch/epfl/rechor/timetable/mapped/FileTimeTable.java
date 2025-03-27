@@ -1,3 +1,9 @@
+/**
+ * Represents a public transport schedule whose (flattened) data is stored in files
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
 package ch.epfl.rechor.timetable.mapped;
 
 import ch.epfl.rechor.timetable.*;
@@ -14,16 +20,26 @@ import java.util.List;
 
 import static java.nio.channels.FileChannel.MapMode.READ_ONLY;
 
-public record FileTimeTable (Path directory,
-                             List<String> stringTable,
-                             Stations stations,
-                             StationAliases stationAliases,
-                             Platforms platforms,
-                             Routes routes,
-                             Transfers transfers) implements TimeTable {
+/**
+ * @param directory      the path to the folder containing the time data files
+ * @param stringTable    the string table
+ * @param stations       the train stations
+ * @param stationAliases the alternative station names
+ * @param platforms      the tracks/platforms
+ * @param routes         the routes
+ * @param transfers      the transfers
+ */
+public record FileTimeTable(Path directory, List<String> stringTable, Stations stations, StationAliases stationAliases,
+                            Platforms platforms, Routes routes, Transfers transfers) implements TimeTable {
 
-
-    public static TimeTable in(Path directory) throws IOException{
+    /**
+     * Returns a new instance of FileTimeTable whose flattened data was obtained from the files in the folder whose path is given.
+     *
+     * @param directory the folder whose path is given
+     * @return a new instance of FileTimeTable whose flattened data was obtained from the files in the folder whose path is given
+     * @throws IOException if there is an input/output error
+     */
+    public static TimeTable in(Path directory) throws IOException {
         Path strings = directory.resolve("string.txt");
         List<String> stringTable = List.copyOf(Files.readAllLines(strings, StandardCharsets.ISO_8859_1));
 
@@ -45,32 +61,62 @@ public record FileTimeTable (Path directory,
         return new FileTimeTable(strings, stringTable, stations, stationAliases, platforms, routes, transfers);
     }
 
-
+    /**
+     * Returns the indexed stations of the timetable.
+     *
+     * @return the indexed stations of the timetable
+     */
     @Override
     public Stations stations() {
         return stations;
     }
 
+    /**
+     * Returns the alternative indexed names of stations of the timetable.
+     *
+     * @return the alternative indexed names of stations of the timetable
+     */
     @Override
     public StationAliases stationAliases() {
         return stationAliases;
     }
 
+    /**
+     * Returns the indexed tracks/platforms of the timetable.
+     *
+     * @return the indexed tracks/platforms of the timetable
+     */
     @Override
     public Platforms platforms() {
         return platforms;
     }
 
+    /**
+     * Returns the indexed routes of the schedule.
+     *
+     * @return the indexed routes of the schedule
+     */
     @Override
     public Routes routes() {
         return routes;
     }
 
+    /**
+     * Returns the indexed transfers of the timetable.
+     *
+     * @return the indexed transfers of the timetable
+     */
     @Override
     public Transfers transfers() {
         return transfers;
     }
 
+    /**
+     * Returns the indexed trips of the active timetable on the given day.
+     *
+     * @param date the given day
+     * @return the indexed trips of the active timetable on the given day
+     */
     @Override
     public Trips tripsFor(LocalDate date) {
         try {
@@ -82,6 +128,12 @@ public record FileTimeTable (Path directory,
         }
     }
 
+    /**
+     * Returns the indexed connections of the active timetable on the given day.
+     *
+     * @param date the given day
+     * @return the indexed connections of the active timetable on the given day
+     */
     @Override
     public Connections connectionsFor(LocalDate date) {
         try {
