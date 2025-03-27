@@ -12,7 +12,6 @@ import ch.epfl.rechor.IcalBuilder;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.StringJoiner;
 import java.util.UUID;
 
 

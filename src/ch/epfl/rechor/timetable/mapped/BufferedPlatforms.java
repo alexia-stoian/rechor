@@ -16,6 +16,8 @@ public class BufferedPlatforms implements Platforms {
     private static final int STATION_ID = 1;
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
+    Structure.Field structure0 = new Structure.Field(NAME_ID, Structure.FieldType.U16);
+    Structure.Field structure1 = new Structure.Field(STATION_ID, Structure.FieldType.U16);
 
     /**
      * Constructs an instance providing access to the flattened data available in the
@@ -26,7 +28,7 @@ public class BufferedPlatforms implements Platforms {
      * @param buffer      the given buffer
      */
     public BufferedPlatforms(List<String> stringTable, ByteBuffer buffer) {
-        this.buffer = new StructuredBuffer(new Structure(new Structure.Field(NAME_ID, Structure.FieldType.U16), new Structure.Field(STATION_ID, Structure.FieldType.U16)), buffer);
+        this.buffer = new StructuredBuffer(new Structure(structure0, structure1), buffer);
         this.stringTable = stringTable;
     }
 

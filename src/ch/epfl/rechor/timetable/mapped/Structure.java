@@ -9,7 +9,7 @@ package ch.epfl.rechor.timetable.mapped;
 
 public class Structure {
     private final int totalSize;
-    private int[] offsets;
+    private final int[] offsets;
 
     /**
      * Constructs a new structure.

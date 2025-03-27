@@ -140,7 +140,6 @@ public class ParetoFront {
             for (int i = 0; i < this.size; i++) {
                 if (!mustErase[i]) {
                     newTuples[index++] = tuples[i];
-
                 }
             }
             newTuples[index] = packedTuple;
@@ -162,7 +161,6 @@ public class ParetoFront {
          */
         public Builder add(int arrMins, int changes, int payload) {
             return add(PackedCriteria.pack(arrMins, changes, payload));
-
         }
 
         /**

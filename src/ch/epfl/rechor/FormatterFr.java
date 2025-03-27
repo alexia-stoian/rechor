@@ -40,14 +40,13 @@ public final class FormatterFr {
      */
 
     public static String formatTime(LocalDateTime dateTime) {
+        DateTimeFormatter fmt;
         if (dateTime.getMinute() > 9) {
-            DateTimeFormatter fmt = new DateTimeFormatterBuilder().appendValue(ChronoField.HOUR_OF_DAY).appendLiteral("h").appendValue(ChronoField.MINUTE_OF_HOUR).toFormatter();
-            return fmt.format(LocalTime.of(dateTime.getHour(), dateTime.getMinute()));
-
+            fmt = new DateTimeFormatterBuilder().appendValue(ChronoField.HOUR_OF_DAY).appendLiteral("h").appendValue(ChronoField.MINUTE_OF_HOUR).toFormatter();
         } else {
-            DateTimeFormatter fmt = new DateTimeFormatterBuilder().appendValue(ChronoField.HOUR_OF_DAY).appendLiteral("h0").appendValue(ChronoField.MINUTE_OF_HOUR).toFormatter();
-            return fmt.format(LocalTime.of(dateTime.getHour(), dateTime.getMinute()));
+            fmt = new DateTimeFormatterBuilder().appendValue(ChronoField.HOUR_OF_DAY).appendLiteral("h0").appendValue(ChronoField.MINUTE_OF_HOUR).toFormatter();
         }
+        return fmt.format(LocalTime.of(dateTime.getHour(), dateTime.getMinute()));
 
     }
 
@@ -60,14 +59,14 @@ public final class FormatterFr {
 
     public static String formatPlatformName(Stop stop) {
         StringBuilder toFormatPlatform = new StringBuilder();
-        if (stop.name() != null && stop.platformName() != null && stop.name() != "" && stop.platformName() != "") {
+        if (stop.name() != null && stop.platformName() != null && !stop.name().isEmpty() && !stop.platformName().isEmpty()) {
             String plt = stop.platformName();
 
             if (Character.isDigit(plt.charAt(0))) {
-                toFormatPlatform.append("voie " + stop.platformName());
+                toFormatPlatform.append("voie ").append(stop.platformName());
 
             } else {
-                toFormatPlatform.append("quai " + stop.platformName());
+                toFormatPlatform.append("quai ").append(stop.platformName());
             }
         } else return "";
         return toFormatPlatform.toString();
@@ -83,9 +82,9 @@ public final class FormatterFr {
     public static String formatLeg(Journey.Leg.Foot footLeg) {
         StringBuilder toFormatLeg = new StringBuilder();
         if (footLeg.isTransfer())
-            toFormatLeg.append("changement (" + formatDuration(Duration.between(footLeg.depTime(), footLeg.arrTime())));
+            toFormatLeg.append("changement (").append(formatDuration(Duration.between(footLeg.depTime(), footLeg.arrTime())));
         else
-            toFormatLeg.append("trajet à pied (" + formatDuration(Duration.between(footLeg.depTime(), footLeg.arrTime())));
+            toFormatLeg.append("trajet à pied (").append(formatDuration(Duration.between(footLeg.depTime(), footLeg.arrTime())));
         toFormatLeg.append(")");
         return toFormatLeg.toString();
     }
@@ -104,10 +103,10 @@ public final class FormatterFr {
         toFormatLeg.append(formatTime(leg.depTime()));
         toFormatLeg.append(" ");
         toFormatLeg.append(leg.depStop().name());
-        if (leg.depStop().platformName() != null) toFormatLeg.append(" (voie " + leg.depStop().platformName() + ")");
-        toFormatLeg.append(" → " + leg.arrStop().name() + " (arr. " + formatTime(leg.arrTime()));
+        if (leg.depStop().platformName() != null) toFormatLeg.append(" (voie ").append(leg.depStop().platformName()).append(")");
+        toFormatLeg.append(" → ").append(leg.arrStop().name()).append(" (arr. ").append(formatTime(leg.arrTime()));
         if (leg.arrStop().platformName() != null) {
-            toFormatLeg.append(" voie " + leg.arrStop().platformName());
+            toFormatLeg.append(" voie ").append(leg.arrStop().platformName());
 
         }
         toFormatLeg.append(")");
@@ -122,7 +121,6 @@ public final class FormatterFr {
      */
 
     public static String formatRouteDestination(Journey.Leg.Transport transportLeg) {
-        String toFormatRoute = transportLeg.route() + " Direction " + transportLeg.destination();
-        return toFormatRoute;
+        return transportLeg.route() + " Direction " + transportLeg.destination();
     }
 }
