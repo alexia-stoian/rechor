@@ -71,8 +71,11 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId, Lis
     }
 
     public final static class Builder {
-      List<ParetoFront.Builder> stations;
-       List<ParetoFront.Builder> trips;
+        List<ParetoFront.Builder> stations;
+        List<ParetoFront.Builder> trips;
+
+        ParetoFront.Builder[] station;
+        ParetoFront.Builder[]trip;
         TimeTable timeTable;
         LocalDate date;
         int arrStationId;
@@ -81,14 +84,17 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId, Lis
             this.timeTable = timeTable;
             this.date = date;
             this.arrStationId = arrStationId;
-            stations = new ArrayList<ParetoFront.Builder>();
-            trips =  new ArrayList<ParetoFront.Builder>();
 
+            ParetoFront.Builder[] station=new ParetoFront.Builder[timeTable.stations().size()];
+            stations=new ArrayList<>();
+            stations=List.of(station);
+            ParetoFront.Builder[] trip =  new ParetoFront.Builder[timeTable.tripsFor(date).size()];
+            trips=new ArrayList<>();
+            trips=List.of(trip);
         }
 
         public ParetoFront.Builder forStation(int stationId) {
             return stations.get(stationId);
-
         }
 
         public void setForStation(int stationId, ParetoFront.Builder builder) {

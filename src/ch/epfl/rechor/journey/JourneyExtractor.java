@@ -8,15 +8,14 @@ public class JourneyExtractor {
     private JourneyExtractor() {
     }
 
-    public List<Journey> journeys(Profile profile, int depStationId) {
+    public static List<Journey> journeys(Profile profile, int depStationId) {
         List<Journey> journeys = new ArrayList<Journey>();
         ParetoFront pareto = profile.forStation(depStationId);
-        //profile.timeTable().
         int arrStationId = profile.arrStationId();
         pareto.forEach((long criteria) -> {
             List<Journey.Leg> legs = new ArrayList<Journey.Leg>();
+
             long tuple = pareto.get(PackedCriteria.arrMins(criteria), PackedCriteria.changes(criteria));
-    //  Stop stop=new Stop()
 
         });
       //  journeys.sort(Comparator).comparing(Journey::depTime).thenComparing(Journey::arrTime);
