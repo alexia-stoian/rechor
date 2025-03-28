@@ -51,7 +51,7 @@ class MyFileTimeTableTest {
     void tripsForLoadsCorrectlyWhenFilesExist() throws IOException {
         Path testDir = Path.of("timetable");
         TimeTable tt = FileTimeTable.in(testDir);
-        for(int i =17; i<=30; i++) {
+        for(int i =17; i<=23; i++) {
             LocalDate testDate = LocalDate.of(2025, 3, i);
             Trips trips = tt.tripsFor(testDate);
 
@@ -64,7 +64,7 @@ class MyFileTimeTableTest {
     void ConnectionsForLoadsCorrectlyWhenFilesExist() throws IOException {
         Path testDir = Path.of("timetable");
         TimeTable tt = FileTimeTable.in(testDir);
-        for(int i =17; i<=30; i++) {
+        for(int i =17; i<=23; i++) {
             LocalDate testDate = LocalDate.of(2025, 3, i);
             Connections connections = tt.connectionsFor(testDate);
             assertNotNull(connections);

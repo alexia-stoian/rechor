@@ -8,6 +8,7 @@ package ch.epfl.rechor.timetable.mapped;
 
 import ch.epfl.rechor.timetable.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
@@ -15,6 +16,7 @@ import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -58,7 +60,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
         FileChannel channelForTransfers = FileChannel.open(directory.resolve("transfers.bin"));
         Transfers transfers = new BufferedTransfers(channelForTransfers.map(READ_ONLY, 0, channelForTransfers.size()));
 
-        return new FileTimeTable(strings, stringTable, stations, stationAliases, platforms, routes, transfers);
+        return new FileTimeTable(directory, stringTable, stations, stationAliases, platforms, routes, transfers);
     }
 
     /**
@@ -120,7 +122,8 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
     @Override
     public Trips tripsFor(LocalDate date) {
         try {
-            FileChannel channelForTrips = FileChannel.open(directory.resolve("trips.bin"));
+            Path newPath = Path.of(date.toString(), "trips.bin");
+            FileChannel channelForTrips = FileChannel.open(directory.resolve(newPath));
             ByteBuffer buffer = channelForTrips.map(READ_ONLY, 0, channelForTrips.size());
             return new BufferedTrips(stringTable, buffer);
         } catch (IOException e) {
@@ -137,9 +140,10 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
     @Override
     public Connections connectionsFor(LocalDate date) {
         try {
-            FileChannel channelForConnections = FileChannel.open(directory.resolve("connections.bin"));
-            FileChannel channelForConnections_Succ = FileChannel.open(directory.resolve("connections-succ.bin"));
-
+            Path newPath0 = Path.of(date.toString(), "connections.bin");
+            FileChannel channelForConnections = FileChannel.open(directory.resolve(newPath0));
+            Path newPath1 = Path.of(date.toString(), "connections-succ.bin");
+            FileChannel channelForConnections_Succ = FileChannel.open(directory.resolve(newPath1));
             ByteBuffer byteBuffer = channelForConnections.map(READ_ONLY, 0, channelForConnections.size());
             ByteBuffer succBuffer = channelForConnections_Succ.map(READ_ONLY, 0, channelForConnections_Succ.size());
 

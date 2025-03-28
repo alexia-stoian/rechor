@@ -70,7 +70,7 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId, Lis
         return stationFront.get(stationId);
     }
 
-    public static class Builder {
+    public final static class Builder {
       List<ParetoFront.Builder> stations;
        List<ParetoFront.Builder> trips;
         TimeTable timeTable;
