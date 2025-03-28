@@ -70,7 +70,7 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId, Lis
         return stationFront.get(stationId);
     }
 
-    public final class Builder {
+    public static class Builder {
       List<ParetoFront.Builder> stations;
        List<ParetoFront.Builder> trips;
         TimeTable timeTable;
@@ -86,25 +86,25 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId, Lis
 
         }
 
-        ParetoFront.Builder forStation(int stationId) {
+        public ParetoFront.Builder forStation(int stationId) {
             return stations.get(stationId);
 
         }
 
-        void setForStation(int stationId, ParetoFront.Builder builder) {
+        public void setForStation(int stationId, ParetoFront.Builder builder) {
             stations.set(stationId, builder);
         }
 
-        ParetoFront.Builder forTrip(int tripId) {
+        public ParetoFront.Builder forTrip(int tripId) {
             return trips.get(tripId);
         }
 
-        void setForTrip(int tripId, ParetoFront.Builder builder) {
+        public void setForTrip(int tripId, ParetoFront.Builder builder) {
             trips.set(tripId,builder);
 
         }
 
-        Profile build() {
+        public Profile build() {
             List<ParetoFront> fin=new ArrayList<>();
             stations.forEach(s->{
                 if(!s.equals(ParetoFront.EMPTY))

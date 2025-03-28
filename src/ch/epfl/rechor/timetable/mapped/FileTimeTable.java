@@ -40,7 +40,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
      * @throws IOException if there is an input/output error
      */
     public static TimeTable in(Path directory) throws IOException {
-        Path strings = directory.resolve("string.txt");
+        Path strings = directory.resolve("strings.txt");
         List<String> stringTable = List.copyOf(Files.readAllLines(strings, StandardCharsets.ISO_8859_1));
 
         FileChannel channelForStations = FileChannel.open(directory.resolve("stations.bin"));
