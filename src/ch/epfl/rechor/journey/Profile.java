@@ -66,16 +66,12 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId, Lis
      * @throws IndexOutOfBoundsException if the given index is invalid
      */
     public ParetoFront forStation(int stationId) {
-        if (stationId < 0 || stationId >= stationFront.size()) throw new IndexOutOfBoundsException();
         return stationFront.get(stationId);
     }
 
     public final static class Builder {
-        List<ParetoFront.Builder> stations;
-        List<ParetoFront.Builder> trips;
-
-        ParetoFront.Builder[] station;
-        ParetoFront.Builder[]trip;
+ParetoFront.Builder[] stations;
+   ParetoFront.Builder[] trips;
         TimeTable timeTable;
         LocalDate date;
         int arrStationId;
@@ -84,44 +80,40 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId, Lis
             this.timeTable = timeTable;
             this.date = date;
             this.arrStationId = arrStationId;
-
-            ParetoFront.Builder[] station=new ParetoFront.Builder[timeTable.stations().size()];
-            stations=new ArrayList<>();
-            stations=List.of(station);
-            ParetoFront.Builder[] trip =  new ParetoFront.Builder[timeTable.tripsFor(date).size()];
-            trips=new ArrayList<>();
-            trips=List.of(trip);
+            stations=new ParetoFront.Builder[timeTable.stations().size()];
+            trips=new ParetoFront.Builder[timeTable.tripsFor(date).size()];
         }
 
         public ParetoFront.Builder forStation(int stationId) {
-            return stations.get(stationId);
+            return stations[stationId];
         }
 
         public void setForStation(int stationId, ParetoFront.Builder builder) {
-            stations.set(stationId, builder);
+            stations[stationId]=builder;
         }
 
         public ParetoFront.Builder forTrip(int tripId) {
-            return trips.get(tripId);
+            return trips[tripId];
         }
 
         public void setForTrip(int tripId, ParetoFront.Builder builder) {
-            trips.set(tripId,builder);
+            trips[tripId]=builder;
 
         }
-
         public Profile build() {
             List<ParetoFront> fin=new ArrayList<>();
-            stations.forEach(s->{
-                if(!s.equals(ParetoFront.EMPTY))
-                {
-                    fin.add(s.build());
-                }
-            });
+          for (ParetoFront.Builder builder : stations)
+          {
+              if(builder!=null)
+              {
+                  fin.add(builder.build());
+              }else
+              {
+                  fin.add(ParetoFront.EMPTY);
+              }
+          }
             return new Profile(timeTable,date,arrStationId, fin);
         }
-
-
     }
 
 }
