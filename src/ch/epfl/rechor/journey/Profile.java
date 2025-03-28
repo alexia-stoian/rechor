@@ -12,6 +12,7 @@ import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.Trips;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -67,6 +68,54 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId, Lis
     public ParetoFront forStation(int stationId) {
         if (stationId < 0 || stationId >= stationFront.size()) throw new IndexOutOfBoundsException();
         return stationFront.get(stationId);
+    }
+
+    public final class Builder {
+      List<ParetoFront.Builder> stations;
+       List<ParetoFront.Builder> trips;
+        TimeTable timeTable;
+        LocalDate date;
+        int arrStationId;
+
+        public Builder(TimeTable timeTable, LocalDate date, int arrStationId) {
+            this.timeTable = timeTable;
+            this.date = date;
+            this.arrStationId = arrStationId;
+            stations = new ArrayList<ParetoFront.Builder>();
+            trips =  new ArrayList<ParetoFront.Builder>();
+
+        }
+
+        ParetoFront.Builder forStation(int stationId) {
+            return stations.get(stationId);
+
+        }
+
+        void setForStation(int stationId, ParetoFront.Builder builder) {
+            stations.set(stationId, builder);
+        }
+
+        ParetoFront.Builder forTrip(int tripId) {
+            return trips.get(tripId);
+        }
+
+        void setForTrip(int tripId, ParetoFront.Builder builder) {
+            trips.set(tripId,builder);
+
+        }
+
+        Profile build() {
+            List<ParetoFront> fin=new ArrayList<>();
+            stations.forEach(s->{
+                if(!s.equals(ParetoFront.EMPTY))
+                {
+                    fin.add(s.build());
+                }
+            });
+            return new Profile(timeTable,date,arrStationId, fin);
+        }
+
+
     }
 
 }
