@@ -61,6 +61,7 @@ public class ParetoFront {
      */
     public void forEach(LongConsumer action) {
         for (long i : tuples) {
+            //System.out.println(i);
             action.accept(i);
         }
     }
