@@ -1,127 +1,236 @@
 package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.Bits32_24_8;
+import ch.epfl.rechor.timetable.Connections;
+import ch.epfl.rechor.timetable.Stations;
+import ch.epfl.rechor.timetable.TimeTable;
 
-import javax.sound.midi.Soundbank;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
+import static ch.epfl.rechor.journey.PackedCriteria.payload;
+
+/**
+ * This class extracts all optimal journeys corresponding to the
+ * given profile and departure station.
+ * The journeys are sorted first by the departure time and then
+ * by the arrival time.
+ * This class is non-instantiable.
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
+
 public class JourneyExtractor {
-        private JourneyExtractor() {
+
+    /**
+     * Private constructor to stop instantiation
+     */
+    private JourneyExtractor() {
     }
 
+    /**
+     * Extracts a list of optimal journeys from the given profile and departure station
+     *
+     * @param profile      the given profile from which the journeys are extracted
+     * @param depStationId the departure station for the journeys
+     * @return list of optimal journeys that are sorted
+     *  first by the departure time and then by the arrival time
+     */
     public static List<Journey> journeys(Profile profile, int depStationId) {
-        List<Journey> journeys = new ArrayList<Journey>();
+        List<Journey> journeys = new ArrayList<>();
 
         ParetoFront pf = profile.forStation(depStationId);
         int arrStationId = profile.arrStationId();
-
+        TimeTable currentProfile = profile.timeTable();
+        Connections connProfile = profile.connections();
+        Stations statProfile = currentProfile.stations();
+        LocalDate dateProfile = profile.date();
         pf.forEach((long criteria) ->
         {
-            List<Journey.Leg> legs = new ArrayList<Journey.Leg>();
-            int arrMins = PackedCriteria.arrMins(criteria);
+            List<Journey.Leg> legs = new ArrayList<>();
+            int arrMins;
             int depMins = PackedCriteria.depMins(criteria);
             int changes = PackedCriteria.changes(criteria);
-            int payload = PackedCriteria.payload(criteria);
-            int linkIdentity = Bits32_24_8.unpack24(payload);
-            if(profile.timeTable().stationId(profile.connections().depStopId(linkIdentity))!=depStationId)  // trb sa mearga pe jos
+            int payload = payload(criteria);
+
+            int linkIdentityConnection = Bits32_24_8.unpack24(payload);
+            int noIntermidiateStops;
+
+            if (currentProfile.stationId(connProfile.depStopId(linkIdentityConnection)) != depStationId)
+            // there is a walking stage
             {
-                Stop footstopdep=new Stop(profile.timeTable().stations().name(depStationId),
-                        profile.timeTable().platformName(depStationId),
-                        profile.timeTable().stations().longitude(depStationId),
-                        profile.timeTable().stations().latitude(depStationId));
-                LocalDateTime footdeptime=profile.date().atStartOfDay().plusMinutes(PackedCriteria.depMins(criteria));
+                String footDepStopName = statProfile.name(depStationId);
+                String footDepStopPlatformName = currentProfile.platformName(depStationId);
 
-                Stop footstoparr=new Stop(profile.timeTable().stations().name(profile.connections().depStopId(depStationId)),
-                        profile.timeTable().platformName(profile.connections().depStopId(depStationId)),
-                        profile.timeTable().stations().longitude(profile.connections().depStopId(depStationId)),
-                        profile.timeTable().stations().latitude(profile.connections().depStopId(depStationId)));
-                int arrIndex=profile.connections().depStopId(linkIdentity);
+                Stop footDepStop = new Stop(footDepStopName, 
+                        footDepStopPlatformName,
+                        statProfile.longitude(depStationId),
+                        statProfile.latitude(depStationId));
 
-                LocalDateTime footarrtime=footdeptime.plusMinutes(profile.timeTable().
-                        transfers().minutesBetween(depStationId,profile.timeTable().stationId(profile.connections().depStopId(linkIdentity)))) ;
+                int footArrIndex = currentProfile.stationId(connProfile.depStopId(linkIdentityConnection));
+                int footArrivalIndex = connProfile.depStopId(linkIdentityConnection);
 
-                legs.add(new Journey.Leg.Foot(footstopdep,footdeptime,footstoparr,footarrtime));
+                Stop footArrStop = new Stop(statProfile.name(footArrIndex), 
+                        currentProfile.platformName(connProfile.depStopId(linkIdentityConnection)),
+                        statProfile.longitude(footArrIndex),
+                        statProfile.latitude(footArrIndex));
+
+                int footArrMins = currentProfile.transfers().minutesBetween
+                        (depStationId, currentProfile.stationId(footArrivalIndex));
+
+                legs.add(new Journey.Leg.Foot(footDepStop,
+                        dateProfile.atStartOfDay().plusMinutes(depMins),
+                        footArrStop,
+                        dateProfile.atStartOfDay().plusMinutes(depMins).plusMinutes(footArrMins)));
+
             }
-            List<Journey.Leg>auxLeg=new ArrayList<>();
+            long currentCriteria = criteria;
+            ParetoFront nextPf;
 
-            int trIndex=profile.timeTable().connectionsFor(profile.date()).tripId(linkIdentity);
-            int rtIndex=profile.trips().routeId(trIndex);
+            Stop arrStop = new Stop(statProfile.name(arrStationId),
+                    currentProfile.platformName(arrStationId),
+                    statProfile.longitude(arrStationId),
+                    statProfile.latitude(arrStationId));
 
-
-            String routeName=profile.timeTable().routes().name(rtIndex);
-            Vehicle vehicleType=profile.timeTable().routes().vehicle(rtIndex);
-            String dest=profile.timeTable().tripsFor(profile.date()).destination(trIndex);
-
-
-            int noIntStop = Bits32_24_8.unpack8(payload);
+            Stop footArrivalStop;
+            int currentConectionId = 0;
             while (changes >= 0) {
-                int stopId = profile.connections().depStopId(linkIdentity);
-                String name = profile.timeTable().stations().name(profile.timeTable().stationId(stopId));
-               // System.out.println(profile.timeTable().stationId(stopId));
-              //  System.out.println(name);
-                //String platformName = profile.timeTable().platforms().name(profile.timeTable().stationId(stopId));
-                String platformName=new String();
+                //while there are changes left,
+                // each transport leg must be analyzed
 
-                 if(!profile.timeTable().isStationId(profile.timeTable().stationId(stopId))) {
-                      platformName = profile.timeTable().platforms().name(profile.timeTable().stationId(stopId));
-                 }
-                //  profile.timeTable().platformName(linkIdentity);
-                Stop depStop = new Stop(name, platformName, profile.timeTable().stations().longitude(profile.timeTable().stationId(stopId)),
-                        profile.timeTable().stations().latitude(profile.timeTable().stationId(stopId)));
-//                Journey.Leg.IntermediateStop depIntStop = new Journey.Leg.IntermediateStop(depStop,
-//                        profile.date().atStartOfDay().plusMinutes(arrMins),
-//                        profile.date().atStartOfDay().plusMinutes(depMins));
-                int arrId = profile.connections().arrStopId(linkIdentity);
-                String platformName1 = profile.timeTable().platformName(profile.timeTable().stationId(arrId));
-                String name1 = profile.timeTable().stations().name(profile.timeTable().stationId(arrId));
-                Stop arrStop = new Stop(name1, platformName1, profile.timeTable().stations().longitude(profile.timeTable().stationId(arrId)),
-                        profile.timeTable().stations().latitude(profile.timeTable().stationId(arrId)));
-//
-//                Journey.Leg.IntermediateStop arrIntStop = new Journey.Leg.IntermediateStop(arrStop,
-//                        profile.date().atStartOfDay().plusMinutes(arrMins)
-//                        , profile.date().atStartOfDay().plusMinutes(depMins));
-                changes--;
+                arrMins = PackedCriteria.arrMins(currentCriteria);
+                changes = PackedCriteria.changes(currentCriteria);
+                payload = payload(currentCriteria);
+                noIntermidiateStops = Bits32_24_8.unpack8(payload);
+                linkIdentityConnection = Bits32_24_8.unpack24(payload);
+
+                int tripIndex = connProfile.tripId(linkIdentityConnection);
+                int routIndex = profile.trips().routeId(tripIndex);
                 List<Journey.Leg.IntermediateStop> intermediateStops = new ArrayList<>();
-                while (noIntStop >= 0) {
+                currentConectionId = linkIdentityConnection;
 
-                    stopId = profile.connections().nextConnectionId(profile.timeTable().stationId(stopId));
+                // while there are intermediate stops left,
+                // each intermediate stop is added to the list
+                while (noIntermidiateStops > 0) {
 
-                    platformName = profile.timeTable().platformName(profile.timeTable().stationId(stopId));
-                    name = profile.timeTable().stations().name(profile.timeTable().stationId(stopId));
-                    Stop theStop = new Stop(name, platformName, profile.timeTable().stations().longitude(profile.timeTable().stationId(stopId)),
-                            profile.timeTable().stations().latitude(profile.timeTable().stationId(stopId)));
-                    System.out.println("intra the stop");
+                    int arrIndex = currentProfile.stationId
+                            (connProfile.arrStopId(currentConectionId));
+                    arrStop = new Stop(statProfile.name(arrIndex), 
+                            currentProfile.platformName(connProfile.depStopId(currentConectionId)),
+                            statProfile.longitude(arrIndex),
+                            statProfile.latitude(arrIndex));
+                    int nextConnectionId = connProfile
+                            .nextConnectionId(currentConectionId);
 
+                    LocalDateTime stopArrivaltTime = dateProfile.atStartOfDay()
+                            .plusMinutes(connProfile.arrMins(currentConectionId));
+                    LocalDateTime stopDepartureTime = dateProfile.atStartOfDay()
+                            .plusMinutes(connProfile.depMins
+                                    (connProfile.nextConnectionId(currentConectionId)));
+                    Journey.Leg.IntermediateStop intermediateStop =
+                            new Journey.Leg.IntermediateStop(arrStop, 
+                                    stopArrivaltTime, 
+                                    stopDepartureTime);
 
-                            //profile.date().atStartOfDay().plusMinutes(profile.connections().arrMins(profile.timeTable().stationId(stopId))),
-                            //profile.date().atStartOfDay().plusMinutes(profile.connections().depMins(profile.timeTable().stationId(stopId))));
-                    System.out.println("intra nextstop");
+                    intermediateStops.add(intermediateStop);
 
-//                    Journey.Leg.IntermediateStop nextStop =    new Journey.Leg.IntermediateStop(
-//                                    theStop,
-//                            profile.date().atStartOfDay().plusMinutes(profile.connections().arrMins(profile.timeTable().stationId(stopId))),
-//                            profile.date().atStartOfDay().plusMinutes(profile.connections().depMins(profile.timeTable().stationId(stopId))));
-//
-
-                    System.out.println("merge okpok");
-                   noIntStop--;
+                    currentConectionId = nextConnectionId;
+                    noIntermidiateStops--;
                 }
 
-                Journey.Leg.Transport t = new Journey.Leg.Transport(depStop,
-                        profile.date().atStartOfDay().plusMinutes(depMins%60).plusHours(depMins/60), arrStop,
-                        profile.date().atStartOfDay().plusMinutes(arrMins%60).plusHours(arrMins/60), intermediateStops,
-                        profile.timeTable().routes().vehicle(linkIdentity),
-                        profile.timeTable().routes().name(linkIdentity),
-                        profile.timeTable().stations().name(arrStationId));
-                System.out.println("merge dupa nextstop");
+                int depStopIndex = connProfile.depStopId(linkIdentityConnection);
+                int depStationIndex = currentProfile.stationId(depStopIndex);
+                int arrStopIndex = connProfile.arrStopId(currentConectionId);
+                int arrStationIndex = currentProfile.stationId(arrStopIndex);
 
-                legs.add(t);
-                journeys.add(new Journey(legs));
+                Stop depStop = new Stop(statProfile.name(
+                        currentProfile.stationId(depStopIndex)),
+                        currentProfile.platformName(depStopIndex),
+                        statProfile.longitude(depStationIndex),
+                        statProfile.latitude(depStationIndex));
+
+                arrStop = new Stop(statProfile
+                        .name(currentProfile.stationId(arrStopIndex)),
+                        currentProfile.platformName(arrStopIndex),
+                        statProfile.longitude(arrStationIndex),
+                        statProfile.latitude(arrStationIndex));
+
+                //Create the transport leg
+                Journey.Leg.Transport transport = new Journey.Leg.Transport(depStop, 
+                        dateProfile.atStartOfDay().plusMinutes
+                                (connProfile.depMins(linkIdentityConnection)),
+                        arrStop,
+                        dateProfile.atStartOfDay()
+                                .plusMinutes(connProfile.depMins(linkIdentityConnection))
+                                .plusMinutes(connProfile.arrMins(currentConectionId)),
+                        intermediateStops,
+                        currentProfile.routes().vehicle(routIndex),
+                        currentProfile.routes().name(routIndex),
+                        profile.trips().destination(routIndex));
+
+                legs.add(transport);
+                nextPf = profile.forStation(currentProfile.stationId(arrStopIndex));
+                changes--;
+                if (changes >= 0) {
+                    currentCriteria = nextPf.get(arrMins, changes);
+                    int nextConnectionId = Bits32_24_8.unpack24(payload(currentCriteria));
+                    int footDepartureStopIndex = connProfile.arrStopId(currentConectionId);
+
+                    footArrivalStop = new Stop(statProfile.name(currentProfile.stationId
+                            (connProfile.depStopId(nextConnectionId))),
+                            currentProfile.platformName(connProfile.depStopId(nextConnectionId)), 
+                            statProfile.longitude(currentProfile.stationId
+                                            (connProfile.depStopId(nextConnectionId))),
+                            statProfile.latitude(currentProfile.stationId
+                                    (connProfile.depStopId(nextConnectionId))));
+
+                    // Minutes between the two stations.
+                    int minutesBetween = currentProfile.transfers().minutesBetween
+                            (currentProfile.stationId(footDepartureStopIndex), currentProfile.stationId(
+                                            connProfile.depStopId(nextConnectionId)));
+
+                    legs.add(new Journey.Leg.Foot(arrStop,
+                            dateProfile.atStartOfDay().plusMinutes
+                                    (connProfile.arrMins(currentConectionId)),
+                            footArrivalStop,
+                            dateProfile.atStartOfDay().plusMinutes
+                                    (connProfile.arrMins(currentConectionId)).plusMinutes(minutesBetween))
+                    );
+                }
             }
+            if (currentProfile.stationId(connProfile.arrStopId(currentConectionId))
+                    != profile.arrStationId()) {
+
+                footArrivalStop = new Stop(statProfile.name(
+                        profile.arrStationId()),
+                        currentProfile.platformName(profile.arrStationId()),
+                        statProfile.longitude(profile.arrStationId()),
+                        statProfile.latitude(profile.arrStationId()));
+
+                int minutesBetween = currentProfile.transfers().minutesBetween(
+                        currentProfile.stationId(
+                                connProfile.arrStopId(currentConectionId)),
+                        profile.arrStationId());
+
+                legs.add(new Journey.Leg.Foot(arrStop,
+                        dateProfile.atStartOfDay().plusMinutes
+                                (connProfile.arrMins(connProfile.arrStopId(linkIdentityConnection))),
+                        footArrivalStop,
+                        dateProfile.atStartOfDay().plusMinutes(connProfile.arrMins
+                                (connProfile.arrStopId(linkIdentityConnection)))
+                                .plusMinutes(minutesBetween)
+                ));
+            }
+            journeys.add(new Journey(legs));
         });
+        //Sort the journeys
+        journeys.sort(Comparator
+                .comparing(Journey::depTime)
+                .thenComparing(Journey::arrTime));
         return journeys;
     }
 }
