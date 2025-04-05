@@ -1,27 +1,31 @@
+package ch.epfl.rechor;
+
 /**
  * Packing of bits
  *
  * @author Alexia Teodora Stoian (400482)
  * @author Diana-Andreea Ionita (392170)
  */
-
-package ch.epfl.rechor;
-
 public class Bits32_24_8 {
     /**
-     * Returns the 32-bit vector whose 24 most significant bits are bits24 and the 8 least significant bits are bits8.
+     * Returns the 32-bit vector whose 24 most significant bits are bits24
+     * and the 8 least significant bits are bits8.
      *
      * @param bits24 24 given bits
      * @param bits8  8 given bits
-     * @return the 32-bit vector whose 24 most significant bits are bits24 and the 8 least significant bits are bits8
-     * @throws IllegalArgumentException if either value requires more bits than it should
+     * @return the 32-bit vector whose 24 most significant bits are bits24
+     * and the 8 least significant bits are bits8
+     * @throws IllegalArgumentException if either value requires more bits
+     *                                  than it should
      */
     public static int pack(int bits24, int bits8) {
         boolean bits24FitsIn24Bits = (bits24 >> 24) == 0;
-        if (!bits24FitsIn24Bits) throw new IllegalArgumentException();
         boolean bits8FitsIn8Bits = (bits8 >> 8) == 0;
-        if (!bits8FitsIn8Bits) throw new IllegalArgumentException();
-        return ((bits24 << 8) | bits8);
+
+        Preconditions.checkArgument(bits24FitsIn24Bits);
+        Preconditions.checkArgument(bits8FitsIn8Bits);
+
+        return ( bits24 << 8 | bits8);
     }
 
     /**
@@ -31,7 +35,7 @@ public class Bits32_24_8 {
      * @return the 24 most significant bits of the given 32-bit vector
      */
     public static int unpack24(int bits32) {
-        return (bits32 >>> 8) & 0xFFFFFF;
+        return bits32 >>> 8;
     }
 
     /**

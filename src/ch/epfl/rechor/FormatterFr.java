@@ -1,9 +1,3 @@
-/**
- * Formater for displaying text
- *
- * @author Alexia Teodora Stoian (400482)
- * @author Diana-Andreea Ionita (392170)
- */
 package ch.epfl.rechor;
 
 import ch.epfl.rechor.journey.Journey;
@@ -16,86 +10,87 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.ChronoField;
 
-
+/**
+ * Formatter for displaying text
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
 public final class FormatterFr {
     /**
-     * The representation of a duration as text
+     * The representation of a duration as text.
      *
      * @param duration the duration of a journey or of a stage
      * @return the textual representation of the duration
      */
     public static String formatDuration(Duration duration) {
-        if (duration.toMinutes() >= 60) {
-            return duration.toHours() + " h " + duration.toMinutesPart() + " min";
-        } else {
-            return duration.toMinutes() + " min";
-        }
+        return duration.toMinutes() >= 60
+                ? duration.toHours() + " h " + duration.toMinutesPart() + " min"
+                : duration.toMinutes() + " min";
     }
 
     /**
-     * The representation of a time as text (hour and minutes)
+     * The representation of a time as text (hour and minutes).
      *
      * @param dateTime the time
      * @return the textual representation of the time
      */
 
     public static String formatTime(LocalDateTime dateTime) {
-        DateTimeFormatter fmt;
-        if (dateTime.getMinute() > 9) {
-            fmt = new DateTimeFormatterBuilder().appendValue(ChronoField.HOUR_OF_DAY).appendLiteral("h").appendValue(ChronoField.MINUTE_OF_HOUR).toFormatter();
-        } else {
-            fmt = new DateTimeFormatterBuilder().appendValue(ChronoField.HOUR_OF_DAY).appendLiteral("h0").appendValue(ChronoField.MINUTE_OF_HOUR).toFormatter();
-        }
+        DateTimeFormatter fmt = new DateTimeFormatterBuilder()
+                .appendValue(ChronoField.HOUR_OF_DAY)
+                .appendLiteral("h")
+                .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
+                .toFormatter();
         return fmt.format(LocalTime.of(dateTime.getHour(), dateTime.getMinute()));
-
     }
 
     /**
-     * The representation of a stop as text (the platform or railway track)
+     * Returns the textual representation of the track or platform of the
+     * given stop or an empty string if the stop in question is a station,
+     * or if its track/platform name is empty.
      *
      * @param stop the stop of a stage
-     * @return the textual representation of the stop or an empty string if the stop is a station or if its track/platform name is empty.
+     * @return the textual representation of the track or platform of the
+     * given stop or an empty string if the stop in question is a station,
+     * or if its track/platform name is empty
      */
 
     public static String formatPlatformName(Stop stop) {
-        StringBuilder toFormatPlatform = new StringBuilder();
-        if (stop.name() != null && stop.platformName() != null && !stop.name().isEmpty() && !stop.platformName().isEmpty()) {
-            String plt = stop.platformName();
-
-            if (Character.isDigit(plt.charAt(0))) {
-                toFormatPlatform.append("voie ").append(stop.platformName());
-
-            } else {
-                toFormatPlatform.append("quai ").append(stop.platformName());
-            }
-        } else return "";
-        return toFormatPlatform.toString();
+        if (stop.name() == null
+                || stop.platformName() == null
+                || stop.name().isEmpty()
+                || stop.platformName().isEmpty()){
+            return "";
+        }
+        return (Character.isDigit(stop.platformName().charAt(0)) ? "voie ": "quai ")
+                + (stop.platformName());
     }
 
     /**
-     * The representation of a walking stage as text ( transfer or walking journey and the time)
+     * The representation of a walking stage as text ( transfer or walking
+     * journey and the time).
      *
      * @param footLeg the walking stage
      * @return the textual representation of the walking stage.
      */
 
     public static String formatLeg(Journey.Leg.Foot footLeg) {
-        StringBuilder toFormatLeg = new StringBuilder();
-        if (footLeg.isTransfer())
-            toFormatLeg.append("changement (").append(formatDuration(Duration.between(footLeg.depTime(), footLeg.arrTime())));
-        else
-            toFormatLeg.append("trajet à pied (").append(formatDuration(Duration.between(footLeg.depTime(), footLeg.arrTime())));
-        toFormatLeg.append(")");
-        return toFormatLeg.toString();
+        return (footLeg.isTransfer() ? "changement (" : "trajet à pied (")
+                + formatDuration(Duration.between(footLeg.depTime(), footLeg.arrTime()))
+                + ")";
     }
 
     /**
-     * The representation of a stage as text (the departure time, the station of departure,
-     * the platform (if it exists), the arrival time, the station of arrival,
-     * the time of arrival, the platform( if it exists) )
+     * The representation of a stage as text (the departure time, the station
+     * of departure, the platform (if it exists), the arrival time, the
+     * station of arrival, the time of arrival, the platform (if it exists)).
      *
      * @param leg the stage of the journey
-     * @return the textual representation of stage.
+     * @return the textual representation of a stage as text (the departure
+     * time, the station of departure, the platform (if it exists), the arrival
+     * time, the station of arrival, the time of arrival, the platform
+     * (if it exists)).
      */
 
     public static String formatLeg(Journey.Leg.Transport leg) {
@@ -103,24 +98,35 @@ public final class FormatterFr {
         toFormatLeg.append(formatTime(leg.depTime()));
         toFormatLeg.append(" ");
         toFormatLeg.append(leg.depStop().name());
-        if (leg.depStop().platformName() != null) toFormatLeg.append(" (voie ").append(leg.depStop().platformName()).append(")");
-        toFormatLeg.append(" → ").append(leg.arrStop().name()).append(" (arr. ").append(formatTime(leg.arrTime()));
+        if (leg.depStop().platformName() != null) {
+            toFormatLeg.append(" (voie ")
+                    .append(leg.depStop().platformName())
+                    .append(")");
+        }
+        toFormatLeg.append(" → ").
+                append(leg.arrStop().name()).
+                append(" (arr. ").
+                append(formatTime(leg.arrTime()));
         if (leg.arrStop().platformName() != null) {
-            toFormatLeg.append(" voie ").append(leg.arrStop().platformName());
-
+            toFormatLeg.append(" voie ").
+                    append(leg.arrStop().platformName());
         }
         toFormatLeg.append(")");
         return toFormatLeg.toString();
     }
 
     /**
-     * The representation of a stage's public transportL that travels in a specific direction
+     * The representation of a stage's public transport that travels
+     * in a specific direction
      *
      * @param transportLeg the stage's vehicle and direction
-     * @return the textual representation of the public transport and the direction that it travels in.
+     * @return the textual representation of the public transport
+     * and the direction that it travels in.
      */
 
     public static String formatRouteDestination(Journey.Leg.Transport transportLeg) {
-        return transportLeg.route() + " Direction " + transportLeg.destination();
+        return transportLeg.route()
+                + " Direction "
+                + transportLeg.destination();
     }
 }

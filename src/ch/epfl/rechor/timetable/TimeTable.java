@@ -1,14 +1,13 @@
+package ch.epfl.rechor.timetable;
+
+import java.time.LocalDate;
+
 /**
  * Represents a public transport timetable
  *
  * @author Alexia Teodora Stoian (400482)
  * @author Diana-Andreea Ionita (392170)
  */
-
-package ch.epfl.rechor.timetable;
-
-import java.time.LocalDate;
-
 public interface TimeTable {
     /**
      * Returns the indexed stations of the timetable.
@@ -62,46 +61,54 @@ public interface TimeTable {
     Connections connectionsFor(LocalDate date);
 
     /**
-     * Returns true iff the given stop index is a station index (and not a track or platform index).
+     * Returns true iff the given stop index is a station index
+     * (and not a track or platform index).
      *
      * @param stopId the given stop index
-     * @return true iff the given stop index is a station index (and not a track or platform index)
+     * @return true iff the given stop index is a station index
+     * (and not a track or platform index)
      */
     default boolean isStationId(int stopId) {
         return stopId < stations().size();
     }
 
     /**
-     * Returns true iff the given stop index is a track or platform index (and not a station index).
+     * Returns true iff the given stop index is a track or platform
+     * index (and not a station index).
      *
      * @param stopId the given stop index
-     * @return true iff the given stop index is a track or platform index (and not a station index)
+     * @return true iff the given stop index is a track or platform
+     * index (and not a station index)
      */
     default boolean isPlatformId(int stopId) {
         return stopId >= stations().size();
     }
 
     /**
-     * Returns the station index of the given index stop (which may be the same if the stop in question is a station).
+     * Returns the station index of the given index stop (which may
+     * be the same if the stop in question is a station).
      *
      * @param stopId the given station index
-     * @return the station index of the given index stop (which may be the same if the stop in question is a station)
+     * @return the station index of the given index stop (which may
+     * be the same if the stop in question is a station)
      */
     default int stationId(int stopId) {
-        if (isStationId(stopId))
-            return stopId;
-        return platforms().stationId(stopId-stations().size());
+        if (isStationId(stopId)) return stopId;
+        return platforms().stationId(stopId - stations().size());
     }
 
     /**
-     * Returns the track or platform name of the given index stop, or null if this stop is a station.
+     * Returns the track or platform name of the given index stop,
+     * or null if this stop is a station.
      *
      * @param stopId the given index stop
-     * @return the track or platform name of the given index stop, or null if this stop is a station
+     * @return the track or platform name of the given index stop,
+     * or null if this stop is a station
      */
     default String platformName(int stopId) {
-        if (isPlatformId(stopId))
-            return platforms().name(stopId-stations().size());
+        if (isPlatformId(stopId)){
+            return platforms().name(stopId - stations().size());
+        }
         return null;
     }
 }

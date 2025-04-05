@@ -1,22 +1,22 @@
-/**
- * Represents a Pareto frontier of optimization criteria
- *
- * @author Alexia Teodora Stoian (400482)
- * @author Diana-Andreea Ionita (392170)
- */
-
 package ch.epfl.rechor.journey;
 
 import java.util.Arrays;
 import java.util.NoSuchElementException;
 import java.util.function.LongConsumer;
 
+/**
+ * Represents a Pareto frontier of optimization criteria
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
 public class ParetoFront {
     public static ParetoFront EMPTY = new ParetoFront(new long[]{});
     final long[] tuples;
 
     /**
-     * Constructor takes as an argument an array of type long[] containing the packed criteria.
+     * Constructor takes as an argument an array of type long[]
+     * containing the packed criteria.
      *
      * @param prive the boundary tuples are stored in packed form
      */
@@ -25,9 +25,11 @@ public class ParetoFront {
     }
 
     /**
-     * Returns the size of the Pareto frontier, i.e. the number of tuples (pairs or triplets of optimization criteria) it contains.
+     * Returns the size of the Pareto frontier, i.e. the number of tuples
+     * (pairs or triplets of optimization criteria) it contains.
      *
-     * @return the size of the Pareto frontier, i.e. the number of tuples (pairs or triplets of optimization criteria) it contains
+     * @return the size of the Pareto frontier, i.e. the number of tuples
+     * (pairs or triplets of optimization criteria) it contains
      */
 
     public int size() {
@@ -35,33 +37,36 @@ public class ParetoFront {
     }
 
     /**
-     * Returns the packed optimization criteria whose arrival time and number of changes are the given ones.
+     * Returns the packed optimization criteria whose arrival time
+     * and number of changes are the given ones.
      *
      * @param arrMins arrival time
      * @param changes number of changes
-     * @return the packed optimization criteria whose arrival time and number of changes are the given ones
-     * @throws NoSuchElementException() if these criteria are not part of the boundary
+     * @return the packed optimization criteria whose arrival time
+     * and number of changes are the given ones
+     * @throws NoSuchElementException if these criteria are not part
+     *                                of the boundary
      */
 
     public long get(int arrMins, int changes) {
-        for (int i = 0; i < this.size(); i++) {
-            int arrival = PackedCriteria.arrMins(tuples[i]);
-            int ch = PackedCriteria.changes(tuples[i]);
+        for (long t : tuples) {
+            int arrival = PackedCriteria.arrMins(t);
+            int ch = PackedCriteria.changes(t);
             if (arrival == arrMins && ch == changes) {
-                return tuples[i];
+                return t;
             }
         }
         throw new NoSuchElementException();
     }
 
     /**
-     * Calls the accept method of the given LongConsumer action with each of the boundary criteria, in order.
+     * Calls the accept method of the given LongConsumer action
+     * with each of the boundary criteria, in order.
      *
      * @param action the given action
      */
     public void forEach(LongConsumer action) {
         for (long i : tuples) {
-            //System.out.println(i);
             action.accept(i);
         }
     }
@@ -84,7 +89,8 @@ public class ParetoFront {
         }
 
         /**
-         * A new builder with the same attributes as the one received as an argument (copy builder).
+         * A new builder with the same attributes as the one received
+         * as an argument (copy builder).
          *
          * @param other given builder
          */
@@ -151,9 +157,9 @@ public class ParetoFront {
         }
 
         /**
-         * Adds to the boundary a tuple of augmented criteria having the given arrival time,
-         * number of changes and payload, but no departure time; the addition is done in the
-         * same way as in the previous method.
+         * Adds to the boundary a tuple of augmented criteria having the given arrival
+         * time, number of changes and payload, but no departure time; the addition
+         * is done in the same way as in the previous method.
          *
          * @param arrMins the given arrival time
          * @param changes the given number of changes
@@ -165,7 +171,8 @@ public class ParetoFront {
         }
 
         /**
-         * Adds to the boundary all tuples present in the boundary being constructed by the given builder.
+         * Adds to the boundary all tuples present in the boundary being constructed
+         * by the given builder.
          *
          * @param other the given builder
          * @return the new builder
@@ -178,14 +185,16 @@ public class ParetoFront {
         }
 
         /**
-         * Returns true iff each of the tuples of the given boundary, once its departure time is set
-         * to the given one, is dominated by, or equal to, at least one tuple of the receiver (the
-         * receiver being the object to which the method is applied).
+         * Returns true iff each of the tuples of the given boundary, once its departure
+         * time is set to the given one, is dominated by, or equal to, at least one
+         * tuple of the receiver (the receiver being the object to which the method is
+         * applied).
          *
          * @param that    the given builder
          * @param depMins the given departure minutes
-         * @return true iff each of the tuples of the given boundary, once its departure time is set
-         * to the given one, is dominated by, or equal to, at least one tuple of the receiver
+         * @return true iff each of the tuples of the given boundary, once its departure
+         * time is set to the given one, is dominated by, or equal to, at least one
+         * tuple of the receiver
          */
         public boolean fullyDominates(Builder that, int depMins) {
             for (int i = 0; i < that.size; i++) {

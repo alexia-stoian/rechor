@@ -1,11 +1,11 @@
+package ch.epfl.rechor;
+
 /**
  * The range of integers and its length
  *
  * @author Alexia Teodora Stoian (400482)
  * @author Diana-Andreea Ionita (392170)
  */
-package ch.epfl.rechor;
-
 public class PackedRange {
     /**
      * Returns the value representing the range of integers.
@@ -16,8 +16,6 @@ public class PackedRange {
      * @throws IllegalArgumentException if this interval cannot be packed
      */
     public static int pack(int startInclusive, int endExclusive) {
-        if (startInclusive < 0 || startInclusive >> 24 != 0) throw new IllegalArgumentException();
-        if ((endExclusive - startInclusive) >> 8 != 0) throw new IllegalArgumentException();
         return Bits32_24_8.pack(startInclusive, (endExclusive - startInclusive));
     }
 
@@ -42,10 +40,12 @@ public class PackedRange {
     }
 
     /**
-     * Returns the smallest integer strictly greater than all integers in the interval.
+     * Returns the smallest integer strictly greater than all integers
+     * in the interval.
      *
      * @param interval the given interval
-     * @return the smallest integer strictly greater than all integers in the interval
+     * @return the smallest integer strictly greater than all integers
+     * in the interval
      */
     public static int endExclusive(int interval) {
         return startInclusive(interval) + length(interval);

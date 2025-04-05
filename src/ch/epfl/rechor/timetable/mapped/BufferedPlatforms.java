@@ -1,9 +1,3 @@
-/**
- * Provides access to a table of tracks or platforms represented in a flattened manner
- *
- * @author Alexia Teodora Stoian (400482)
- * @author Diana-Andreea Ionita (392170)
- */
 package ch.epfl.rechor.timetable.mapped;
 
 import ch.epfl.rechor.timetable.Platforms;
@@ -11,13 +5,22 @@ import ch.epfl.rechor.timetable.Platforms;
 import java.nio.ByteBuffer;
 import java.util.List;
 
-public class BufferedPlatforms implements Platforms {
+/**
+ * Provides access to a table of tracks or platforms represented in a flattened manner
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
+public final class BufferedPlatforms implements Platforms {
     private static final int NAME_ID = 0;
     private static final int STATION_ID = 1;
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
-    Structure.Field structure0 = new Structure.Field(NAME_ID, Structure.FieldType.U16);
-    Structure.Field structure1 = new Structure.Field(STATION_ID, Structure.FieldType.U16);
+    Structure.Field field0 =
+            new Structure.Field(NAME_ID, Structure.FieldType.U16);
+    Structure.Field field1 =
+            new Structure.Field(STATION_ID, Structure.FieldType.U16);
+    Structure structure = new Structure(field0, field1);
 
     /**
      * Constructs an instance providing access to the flattened data available in the
@@ -28,7 +31,7 @@ public class BufferedPlatforms implements Platforms {
      * @param buffer      the given buffer
      */
     public BufferedPlatforms(List<String> stringTable, ByteBuffer buffer) {
-        this.buffer = new StructuredBuffer(new Structure(structure0, structure1), buffer);
+        this.buffer = new StructuredBuffer(structure, buffer);
         this.stringTable = stringTable;
     }
 
@@ -37,7 +40,8 @@ public class BufferedPlatforms implements Platforms {
      *
      * @param id the given index
      * @return the name of the track or platform
-     * @throws IndexOutOfBoundsException if the index is invalid, not in the size returned by size()
+     * @throws IndexOutOfBoundsException if the index is invalid,
+     *                                   not in the size returned by size()
      */
     @Override
     public String name(int id) {
@@ -49,7 +53,8 @@ public class BufferedPlatforms implements Platforms {
      *
      * @param id the given index
      * @return the index of the station to which this track or platform belongs
-     * @throws IndexOutOfBoundsException if the index is invalid, not in the size returned by size()
+     * @throws IndexOutOfBoundsException if the index is invalid,
+     *                                   not in the size returned by size()
      */
     @Override
     public int stationId(int id) {
