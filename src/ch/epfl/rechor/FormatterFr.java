@@ -95,9 +95,9 @@ public final class FormatterFr {
 
     public static String formatLeg(Journey.Leg.Transport leg) {
         StringBuilder toFormatLeg = new StringBuilder();
-        toFormatLeg.append(formatTime(leg.depTime()));
-        toFormatLeg.append(" ");
-        toFormatLeg.append(leg.depStop().name());
+        toFormatLeg.append(formatTime(leg.depTime()))
+                .append(" ").
+                append(leg.depStop().name());
         if (leg.depStop().platformName() != null) {
             toFormatLeg.append(" (voie ")
                     .append(leg.depStop().platformName())
