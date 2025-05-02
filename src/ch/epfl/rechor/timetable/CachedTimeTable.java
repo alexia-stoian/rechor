@@ -23,7 +23,7 @@ public class CachedTimeTable implements TimeTable {
      *
      * @param underlyingTimeTable the given timetable
      */
-    private CachedTimeTable(TimeTable underlyingTimeTable) {
+    public CachedTimeTable(TimeTable underlyingTimeTable) {
         this.underlyingTimeTable = underlyingTimeTable;
         this.connectionsCached = null;
         this.tripsCached = null;
