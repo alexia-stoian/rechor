@@ -2,6 +2,7 @@ package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.mapped.FileTimeTable;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.io.BufferedReader;
@@ -135,7 +136,8 @@ class JourneyIcalConverterTest {
         assertEquals(Set.of(), requiredNames);
     }
 
-    static class JourneyExtractorTest {
+    @Nested
+    class JourneyExtractorTest {
         static Path testPath(String path) {
             var maybeTestDataDir = System.getenv("RECHOR_TEST_DATA_DIR");
             return maybeTestDataDir != null
