@@ -12,6 +12,7 @@ import java.util.List;
  * @author Diana-Andreea Ionita (392170)
  */
 public final class BufferedStations implements Stations {
+    private static final double scalb = Math.scalb(360d, -32);
     private static final int STATION_NAME_ID = 0;
     private static final int LONGITUDE = 1;
     private static final int LATITUDE = 2;
@@ -62,7 +63,7 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double longitude(int id) {
-        return (buffer.getS32(LONGITUDE, id)) * Math.scalb(360d, -32);
+        return (buffer.getS32(LONGITUDE, id)) * scalb;
     }
 
     /**
@@ -75,7 +76,7 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double latitude(int id) {
-        return (buffer.getS32(LATITUDE, id)) * Math.scalb(360d, -32);
+        return (buffer.getS32(LATITUDE, id)) * scalb;
     }
 
     /**

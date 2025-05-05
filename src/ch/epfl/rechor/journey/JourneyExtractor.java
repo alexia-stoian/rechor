@@ -66,15 +66,12 @@ public class JourneyExtractor {
                 String footDepStopName = statProfile.name(depStationId);
                 String footDepStopPlatformName = currentProfile.platformName(depStationId);
 
-                Stop footDepStop = new Stop(footDepStopName, 
-                        footDepStopPlatformName,
-                        statProfile.longitude(depStationId),
-                        statProfile.latitude(depStationId));
+                Stop footDepStop = createStop(footDepStopName, footDepStopPlatformName, statProfile, depStationId);
 
                 int footArrIndex = currentProfile.stationId(connProfile.depStopId(linkIdentityConnection));
                 int footArrivalIndex = connProfile.depStopId(linkIdentityConnection);
 
-                Stop footArrStop = new Stop(statProfile.name(footArrIndex), 
+                Stop footArrStop = new Stop(statProfile.name(footArrIndex),
                         currentProfile.platformName(connProfile.depStopId(linkIdentityConnection)),
                         statProfile.longitude(footArrIndex),
                         statProfile.latitude(footArrIndex));
@@ -205,20 +202,18 @@ public class JourneyExtractor {
             if (currentProfile.stationId(connProfile.arrStopId(currentConectionId))
                     != profile.arrStationId()) {
 
-                footArrivalStop = new Stop(statProfile.name(
-                        profile.arrStationId()),
+                footArrivalStop = new Stop(statProfile.name(profile.arrStationId()),
                         currentProfile.platformName(profile.arrStationId()),
                         statProfile.longitude(profile.arrStationId()),
                         statProfile.latitude(profile.arrStationId()));
 
                 int minutesBetween = currentProfile.transfers().minutesBetween(
-                        currentProfile.stationId(
-                                connProfile.arrStopId(currentConectionId)),
+                        currentProfile.stationId(connProfile.arrStopId(currentConectionId)),
                         profile.arrStationId());
 
                 legs.add(new Journey.Leg.Foot(arrStop,
-                        dateProfile.atStartOfDay().plusMinutes
-                                (connProfile.arrMins(connProfile.arrStopId(linkIdentityConnection))),
+                        dateProfile.atStartOfDay().plusMinutes(
+                                connProfile.arrMins(connProfile.arrStopId(linkIdentityConnection))),
                         footArrivalStop,
                         dateProfile.atStartOfDay().plusMinutes(connProfile.arrMins
                                 (connProfile.arrStopId(linkIdentityConnection)))
@@ -232,5 +227,13 @@ public class JourneyExtractor {
                 .comparing(Journey::depTime)
                 .thenComparing(Journey::arrTime));
         return journeys;
+    }
+
+    private static Stop createStop(String footDepStopName, String footDepStopPlatformName,
+                                   Stations statProfile, int depStationId) {
+        return new Stop(footDepStopName,
+                footDepStopPlatformName,
+                statProfile.longitude(depStationId),
+                statProfile.latitude(depStationId));
     }
 }

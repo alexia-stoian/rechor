@@ -17,6 +17,15 @@ import java.time.temporal.ChronoField;
  * @author Diana-Andreea Ionita (392170)
  */
 public final class FormatterFr {
+    private static final DateTimeFormatter fmt = new DateTimeFormatterBuilder()
+            .appendValue(ChronoField.HOUR_OF_DAY)
+            .appendLiteral("h")
+            .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
+            .toFormatter();
+    /**
+     * Private constructor for non instantiable
+     */
+    private FormatterFr() {}
     /**
      * The representation of a duration as text.
      *
@@ -37,11 +46,6 @@ public final class FormatterFr {
      */
 
     public static String formatTime(LocalDateTime dateTime) {
-        DateTimeFormatter fmt = new DateTimeFormatterBuilder()
-                .appendValue(ChronoField.HOUR_OF_DAY)
-                .appendLiteral("h")
-                .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
-                .toFormatter();
         return fmt.format(LocalTime.of(dateTime.getHour(), dateTime.getMinute()));
     }
 

@@ -95,7 +95,7 @@ public class ParetoFront {
          * @param other given builder
          */
         public Builder(Builder other) {
-            this.tuples = other.tuples;
+            this.tuples = other.tuples.clone();
             this.size = other.size;
         }
 
@@ -115,7 +115,6 @@ public class ParetoFront {
          */
         public Builder clear() {
             this.size = 0;
-            this.tuples = new long[capacity];
             return this;
         }
 
