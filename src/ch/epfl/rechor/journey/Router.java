@@ -41,52 +41,68 @@ public record Router(TimeTable timeTable) {
         /// walk from the arrival of i to the destination
             ///7:   if there exists a transfer c from arr(i) to dst:
             // //8:     add to f the tuple (h_arr(l) + dur(c), 0)
-            int arrStopId=connections.depStopId(i);
+            int arrStopId=connections.arrStopId(i);
             int arrStationId=timeTable.stationId(arrStopId);
 
             if (minutesForStations[arrStationId] != -1) {
                 long tuple=PackedCriteria.pack(connections.arrMins(i) + minutesForStations[arrStationId],0,connections.nextConnectionId(i));
-
+                System.out.println("intra op1");
            //     tuple=PackedCriteria.withDepMins(tuple,connections.depMins(i));
                 frontier.add(tuple);
             }
 
             ///OPTION 2
-            if (timeTable.tripsFor(date).routeId(thisTripId) == timeTable.tripsFor(date).routeId(connections.tripId(nextConnection))) {
+         //   if (timeTable.tripsFor(date).routeId(thisTripId) == timeTable.tripsFor(date).routeId(connections.tripId(nextConnection))) {
                 if (profile.forTrip(thisTripId) == null) {
                     profile.setForTrip(thisTripId, new ParetoFront.Builder());
                 }
+             //   System.out.println("intra op2");
                 frontier.addAll(profile.forTrip(thisTripId));
-                profile.setForTrip(thisTripId, frontier);
-            }
+                //profile.setForTrip(thisTripId, frontier);
+       //     }
 
             ///OPTION 3
             int packedRange=timeTable.transfers().arrivingAt(timeTable.stationId(connections.arrStopId(i)));
 
             int startRange = PackedRange.startInclusive(packedRange);
             int endRange = PackedRange.endExclusive(packedRange);
-            for (int c=startRange;c<endRange;c++)
+            //for (int c=startRange;c<endRange;c++)
             {// transferuri
-
+//// Option 3: changer de véhicule à la fin de l
+//14:   pour tous les tuples t de p[arr(l)]:
+//15:     si h_dep(t) >= h_arr(l):
+//16:       ajouter à f le tuple (h_arr(t), chg(t) + 1)
                  arrStationId = timeTable.stationId(connections.arrStopId(i));
                 int finalI = i;
                 if (profile.forStation(arrStationId) == null) {
                     profile.setForStation(arrStationId, new ParetoFront.Builder());
                 }
+                //if (timeTable.transfers() >= PackedCriteria.arrMins(c))
                 profile.forStation(arrStationId).forEach((long j) -> {
                     int depMinsTuple = PackedCriteria.depMins(j);
                     int arrMinsConnection = connections.arrMins(finalI);
                     if (depMinsTuple >= arrMinsConnection) {
                         long tuple=PackedCriteria.pack(arrMinsConnection,PackedCriteria.changes(j)+1,finalI);
-                    //    tuple=PackedCriteria.withDepMins(tuple,depMinsTuple);
+               //         tuple=PackedCriteria.withDepMins(tuple,depMinsTuple);
                         frontier.add(tuple);
                     }
                 });
             }
             ///Mise à jour de la frontière de la liaison
+
+            //   ajouter à p[trp(l)] tous les tuples de f
+            if (profile.forTrip(thisTripId) == null) {
+                profile.setForStation(thisTripId, new ParetoFront.Builder());
+            }
+            frontier.addAll(profile.forTrip(thisTripId));
             profile.setForTrip(thisTripId, frontier);
 
             /// Mise à jour des frontières des gares
+
+//            pour tous les changements c arrivant à dep(l):
+//            23:     d = h_dep(l) - dur(c)
+//            24:     pour tous les tuples t de f:
+//            25:       ajouter à p[dep(c)] le tuple (d, h_arr(t), chg(t))
             packedRange=timeTable.transfers().arrivingAt(timeTable.stationId(connections.depStopId(i)));
 
             startRange = PackedRange.startInclusive(packedRange);
@@ -98,11 +114,17 @@ public record Router(TimeTable timeTable) {
                     profile.setForStation(timeTable.transfers().depStationId(sameC), new ParetoFront.Builder());
                 }
                 int finalI1 = i;
+                ParetoFront.Builder newFrontier=new ParetoFront.Builder();
+
                 frontier.forEach((long tuple) -> {
+                    //(d, h_arr(t), chg(t))
                        long newTuple=PackedCriteria.pack(PackedCriteria.arrMins(tuple),PackedCriteria.changes(tuple),0);
                         newTuple=PackedCriteria.withDepMins(newTuple,duration);
-                        profile.forStation(timeTable.transfers().depStationId(sameC)).add(newTuple);
+                        newFrontier.add(newTuple);
+                       // profile.setForStation(timeTable.transfers().depStationId(sameC),frontier.add(newTuple));
+                     //   profile.forStation(timeTable.transfers().depStationId(sameC)).add(newTuple);
                     });
+                profile.setForStation(timeTable.transfers().depStationId(sameC),newFrontier);
 
             }
         }
