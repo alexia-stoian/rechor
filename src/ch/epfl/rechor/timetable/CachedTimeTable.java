@@ -89,6 +89,7 @@ public class CachedTimeTable implements TimeTable {
     public Trips tripsFor(LocalDate date) {
         if (dateCached != date) {
             tripsCached = underlyingTimeTable.tripsFor(date);
+            connectionsCached = underlyingTimeTable.connectionsFor(date);
             dateCached = date;
         }
         return tripsCached;
@@ -103,6 +104,7 @@ public class CachedTimeTable implements TimeTable {
     @Override
     public Connections connectionsFor(LocalDate date) {
         if (dateCached != date) {
+            tripsCached = underlyingTimeTable.tripsFor(date);
             connectionsCached = underlyingTimeTable.connectionsFor(date);
             dateCached = date;
         }

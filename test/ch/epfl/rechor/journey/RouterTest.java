@@ -1,6 +1,8 @@
 package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.journey.*;
+import ch.epfl.rechor.timetable.CachedTimeTable;
+import ch.epfl.rechor.timetable.Stations;
 import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.mapped.FileTimeTable;
 
@@ -13,25 +15,29 @@ import java.util.NoSuchElementException;
 public class RouterTest {
 
     public static void main(String[] args) throws IOException {
-        Profile profile = createProfile();
-        var timeTable = FileTimeTable.in(Path.of("timetable"));
-//        int departure = stationId(timeTable, "Ecublens VD, UNIL-Sorge");
-        int departure = stationId(timeTable, "Ecublens VD, EPFL");
+        long tStart = System.nanoTime();
 
-        System.out.println(departure);
-        System.out.println(profile.forStation(departure));
-
-    }
-    private static Profile createProfile() throws IOException {
-        var timeTable = FileTimeTable.in(Path.of("timetable"));
-        var date = LocalDate.of(2025, Month.APRIL, 1);
-        var arrStationId = stationId(timeTable, "Gruyères");
-
+        TimeTable timeTable =
+                new CachedTimeTable(FileTimeTable.in(Path.of("timetable")));
+        Stations stations = timeTable.stations();
+        LocalDate date = LocalDate.of(2025, Month.APRIL, 1);
+        int depStationId = stationId(stations, "Ecublens VD, EPFL");
+        int arrStationId = stationId(stations, "Gruyères");
         Router router = new Router(timeTable);
-        return router.profile(date, arrStationId);
+        Profile profile = router.profile(date, arrStationId);
+        System.out.println(profile.forStation(depStationId).size());
+        System.out.println(profile.forStation(arrStationId).size());
+
+        Journey journey = JourneyExtractor
+                .journeys(profile, depStationId)
+                .get(32);
+        System.out.println(JourneyIcalConverter.toIcalendar(journey));
+
+        double elapsed = (System.nanoTime() - tStart) * 1e-9;
+        System.out.printf("Temps écoulé : %.3f s%n", elapsed);
+
     }
-    private static int stationId(TimeTable timeTable, String name) {
-        var stations = timeTable.stations();
+    private static int stationId(Stations stations, String name) {
         for (var i = 0; i < stations.size(); i += 1)
             if (stations.name(i).equals(name)) return i;
         throw new NoSuchElementException();
