@@ -1,5 +1,5 @@
 module ReCHor {
-    requires javafx.controls;
+   // requires javafx.controls;
     requires java.desktop;
     requires java.net.http;
 

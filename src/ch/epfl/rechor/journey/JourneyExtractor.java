@@ -49,6 +49,8 @@ public class JourneyExtractor {
         Connections connProfile = profile.connections();
         Stations statProfile = currentProfile.stations();
         LocalDate dateProfile = profile.date();
+
+
         pf.forEach((long criteria) ->
         {
             List<Journey.Leg> legs = new ArrayList<>();
@@ -69,15 +71,13 @@ public class JourneyExtractor {
                 Stop footDepStop = createStop(footDepStopName, footDepStopPlatformName, statProfile, depStationId);
 
                 int footArrIndex = currentProfile.stationId(connProfile.depStopId(linkIdentityConnection));
-                int footArrivalIndex = connProfile.depStopId(linkIdentityConnection);
-
                 Stop footArrStop = new Stop(statProfile.name(footArrIndex),
                         currentProfile.platformName(connProfile.depStopId(linkIdentityConnection)),
                         statProfile.longitude(footArrIndex),
                         statProfile.latitude(footArrIndex));
-
+                System.out.println(statProfile.name(depStationId)+"->"+statProfile.name(footArrIndex));
                 int footArrMins = currentProfile.transfers().minutesBetween
-                        (depStationId, currentProfile.stationId(footArrivalIndex));
+                        (depStationId,footArrIndex);
 
                 legs.add(new Journey.Leg.Foot(footDepStop,
                         dateProfile.atStartOfDay().plusMinutes(depMins),
@@ -85,6 +85,7 @@ public class JourneyExtractor {
                         dateProfile.atStartOfDay().plusMinutes(depMins).plusMinutes(footArrMins)));
 
             }
+
             long currentCriteria = criteria;
             ParetoFront nextPf;
 
@@ -151,7 +152,7 @@ public class JourneyExtractor {
                         statProfile.latitude(depStationIndex));
 
                 arrStop = new Stop(statProfile
-                        .name(currentProfile.stationId(arrStopIndex)),
+                        .name(arrStationIndex),
                         currentProfile.platformName(arrStopIndex),
                         statProfile.longitude(arrStationIndex),
                         statProfile.latitude(arrStationIndex));
@@ -162,7 +163,6 @@ public class JourneyExtractor {
                                 (connProfile.depMins(linkIdentityConnection)),
                         arrStop,
                         dateProfile.atStartOfDay()
-                                .plusMinutes(connProfile.depMins(linkIdentityConnection))
                                 .plusMinutes(connProfile.arrMins(currentConectionId)),
                         intermediateStops,
                         currentProfile.routes().vehicle(routIndex),
