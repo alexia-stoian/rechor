@@ -60,7 +60,7 @@ public class JourneyExtractor {
             int payload = payload(criteria);
 
             int linkIdentityConnection = Bits32_24_8.unpack24(payload);
-            int noIntermidiateStops;
+            int noIntermidiateStops=Bits32_24_8.unpack8(payload);
 
             if (currentProfile.stationId(connProfile.depStopId(linkIdentityConnection)) != depStationId)
             // there is a walking stage
@@ -75,7 +75,6 @@ public class JourneyExtractor {
                         currentProfile.platformName(connProfile.depStopId(linkIdentityConnection)),
                         statProfile.longitude(footArrIndex),
                         statProfile.latitude(footArrIndex));
-                System.out.println(statProfile.name(depStationId)+"->"+statProfile.name(footArrIndex));
                 int footArrMins = currentProfile.transfers().minutesBetween
                         (depStationId,footArrIndex);
 
@@ -115,20 +114,19 @@ public class JourneyExtractor {
                 // each intermediate stop is added to the list
                 while (noIntermidiateStops > 0) {
 
-                    int arrIndex = currentProfile.stationId
+                    int arrStationIdIntermediateStops = currentProfile.stationId
                             (connProfile.arrStopId(currentConectionId));
-                    arrStop = new Stop(statProfile.name(arrIndex), 
-                            currentProfile.platformName(connProfile.depStopId(currentConectionId)),
-                            statProfile.longitude(arrIndex),
-                            statProfile.latitude(arrIndex));
+                    arrStop = new Stop(statProfile.name(arrStationIdIntermediateStops),
+                            currentProfile.platformName(connProfile.arrStopId(currentConectionId)),
+                            statProfile.longitude(arrStationIdIntermediateStops),
+                            statProfile.latitude(arrStationIdIntermediateStops));
                     int nextConnectionId = connProfile
                             .nextConnectionId(currentConectionId);
 
                     LocalDateTime stopArrivaltTime = dateProfile.atStartOfDay()
                             .plusMinutes(connProfile.arrMins(currentConectionId));
                     LocalDateTime stopDepartureTime = dateProfile.atStartOfDay()
-                            .plusMinutes(connProfile.depMins
-                                    (connProfile.nextConnectionId(currentConectionId)));
+                            .plusMinutes(connProfile.depMins(nextConnectionId));
                     Journey.Leg.IntermediateStop intermediateStop =
                             new Journey.Leg.IntermediateStop(arrStop, 
                                     stopArrivaltTime, 
@@ -145,8 +143,7 @@ public class JourneyExtractor {
                 int arrStopIndex = connProfile.arrStopId(currentConectionId);
                 int arrStationIndex = currentProfile.stationId(arrStopIndex);
 
-                Stop depStop = new Stop(statProfile.name(
-                        currentProfile.stationId(depStopIndex)),
+                Stop depStop = new Stop(statProfile.name(depStationIndex),
                         currentProfile.platformName(depStopIndex),
                         statProfile.longitude(depStationIndex),
                         statProfile.latitude(depStationIndex));
@@ -158,6 +155,9 @@ public class JourneyExtractor {
                         statProfile.latitude(arrStationIndex));
 
                 //Create the transport leg
+
+                 tripIndex = connProfile.tripId(linkIdentityConnection);
+                 routIndex = profile.trips().routeId(tripIndex);
                 Journey.Leg.Transport transport = new Journey.Leg.Transport(depStop, 
                         dateProfile.atStartOfDay().plusMinutes
                                 (connProfile.depMins(linkIdentityConnection)),
@@ -203,7 +203,7 @@ public class JourneyExtractor {
                     != profile.arrStationId()) {
 
                 footArrivalStop = new Stop(statProfile.name(profile.arrStationId()),
-                        currentProfile.platformName(profile.arrStationId()),
+                        currentProfile.platformName(connProfile.arrStopId(currentConectionId)),
                         statProfile.longitude(profile.arrStationId()),
                         statProfile.latitude(profile.arrStationId()));
 

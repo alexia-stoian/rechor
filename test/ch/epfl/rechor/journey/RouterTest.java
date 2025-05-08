@@ -5,6 +5,7 @@ import ch.epfl.rechor.timetable.CachedTimeTable;
 import ch.epfl.rechor.timetable.Stations;
 import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.mapped.FileTimeTable;
+import com.sun.security.jgss.GSSUtil;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -20,17 +21,17 @@ public class RouterTest {
         TimeTable timeTable =
                 new CachedTimeTable(FileTimeTable.in(Path.of("timetable")));
         Stations stations = timeTable.stations();
-        LocalDate date = LocalDate.of(2025, Month.APRIL, 1);
+        LocalDate date = LocalDate.of(2025, Month.MARCH, 17);
         int depStationId = stationId(stations, "Ecublens VD, EPFL");
         int arrStationId = stationId(stations, "Gruyères");
         Router router = new Router(timeTable);
         Profile profile = router.profile(date, arrStationId);
-        System.out.println(profile.forStation(depStationId).size());
-        System.out.println(profile.forStation(arrStationId).size());
+        System.out.println(timeTable.stations().name(profile.arrStationId()));
 
         Journey journey = JourneyExtractor
                 .journeys(profile, depStationId)
                 .get(32);
+        System.out.println(journey.depStop().name());
         System.out.println(JourneyIcalConverter.toIcalendar(journey));
 
         double elapsed = (System.nanoTime() - tStart) * 1e-9;
