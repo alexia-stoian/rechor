@@ -34,7 +34,6 @@ public record Router(TimeTable timeTable) {
         for (int l = 0; l < (connections.size()); l++) {
 
             ParetoFront.Builder frontier = new ParetoFront.Builder();
-
             int thisTripId = connections.tripId(l);
             int arrStopId = connections.arrStopId(l);
             int arrStationId = timeTable.stationId(arrStopId);
@@ -70,7 +69,7 @@ public record Router(TimeTable timeTable) {
                     frontier.add(newTuple);
                 }
             });
-
+if(frontier.isEmpty())continue;
             ///Mise à jour de la frontière de la liaison
 
             //   ajouter à p[trp(l)] tous les tuples de f
@@ -104,7 +103,6 @@ public record Router(TimeTable timeTable) {
                     newTuple = PackedCriteria.withPayload(newTuple, Bits32_24_8.pack(finalI2,
                             noIntStops));
                     depFrontier.add(newTuple);
-                    profile.forStation(fromStationId).add(newTuple);
                 });
                 profile.forStation(fromStationId).addAll(depFrontier);
             }

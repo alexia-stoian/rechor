@@ -31,6 +31,7 @@ public class JourneyGeoJsonConverter {
     public String toGeoJson(Journey journey) {
         List<Stop> allStops = new ArrayList<>();
         allStops.add(journey.depStop()); //NU STIU DACA E BINE SI CU ASTA
+        //nici eu
 
         for (Journey.Leg leg : journey.legs()) {
             allStops.add(leg.depStop()); //NU STIU DACA E BINE SI CU ASTA
