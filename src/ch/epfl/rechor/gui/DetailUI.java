@@ -2,7 +2,6 @@ package ch.epfl.rechor.gui;
 
 import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.journey.Journey;
-import ch.epfl.rechor.journey.JourneyIcalConverter;
 import ch.epfl.rechor.journey.Vehicle;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.NodeOrientation;
@@ -35,19 +34,22 @@ public record DetailUI(Node rootNode) {
                 gridPane.add(new Text(FormatterFr.formatTime(leg.depTime())),0, rowIndex);
                 gridPane.add(new Circle(3),1,rowIndex);
                 gridPane.add(new Text(leg.depStop().name()),2,rowIndex);
-                gridPane.add(new Text(leg.depStop().platformName()),3,rowIndex);
+                gridPane.add(new Text("voie " +leg.depStop().platformName()),3,rowIndex);
                 rowIndex++;
+                System.out.println(((Journey.Leg.Transport) leg).vehicle());
 
                 gridPane.add(new ImageView(VehicleIcons.iconFor(((Journey.Leg.Transport) leg).vehicle())),0,rowIndex);
                 gridPane.add(new Text(FormatterFr.formatRouteDestination(((Journey.Leg.Transport) leg))),2,rowIndex,2,1);
                 rowIndex++;
                 if(!leg.intermediateStops().isEmpty())
                 {
+                    System.out.println("ok");
                     Accordion accordion=new Accordion();
                     StringBuilder title=new StringBuilder();
                     title.append(leg.intermediateStops().size()).
                             append(leg.intermediateStops().size()==1 ? "arrêt, " : "arrêts, ").
                             append(leg.duration()).append(" min");
+
                     GridPane intermediateStopPane=new GridPane();
                     int rowInterStops=0;
                     while(rowInterStops<leg.intermediateStops().size()) {
@@ -60,7 +62,9 @@ public record DetailUI(Node rootNode) {
                                 append(intermediateStop.stop().name());
 
                         intermediateStopPane.addRow(rowInterStops,new Text(str.toString()));
+                        rowInterStops++;
                     }
+                    //accordion.getPanes().add(intermediateStopPane);
                     accordion.setExpandedPane(new TitledPane(title.toString(),intermediateStopPane));
                     gridPane.add(accordion,2,rowIndex,2,1);
                     rowIndex++;
