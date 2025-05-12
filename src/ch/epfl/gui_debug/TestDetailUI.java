@@ -1,10 +1,7 @@
 package ch.epfl.gui_debug;
 
 import ch.epfl.rechor.gui.DetailUI;
-import ch.epfl.rechor.journey.Journey;
-import ch.epfl.rechor.journey.JourneyExtractor;
-import ch.epfl.rechor.journey.Profile;
-import ch.epfl.rechor.journey.Router;
+import ch.epfl.rechor.journey.*;
 import ch.epfl.rechor.timetable.CachedTimeTable;
 import ch.epfl.rechor.timetable.Stations;
 import ch.epfl.rechor.timetable.TimeTable;
@@ -20,6 +17,7 @@ import javafx.stage.Stage;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 public class TestDetailUI extends Application {
@@ -37,17 +35,16 @@ public class TestDetailUI extends Application {
         TimeTable timeTable = new CachedTimeTable(
                 FileTimeTable.in(Path.of("timetable")));
         Stations stations = timeTable.stations();
-        LocalDate date = LocalDate.of(2025, Month.APRIL, 15);
+        LocalDate date = LocalDate.of(2025, Month.APRIL, 14);
         int depStationId = stationId(stations, "Lausanne");
-        int arrStationId = stationId(stations, "Gruyères");
+        int arrStationId = stationId(stations, "Echandens, Chocolatière");
         Router router = new Router(timeTable);
         Profile profile = router.profile(date, arrStationId);
-        Journey journey = JourneyExtractor
-                .journeys(profile, depStationId)
-                .get(36);
+        List<Journey> journey = JourneyExtractor
+                .journeys(profile, depStationId);
 
         ObservableValue<Journey> journeyO =
-                new SimpleObjectProperty<>(journey);
+                new SimpleObjectProperty<>(journey.get(3));
         DetailUI detailUI = DetailUI.create(journeyO);
         Pane root = new BorderPane(detailUI.rootNode());
 
@@ -56,5 +53,7 @@ public class TestDetailUI extends Application {
         primaryStage.setMinHeight(600);
         primaryStage.show();
     }
+
+
 
 }

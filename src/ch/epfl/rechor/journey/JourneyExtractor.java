@@ -167,7 +167,7 @@ public class JourneyExtractor {
                         intermediateStops,
                         currentProfile.routes().vehicle(routIndex),
                         currentProfile.routes().name(routIndex),
-                        profile.trips().destination(routIndex));
+                        profile.trips().destination(tripIndex));
 
                 legs.add(transport);
                 nextPf = profile.forStation(currentProfile.stationId(arrStopIndex));
