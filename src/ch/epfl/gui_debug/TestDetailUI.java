@@ -35,16 +35,16 @@ public class TestDetailUI extends Application {
         TimeTable timeTable = new CachedTimeTable(
                 FileTimeTable.in(Path.of("timetable")));
         Stations stations = timeTable.stations();
-        LocalDate date = LocalDate.of(2025, Month.APRIL, 14);
+        LocalDate date = LocalDate.of(2025, Month.APRIL, 15);
         int depStationId = stationId(stations, "Lausanne");
-        int arrStationId = stationId(stations, "Echandens, Chocolatière");
+        int arrStationId = stationId(stations, "Ecublens VD, EPFL");
         Router router = new Router(timeTable);
         Profile profile = router.profile(date, arrStationId);
         List<Journey> journey = JourneyExtractor
                 .journeys(profile, depStationId);
 
         ObservableValue<Journey> journeyO =
-                new SimpleObjectProperty<>(journey.get(3));
+                new SimpleObjectProperty<>(journey.isEmpty()? null:journey.get(32));
         DetailUI detailUI = DetailUI.create(journeyO);
         Pane root = new BorderPane(detailUI.rootNode());
 
