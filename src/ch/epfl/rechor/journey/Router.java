@@ -100,6 +100,8 @@ if(frontier.isEmpty())continue;
                             connections.tripPos(finalI2);
                     newTuple = PackedCriteria.withDepMins(PackedCriteria.withPayload(tuple,Bits32_24_8.pack(finalI2,
                             noIntStops)), d);
+
+
                     newTuple = PackedCriteria.withPayload(newTuple, Bits32_24_8.pack(finalI2,
                             noIntStops));
                     depFrontier.add(newTuple);

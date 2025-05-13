@@ -28,10 +28,12 @@ public final class JourneyIcalConverter {
         LocalDateTime currentTime = LocalDateTime.now();
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss");
         IcalBuilder builder = new IcalBuilder();
+        System.out.println(journey.legs().size());
         for (Journey.Leg leg : journey.legs()) {
+
             description.append(leg instanceof Journey.Leg.Foot
-                    ? FormatterFr.formatLeg((Journey.Leg.Foot) leg)
-                    : FormatterFr.formatLeg((Journey.Leg.Transport) leg) );
+                    ? FormatterFr.formatLeg(((Journey.Leg.Foot) leg))
+                    : FormatterFr.formatLeg(((Journey.Leg.Transport) leg)) );
             description.append("\\n");
         }
         description.deleteCharAt(description.length() - 1);

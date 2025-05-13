@@ -14,7 +14,7 @@ import java.util.Map;
  * @author Alexia Teodora Stoian (400482)
  * @author Diana-Andreea Ionita (392170)
  */
-public class JourneyGeoJsonConverter {
+public final class JourneyGeoJsonConverter {
     /**
      * Private constructor for non instantiable
      */
@@ -28,7 +28,7 @@ public class JourneyGeoJsonConverter {
      * @param journey the given journey
      * @return the respective GeoJson document resulted from the journey
      */
-    public String toGeoJson(Journey journey) {
+    public static String toGeoJson(Journey journey) {
         List<Stop> allStops = new ArrayList<>();
         allStops.add(journey.depStop()); //NU STIU DACA E BINE SI CU ASTA
         //nici eu
@@ -40,6 +40,7 @@ public class JourneyGeoJsonConverter {
             }
             allStops.add(leg.arrStop()); // NU STIU DACA E BINE SI CU ASTA
         }
+
         allStops.add(journey.arrStop()); // NU STIU DACA E BINE SI CU ASTA
 
         List<Json> allCoord = getCoord(allStops);
@@ -64,17 +65,18 @@ public class JourneyGeoJsonConverter {
         List<Double> last = null;
 
         for (Stop stop : allStops) {
+            System.out.println(stop.name());
             double power = Math.pow(10, 5);
             double longitude = Math.round(stop.longitude() * power) / power;
             double latitude = Math.round(stop.latitude() * power) / power;
             List<Double> current = List.of(longitude, latitude);
 
-            if (last == null || last.equals(current)) {
+         //   if (last == null || last.equals(current)) {
                 allCoord.add(new Json.JArray(List.of(
                         new Json.JNumber(longitude),
                         new Json.JNumber(latitude))));
-                last = current;
-            }
+//                last = current;
+//            }
         }
 
         return allCoord;
