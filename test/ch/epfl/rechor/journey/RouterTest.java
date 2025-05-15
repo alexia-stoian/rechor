@@ -24,8 +24,6 @@ public class RouterTest {
         LocalDate date = LocalDate.of(2025, Month.APRIL, 15);
         int depStationId = stationId(stations, "Lausanne");
         int arrStationId = stationId(stations, "Gruyères");
-        //int arrStationId = stationId(stations, "Lausanne, Bellerive");
-
         Router router = new Router(timeTable);
         Profile profile = router.profile(date, arrStationId);
         System.out.println(timeTable.stations().name(profile.arrStationId()));
