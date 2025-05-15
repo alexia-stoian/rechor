@@ -62,8 +62,7 @@ public record DetailUI(Node rootNode) {
         ScrollPane scrollPane = new ScrollPane(stackPane1);
         scrollPane.getStylesheets().add("detail.css");
         scrollPane.setId("detail");
-        Text noJourney = new Text("Aucun voyage");
-        noJourney.setVisible(false);
+
         gridPane.setId("legs");
         gridPane.getStylesheets().add("detail.css");
         int rowIndex = 0;
@@ -110,7 +109,7 @@ public record DetailUI(Node rootNode) {
                 if (!leg.intermediateStops().isEmpty()) {
                     StringBuilder title = new StringBuilder();
                     title.append(leg.intermediateStops().size()).
-                            append(leg.intermediateStops().size() == 1 ? "arrêt, " : "arrêts, ").
+                            append(leg.intermediateStops().size() == 1 ? " arrêt, " : " arrêts, ").
                             append(FormatterFr.formatDuration(leg.duration()));
 
                     GridPane intermediateStopPane = new GridPane();
@@ -156,9 +155,8 @@ public record DetailUI(Node rootNode) {
     private static VBox getvBox(ObservableValue<Journey> journeyO, Pane linePane, MyGridPane gridPane) {
         StackPane stackPane2 = new StackPane(linePane, gridPane);
 
-
         Button buttonMap = new Button("Carte");
-        buttonMap.setOnAction(_ -> {
+        buttonMap.setOnAction(e -> {
             String g = JourneyGeoJsonConverter.toGeoJson(journeyO.getValue());
 
             try {
