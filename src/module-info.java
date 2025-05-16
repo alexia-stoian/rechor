@@ -3,6 +3,7 @@ module ReCHor {
     requires java.desktop;
     requires java.net.http;
     requires java.xml.crypto;
+    requires java.management;
 
     exports ch.epfl.rechor;
     exports ch.epfl.rechor.gui;
