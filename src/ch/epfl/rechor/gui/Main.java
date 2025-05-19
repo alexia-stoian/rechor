@@ -2,71 +2,109 @@ package ch.epfl.rechor.gui;
 
 import ch.epfl.rechor.StopIndex;
 import ch.epfl.rechor.journey.Journey;
+import ch.epfl.rechor.journey.JourneyExtractor;
+import ch.epfl.rechor.journey.Profile;
+import ch.epfl.rechor.journey.Router;
+import ch.epfl.rechor.timetable.Stations;
 import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.mapped.FileTimeTable;
 import javafx.application.Application;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.ObjectBinding;
+import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.Scene;
 import javafx.scene.control.SplitPane;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.Month;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
-
-public class Main extends Application {
+public final class Main extends Application {
+    private ObjectBinding<List<Journey>> journeysO;
 
     public static void main(String[] args) {
         launch(args);
     }
 
+    private static int stationId(Stations stations, String name) {
+        for (int i = 0; i < stations.size(); i++) {
+            if (stations.name(i).equals(name)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     @Override
     public void start(Stage primaryStage) throws Exception {
-        primaryStage.setMinWidth(800);
-        primaryStage.setMaxHeight(600);
+        // 1. Load timetable
         TimeTable timeTable = FileTimeTable.in(Path.of("timetable"));
-
 
         List<String> stationNames = new ArrayList<>();
         Map<String, String> map = new HashMap<>();
-        for (int i = 0; i < timeTable.stations().size(); i++) {
-            stationNames.add(timeTable.stations().name(i));
-            int j=0;
-            while(    j<timeTable.stationAliases().size()&&j<timeTable.stations().size()&&!timeTable.stationAliases().stationName(j).equals(timeTable.stations().name(i)))
-            {
-                j++;
-            }
-           if( j<timeTable.stationAliases().size()&&j<timeTable.stations().size()) map.put(timeTable.stations().name(i), timeTable.stationAliases().alias(j));
 
+        for (int i = 0; i < timeTable.stations().size(); i++) {
+            String name = timeTable.stations().name(i);
+            stationNames.add(name);
         }
+
+        for (int j = 0; j < timeTable.stationAliases().size(); j++) {
+            String alias = timeTable.stationAliases().alias(j);
+            String realName = timeTable.stationAliases().stationName(j);
+            map.put(realName, alias);
+        }
+
         StopIndex stopIndex = new StopIndex(stationNames, map);
 
-        ObservableValue<List<Journey>> listObservableValue = new SimpleObjectProperty<>();
-        SplitPane center = new SplitPane();
-        DetailUI detailUI = new DetailUI(center);
-        BorderPane borderPane = new BorderPane();
+        ObjectProperty<Journey> selectedJourney = new SimpleObjectProperty<>();
+        QueryUI queryUI = QueryUI.create(stopIndex);
 
-        QueryUI top = new QueryUI(borderPane, null, null, null, null);
+        journeysO = Bindings.createObjectBinding(
+                () -> {
+                    ObservableValue<String> from = queryUI.depStopO();
+                    ObservableValue<String> to = queryUI.arrStopO();
 
-        StopField depStop = new StopField(new TextField(), top.depStopO());
-        StopField arrStop = new StopField(new TextField(), top.arrStopO());
-        SummaryUI summaryUI = new SummaryUI(center, null);
-        ObservableValue<String> depO = new SimpleObjectProperty<>(depStop.stopO().getValue());
-        ObservableValue<String> arrO = new SimpleObjectProperty<>(arrStop.stopO().getValue());
+                    if (from.getValue() == null || to.getValue() == null) {
+                        return List.of();
+                    }
+                    int dep = stationId(timeTable.stations(), from.getValue());
+                    int arr = stationId(timeTable.stations(), to.getValue());
+                    if (arr < 0 || dep < 0) return List.of();
+
+                    LocalDate date = LocalDate.of(2025, Month.APRIL, 15);
+                    Router router = new Router(timeTable);
+
+                    Profile profile = router.profile(date, arr);
+
+                    return JourneyExtractor.journeys(profile, dep);
 
 
-        borderPane.setCenter(center);
-       // borderPane.setTop(top.rootNode());
-        Scene scene = new Scene(borderPane);
+                },
+
+                queryUI.depStopO(), queryUI.arrStopO(), queryUI.dateO()
+        );
+        SummaryUI summaryUI = SummaryUI.create(journeysO, queryUI.timeO());
+        
+
+        selectedJourney.bind(summaryUI.selectedJourneyO());
+        DetailUI detailUI = DetailUI.create(selectedJourney);
+        SplitPane splitPane = new SplitPane(summaryUI.rootNode(), detailUI.rootNode());
+
+        BorderPane root = new BorderPane();
+        root.setTop(queryUI.rootNode());
+        root.setCenter(splitPane);
+        Scene scene = new Scene(root);
         primaryStage.setScene(scene);
+        primaryStage.setMinWidth(800);
+        primaryStage.setMinHeight(600);
         primaryStage.show();
 
     }
