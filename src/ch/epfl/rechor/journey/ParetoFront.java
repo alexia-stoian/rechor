@@ -127,6 +127,8 @@ public class ParetoFront {
          * @return the new builder
          */
         public Builder add(long packedTuple) {
+
+
             boolean isDominated = false;
             boolean[] mustErase = new boolean[this.size];
             int noErased = 0;

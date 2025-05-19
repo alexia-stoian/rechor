@@ -37,7 +37,7 @@ public class TestDetailUI extends Application {
         Stations stations = timeTable.stations();
         LocalDate date = LocalDate.of(2025, Month.APRIL, 15);
         int depStationId = stationId(stations, "Lausanne");
-        int arrStationId = stationId(stations, "Ecublens VD, EPFL");
+        int arrStationId = stationId(stations, "Fafleralp");
         Router router = new Router(timeTable);
         Profile profile = router.profile(date, arrStationId);
         List<Journey> journey = JourneyExtractor
