@@ -25,7 +25,6 @@ import java.util.List;
 
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
 
-
     public static SummaryUI create(ObservableValue<List<Journey>> listObservableJourney, ObservableValue<LocalTime> timeJourney) {
 
         List<Journey> journeys = listObservableJourney.getValue();
@@ -33,27 +32,52 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
 
         ListView<Journey> listView = new ListView<>();
         listView.getStylesheets().add("summary.css");
+//
         listView.setItems(FXCollections.observableArrayList(journeys));
-        listView.setCellFactory(lv -> new MyListCell());
-        int index=0;
-        for(Journey journey : listObservableJourney.getValue())
-        {
-            if(timeJourney.getValue().isBefore(journey.depTime().toLocalTime()))
-            {
+           listView.setCellFactory(lv -> new MyListCell());
 
-                 index=listObservableJourney.getValue().indexOf(journey);
-                 break;
+        //
+//        for (Journey journey : listObservableJourney.getValue()) {
+//            if (timeJourney.getValue().isBefore(journey.depTime().toLocalTime())) {
+//
+//                index = listObservableJourney.getValue().indexOf(journey);
+//                break;
+//            }
+//        }
+//        listView.getSelectionModel().select(index);
+        SimpleObjectProperty<Journey> selected = new SimpleObjectProperty<>();
+
+        listObservableJourney.addListener((obs, oldList, newList) -> {
+            if (newList == null || newList.isEmpty()) {
+                listView.setItems(FXCollections.observableArrayList());
+                selected.set(null);
+            } else {
+                listView.setItems(FXCollections.observableArrayList(newList));
+                LocalTime time = timeJourney.getValue();
+                int index = 0;
+                if (time != null) {
+                    for (Journey journey : newList) {
+                        if (time.isBefore(journey.depTime().toLocalTime())) {
+                            index = newList.indexOf(journey);
+                            break;
+                        }
+                    }
+                }
+                listView.getSelectionModel().select(index);
+                selected.set(newList.get(index));
             }
-        }
-       listView.getSelectionModel().select(index);
-        SimpleObjectProperty<Journey> selected = new SimpleObjectProperty<>(journeys.get(index));
+        });
 
         listView.getSelectionModel().selectedItemProperty().addListener(
                 (obs, oldVal, newVal) -> selected.set((Journey) newVal)
         );
+        listView.setCellFactory(lv -> new MyListCell());
+
+        listView.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> selected.set(newVal)
+        );
 
         return new SummaryUI(listView, selected);
-
     }
 
     private static class MyListCell extends ListCell<Journey> {
@@ -96,22 +120,21 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                     center.getChildren().clear();
                     dep.getStyleClass().add("dep-arr");
                     arr.getStyleClass().add("dep-arr");
-                    center.setPrefSize(0,0);
+                    center.setPrefSize(0, 0);
                     dep.setRadius(3);
                     arr.setRadius(3);
 
                     arr.setCenterX(getWidth() - 5);
                     dep.setCenterX(5);
 
-                    dep.setCenterY(center.getHeight()/2.0);
-                    arr.setCenterY(center.getHeight()/2.0);
+                    dep.setCenterY(center.getHeight() / 2.0);
+                    arr.setCenterY(center.getHeight() / 2.0);
 
                     line.setStartX(dep.getCenterX());
                     line.setEndX(arr.getCenterX());
 
-
-                    line.setStartY(getHeight()/2);
-                    line.setEndY(getHeight()/2);
+                    line.setStartY(getHeight() / 2);
+                    line.setEndY(getHeight() / 2);
 
                     center.getChildren().add(dep);
                     center.getChildren().add(arr);
@@ -142,7 +165,6 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             top.getStyleClass().add("route");
             borderPane = new BorderPane(center, top, right, bottom, left);
             borderPane.getStyleClass().add("journey");
-
         }
 
         @Override
@@ -152,8 +174,6 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                 setText(null);
                 setGraphic(null);
             } else {
-
-
                 dep.getStyleClass().add("dep-arr");
                 arr.getStyleClass().add("dep-arr");
                 int index = 0;
@@ -176,7 +196,6 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                     }
                 }
                 transferCircle.removeLast();
-
 
                 vehicle.setImage(VehicleIcons.iconFor(((Journey.Leg.Transport) journey.legs().get(index)).vehicle()));
                 vehicle.setFitHeight(20);

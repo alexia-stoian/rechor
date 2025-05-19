@@ -2,6 +2,7 @@ package ch.epfl.rechor.gui;
 
 import ch.epfl.rechor.StopIndex;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -22,14 +23,40 @@ public record StopField(TextField textField, ObservableValue<String> stopO) {
 
         Popup popup = new javafx.stage.Popup();
         popup.setHideOnEscape(true);
+        popup.setAutoHide(true);//nush daca asta trb
         ListView<String> listView = new ListView<>();
         listView.setFocusTraversable(false);
         listView.setMaxHeight(240);
+        textField.textProperty().addListener((obs, oldVal, newVal) -> {
+            stopProperty.set(newVal);
+        });
+
+        ObservableList<String> results = FXCollections.observableArrayList();
+        ChangeListener<String> listenerText = (obs, oldValue, newValue) -> {
+
+            results.setAll(stopIndex.stopsMatching(newValue, 30));
+            if (!results.isEmpty()) {
+                listView.getSelectionModel().select(0);
+                popup.setAnchorX(textField.localToScreen(textField.getBoundsInLocal()).getMinX());
+                popup.setAnchorY(textField.localToScreen(textField.getBoundsInLocal()).getMinY());
+            }
+        };
+        textField.textProperty().addListener(listenerText);
+        textField.textProperty().addListener((obs, oldVal, newVal) -> {
+            stopProperty.set(newVal);
+            results.setAll(stopIndex.stopsMatching(newVal, 30));//nu stiu ce nr trb pus aici
+            if (!results.isEmpty()) {
+                listView.getSelectionModel().select(0);
+                if (!popup.isShowing())
+                    popup.show(textField, textField.localToScreen(0, textField.getHeight()).getX(),
+                            textField.localToScreen(0, textField.getHeight()).getY());
+            } else popup.hide();
+
+        });
 
         popup.getContent().add(listView);
-        ObservableList<String> results = FXCollections.observableArrayList();
-        listView.setItems(results);
 
+        listView.setItems(results);
         textField.addEventHandler(KEY_PRESSED, e -> {
             int index = listView.getSelectionModel().getSelectedIndex();
             if (e.getCode() == KeyCode.DOWN && index < listView.getItems().size() - 1) {
@@ -41,19 +68,14 @@ public record StopField(TextField textField, ObservableValue<String> stopO) {
                 listView.scrollTo(index);
                 e.consume();
             }
-
         });
-        textField.focusedProperty().addListener((observer, wasFocused, isNewFocused) -> {
-            if (isNewFocused) {
-                results.setAll(stopIndex.stopsMatching(textField.getText(), 100));//nu stiu ce nr trb pus aici
-                listView.getSelectionModel().select(0);
-                popup.show(textField, textField.getWidth(), textField.getWidth());
-            } else {
+        textField.focusedProperty().addListener((obs, oldValue, newValue) -> {
+            if (!newValue) {
+                if (!listView.getSelectionModel().isEmpty()) {
+                    textField.setText(listView.getSelectionModel().getSelectedItem());
+                }
                 popup.hide();
-                stopProperty.set(listView.getSelectionModel().getSelectedItem());
-                textField.setText(listView.getSelectionModel().getSelectedItem());
             }
-
         });
         return new StopField(textField, stopProperty);
     }

@@ -4,6 +4,7 @@
 001B
 001G
 005B
+005D
 01
 041F
 041G
@@ -47,7 +48,6 @@
 1Blau
 1a
 2
-2 Rot
 2/3
 20
 200S
@@ -64,7 +64,6 @@
 2a
 2b
 3
-3 Gruen
 3/4
 30
 30/1
@@ -157,7 +156,6 @@ A1
 A1-2
 A2
 A3
-A32
 A4
 A5
 A6
@@ -194,6 +192,7 @@ Aarau, Allmendweg
 Aarau, Alte Badanstalt
 Aarau, Amthaus
 Aarau, Bahnhof
+Aarau, Bahnhof Süd
 Aarau, Bavaria
 Aarau, Berufsschule
 Aarau, Binzenhof
@@ -443,6 +442,7 @@ Aeschi SO, Bolkenstrasse
 Aeschi SO, Dorf
 Aeschi SO, Kirche
 Aeschi SO, Ost
+Aeschi SO, Schulhaus
 Aeschi b. Spiez, Adelmatt
 Aeschi b. Spiez, Alleestrasse
 Aeschi b. Spiez, Friedegg
@@ -469,6 +469,7 @@ Aeschlen b. O., Langenegg
 Aeschlen ob Gunten, Dorf
 Aeschlen ob Gunten, Erliboden
 Aeschlen ob Gunten, Mattikehr
+Aeschlen ob Gunten, Panorama
 Aetigkofen, Dorf
 Aetingen, Fröscheren
 Aetingen, Post
@@ -1064,6 +1065,7 @@ Amsteg, Grund/Seilbahn
 Amsteg, Post
 Amsteg, Schulhaus
 Amsteg, St. Anton
+Amsterdam Centraal
 Amtzell, Fohlenweide
 Amtzell, Geiselharz
 Amtzell, Hinterholz
@@ -1467,7 +1469,6 @@ Areuse Littorail, gare
 Areuse, Les Isles
 Arezen, Fatscha
 Arezen, alte Post
-Argenbühl, Abzw. Burg B12
 Argenbühl, Albris
 Argenbühl, Alperts
 Argenbühl, Artisberg
@@ -1477,7 +1478,6 @@ Argenbühl, Buchweiher
 Argenbühl, Christazhofen
 Argenbühl, Davids
 Argenbühl, Eglofs
-Argenbühl, Eglofstal
 Argenbühl, Eisenharz Ort
 Argenbühl, Enkenhofen
 Argenbühl, Gaischachen Geray
@@ -1736,6 +1736,7 @@ Aubecourt
 Aubenas Gare Routière
 Aubenas Place de la Paix
 Aubiat
+Aubignas Pignatelles
 Aubonne, Bougy-St-Martin
 Aubonne, Curzilles
 Aubonne, La Levette
@@ -1917,7 +1918,6 @@ Avry-sur-Matran, centre com.
 Avry-sur-Matran, village
 Avry-sur-Matran, école
 Avrée
-Avstrijski Gradec
 Avully, Bachères
 Avully, Eaumorte hameau
 Avully, Gennecy
@@ -2065,6 +2065,7 @@ B 191
 B 192
 B 193
 B 195
+B 1973
 B 2
 B 20
 B 200
@@ -2838,6 +2839,7 @@ B 972
 B 973
 B 974
 B 976
+B 977
 B 9774
 B 9775
 B 983
@@ -3229,7 +3231,6 @@ Bad Buchau, Henauhof
 Bad Buchau, Kappel
 Bad Buchau, Kappel Gewerbegeb.
 Bad Buchau, Post
-Bad Ifferten
 Bad Krozingen
 Bad Krozingen, Schulzentrum
 Bad Niedernau
@@ -3520,6 +3521,8 @@ Baggwil, Dorf
 Baggwil, Graben
 Bagnac
 Bahn-2000-Strecke
+Baienbach
+Baienbach, Blitzenreuter Str.
 Baienfurt, Achtalschule
 Baienfurt, Feuerwehrhaus
 Baienfurt, Rainpadent
@@ -4244,6 +4247,42 @@ Bercher, gare
 Bercher, village
 Berentzwiller, Centre
 Berg
+Berg (RV), Abzw. Kernen
+Berg (RV), Abzw. Kleintobel
+Berg (RV), Abzw. Matzenhofen
+Berg (RV), Abzw. Unterloch
+Berg (RV), Aichach
+Berg (RV), Bachmaier
+Berg (RV), Baien
+Berg (RV), Basenberg
+Berg (RV), Berg Schule
+Berg (RV), Brunnenplatz
+Berg (RV), Dietenhofen
+Berg (RV), Ettishofen
+Berg (RV), Goldehub
+Berg (RV), Grosstoblerstrasse
+Berg (RV), Horrach
+Berg (RV), Inntobel
+Berg (RV), Kasernen
+Berg (RV), Kasernen Hauptstr.
+Berg (RV), KiGa Panoramastr.
+Berg (RV), Kleint. Im Schorren
+Berg (RV), Kleint. Martinstr.
+Berg (RV), Kleintobler Höhe
+Berg (RV), Matzenhofen
+Berg (RV), Oberbelzenhofen
+Berg (RV), Rafi
+Berg (RV), Ramsee
+Berg (RV), Rosenhäusle
+Berg (RV), Sonntagen
+Berg (RV), Strass
+Berg (RV), Tiergarten
+Berg (RV), Unterlupberg
+Berg (RV), Vockenweiler
+Berg (RV), Weiler
+Berg (RV), Weilerhalde
+Berg (RV),Abz. Grossbaumgarten
+Berg (RV),Wilhelm-Gindele-Str.
 Berg FR, Restaurant
 Berg Ortsmitte, Kressbronn
 Berg SG, Brühl
@@ -4498,6 +4537,7 @@ Bern, Unitobler
 Bern, Universität
 Bern, Untermattweg
 Bern, Viktoriaplatz
+Bern, Waisenhausplatz
 Bern, Wander
 Bern, Wankdorf Center
 Bern, Wankdorf City
@@ -4635,6 +4675,7 @@ Bettborn Grand Rue
 Betten Dorf
 Bettenhausen, Dorf
 Bettenhausen, Post
+Bettenreute
 Bettens, croisée
 Bettens, village
 Bettingen, Altes Zollhaus
@@ -4735,8 +4776,8 @@ Bex, Résidence
 Bex, Servanne
 Bex, bif. Salaz
 Bex, place de la gare
+Bex, route d'Aigle
 Bex, route des Monts bif.
-Bex, rte d'Aigle
 Bex, rte de Chiètres
 Bex, sous-gare
 Bex, temple
@@ -5201,6 +5242,7 @@ Blickensdorf, Dorf
 Blickensdorf, H. Waldmann-Str
 Blignou (Ayent), Corbarare
 Blignou (Ayent), Promanson
+Blitzenreute, Engel
 Blitzenreute, Raiba
 Blitzingen
 Blitzingen, Dorfplatz
@@ -7148,7 +7190,6 @@ Chambésy
 Chambésy, Caron
 Chambésy, Fontaine
 Chambésy, Foretaille
-Chambésy, Le Reposoir
 Chambésy, Pierrière
 Chambésy, Plage du Vengeron
 Chambésy, Ravin
@@ -7860,7 +7901,6 @@ Colombier NE, Cent-Pas
 Colombier NE, Cescole
 Colombier NE, Rue de L'Etang
 Colombier NE, St-Etienne
-Colombier NE, allée du Port
 Colombier NE, ch. des Ecoliers
 Colombier NE, giratoire gare
 Colombier VD, En Plan
@@ -8308,7 +8348,6 @@ Cressier NE, gare
 Crest
 Creutzwald gare Routière
 Creux-de-Genthod
-Creux-de-Genthod, gare
 Cries
 Crissier, Arc-en-Ciel
 Crissier, Bré
@@ -8437,7 +8476,6 @@ Céligny, village
 Cévins-Échangeur
 D
 D-F
-D1
 D4
 DE
 DH
@@ -8460,6 +8498,7 @@ Daillon, la Chapelle
 Daillon, la Vella
 Dallenwil
 Dallenwil (Wirzwelibahn)
+Dallenwil, Bahnhof
 Dalpe, Campiano
 Dalpe, Cornone
 Dalpe, Valle
@@ -8812,6 +8851,7 @@ Dietikon
 Dietikon Schöneggstrasse
 Dietikon Stoffelbach
 Dietikon, Bahnhof
+Dietikon, Bergfrieden Bahnhof
 Dietikon, Birmensdorferstrasse
 Dietikon, Dörfli
 Dietikon, Gyrhalden
@@ -8830,6 +8870,7 @@ Dietikon, Oetwilerstrasse
 Dietikon, Pestalozzi
 Dietikon, Rapidplatz
 Dietikon, Schäflibach
+Dietikon, Schöneggstrasse Bhf
 Dietikon, Schönenwerd
 Dietikon, Silbern
 Dietikon, Sommerau
@@ -8837,6 +8878,7 @@ Dietikon, Stadthalle Ost
 Dietikon, Stadthaus
 Dietikon, Staffelackerstrasse
 Dietikon, Stelzenacker
+Dietikon, Stoffelbach Bahnhof
 Dietikon, Wasserburg
 Dietikon, Weidstrasse
 Dietikon, Weinberg
@@ -9278,6 +9320,7 @@ E12
 E13
 E15
 E16
+E57
 EC 10
 EC 10006
 EC 10010
@@ -9354,7 +9397,6 @@ EC 20
 EC 21
 EC 22
 EC 23
-EC 25
 EC 2558
 EC 2559
 EC 2577
@@ -9364,20 +9406,32 @@ EC 296
 EC 297
 EC 30
 EC 30046
+EC 30060
+EC 30065
 EC 30110
 EC 30155
 EC 30156
+EC 30559
 EC 31
+EC 31107
+EC 31109
+EC 31207
+EC 31307
+EC 31309
+EC 31313
+EC 31315
+EC 31317
+EC 31407
 EC 31459
 EC 32
 EC 33
 EC 34
 EC 35
 EC 35951
+EC 35955
 EC 36
 EC 37
 EC 40
-EC 408
 EC 41
 EC 42
 EC 43
@@ -9405,10 +9459,30 @@ EC 96
 EC 97
 EC 98
 EC 99
+ESC P
+ESC T
 EV
 EV 2020
 EV 253
 EV 2566
+EV 603
+EV 604
+EV 605
+EV 606
+EV 607
+EV 608
+EV 609
+EV 610
+EV 611
+EV 612
+EV 613
+EV 614
+EV 615
+EV 616
+EV 617
+EV 618
+EV 619
+EV 620
 EV 70
 EV 71
 EV 72
@@ -9500,8 +9574,6 @@ EXT 15
 EXT 2
 EXT 2027
 EXT 2048
-EXT 2104
-EXT 2106
 EXT 2126
 EXT 2128
 EXT 2130
@@ -9514,7 +9586,6 @@ EXT 2143
 EXT 2155
 EXT 2156
 EXT 2302
-EXT 2304
 EXT 23500
 EXT 23509
 EXT 23511
@@ -9585,6 +9656,8 @@ EXT 31074
 EXT 31076
 EXT 31078
 EXT 31080
+EXT 31082
+EXT 31086
 EXT 31088
 EXT 31089
 EXT 31090
@@ -9594,6 +9667,7 @@ EXT 31096
 EXT 31097
 EXT 31098
 EXT 31099
+EXT 31100
 EXT 31101
 EXT 31102
 EXT 31103
@@ -9615,7 +9689,12 @@ EXT 31119
 EXT 31121
 EXT 31123
 EXT 31128
+EXT 31129
 EXT 31131
+EXT 31133
+EXT 31135
+EXT 31137
+EXT 31139
 EXT 31140
 EXT 31142
 EXT 31143
@@ -9634,6 +9713,7 @@ EXT 31157
 EXT 31158
 EXT 31159
 EXT 31160
+EXT 31161
 EXT 31162
 EXT 31163
 EXT 31165
@@ -9700,16 +9780,23 @@ EXT 31248
 EXT 31258
 EXT 31259
 EXT 31260
+EXT 31261
 EXT 31262
+EXT 31263
 EXT 31264
 EXT 31265
 EXT 31267
 EXT 31268
+EXT 31272
+EXT 31273
+EXT 31274
 EXT 31276
 EXT 31279
 EXT 31280
 EXT 31282
 EXT 31284
+EXT 31288
+EXT 31290
 EXT 31291
 EXT 31295
 EXT 31297
@@ -9727,6 +9814,8 @@ EXT 31310
 EXT 31312
 EXT 31314
 EXT 31316
+EXT 31322
+EXT 31324
 EXT 31325
 EXT 31327
 EXT 31329
@@ -9735,9 +9824,12 @@ EXT 31349
 EXT 31350
 EXT 31361
 EXT 31362
+EXT 31363
 EXT 31364
 EXT 31365
 EXT 31369
+EXT 31378
+EXT 31380
 EXT 31381
 EXT 31385
 EXT 31386
@@ -9747,6 +9839,7 @@ EXT 31389
 EXT 31392
 EXT 31394
 EXT 31396
+EXT 31397
 EXT 31400
 EXT 31401
 EXT 31402
@@ -9771,6 +9864,7 @@ EXT 31458
 EXT 31459
 EXT 31460
 EXT 31462
+EXT 31463
 EXT 31464
 EXT 31465
 EXT 31466
@@ -9829,6 +9923,7 @@ EXT 31553
 EXT 31555
 EXT 31556
 EXT 31560
+EXT 31565
 EXT 31566
 EXT 31568
 EXT 31572
@@ -9888,6 +9983,8 @@ EXT 9
 EXT1
 EXT3
 Ebenalp
+Ebenweiler, Fleischwanger Str.
+Ebenweiler, Kornstrasse
 Ebenweiler, Oberholz K7963
 Ebenweiler, Oberweiler
 Ebenweiler, Rathaus
@@ -10166,8 +10263,8 @@ Egringen, Kanderner Strasse
 Egringen, Rathaus
 Egringen, Schule
 Ehingen (Donau)
-Ehingen (Donau), Kirchstrasse
-Ehingen (Donau),Rathaus/Schule
+Ehingen (KN), Kirchstrasse
+Ehingen (KN), Rathaus/Schule
 Ehrendingen, Breitwies
 Ehrendingen, Höhtal
 Ehrendingen, Niedermatt
@@ -10262,6 +10359,7 @@ Eintürnen, Weitprechtser Str.
 Einvaux
 Eischoll (Bergstation)
 Eisenbrechtshofen, Nibelhöfe
+Eisenharz, Isnyer Strasse
 Eison, Felliny
 Eison, La Crettaz
 Eison, Proveric
@@ -11053,6 +11151,7 @@ FUN 13
 FUN 130
 FUN 131
 FUN 132
+FUN 133
 FUN 134
 FUN 135
 FUN 136
@@ -11181,9 +11280,9 @@ FUN 33
 FUN 330
 FUN 331
 FUN 332
+FUN 333
 FUN 334
 FUN 336
-FUN 338
 FUN 34
 FUN 35
 FUN 36
@@ -11642,6 +11741,7 @@ Flawil, Unterstrasse
 Flawil, Wilerstrasse
 Flawil, Wohn- und Pflegeheim
 Flaxlanden
+Fleischwangen, Bachstrasse
 Fleischwangen, Kirche
 Flendruz
 Flerden, Baria
@@ -11749,7 +11849,6 @@ Flüelen
 Flüelen (See)
 Flüelen (Talstation Eggberge)
 Flüelen, Altersheim
-Flüelen, Bahnhof
 Flüelen, Eggberge Talstation
 Flüelen, Gruonbach
 Flüelen, Hauptplatz
@@ -11973,6 +12072,7 @@ Frauenfeld, Rötelimoos
 Frauenfeld, Sandbüel
 Frauenfeld, Schaffhauserplatz
 Frauenfeld, Scheidweg
+Frauenfeld, Schloss Wellenberg
 Frauenfeld, Schlosspark
 Frauenfeld, Schönenhof
 Frauenfeld, Soldatendenkmal
@@ -12102,6 +12202,8 @@ Fribourg, Pont de St-Jean
 Fribourg, Pont-Zaehringen
 Fribourg, Porte-de-Berne
 Fribourg, Poya
+Fribourg, Poya/Guisan
+Fribourg, Richemond/gare
 Fribourg, Route-de-Tavel
 Fribourg, Rte de la Glâne
 Fribourg, Schönberg Dunant
@@ -12187,7 +12289,15 @@ Froideville, village
 Fromy
 Fronalpstock
 Froncles
+Fronhofen, Feldmoos
+Fronhofen, Kirche
+Fronhofen, Rathaus
+Fronhofen, Reute
+Fronreute, Geratsreute
 Fronreute, Mochenwanger Str.
+Fronreute, Obelhofen
+Fronreute, Ruprechtsbruck
+Fronreute, Staig
 Frontenex
 Fronville Mairie
 Frouard
@@ -12349,6 +12459,8 @@ GB 1902
 GB 2
 GB 2001
 GB 2002
+GB 2003
+GB 2004
 GB 201
 GB 202
 GB 2026
@@ -12557,7 +12669,6 @@ Gampel, Zentrum
 Gampel-Steg
 Gampel-Steg, Bahnhof
 Gampelen
-Gampelen, Bahnhof
 Gampelen, Dorf
 Gampelen, Gürle
 Gampelen, West
@@ -12712,7 +12823,6 @@ Genève, Aubert
 Genève, Aubépine
 Genève, Augustins
 Genève, Bains
-Genève, Bains des Pâquis
 Genève, Baulacre
 Genève, Beau-Séjour
 Genève, Bel-Air
@@ -13290,6 +13400,7 @@ Gonzen Palfris, Scheidweg
 Goppenstein
 Goppenstein, Bahnhof
 Goppertsweiler
+Goppisberg, Dorf
 Gordemo
 Gordevio
 Gordola
@@ -13571,7 +13682,6 @@ Gravesano, Istituto Rusca
 Gravesano, Istituto Rusca Nord
 Gravesano, Paese
 Gravesano, Vallone
-Graz Hbf
 Greich
 Greifensee
 Greifensee (See)
@@ -13848,6 +13958,7 @@ Grono, Bivio Calanca
 Grono, Clinica San Rocco
 Grono, Nord
 Grono, Paese
+Groppach, L289
 Gros-Réderching
 Gross Guschelmuth
 Gross, Ebenau
@@ -14267,7 +14378,9 @@ Güttingen, Bahnhof
 Güttingen, Schulhaus
 Güttingen, Zentrum
 H
+H1
 H1-2
+H2
 H3
 H4
 H5
@@ -14354,6 +14467,7 @@ Haltingen, Rennemattenweg
 Haltingen, Weinbergstrasse
 Haltingen, West
 Haltingen, Zentrum
+Hamburg-Altona
 Hammerstein, Abzw. Bahnhof
 Hammetschwand Bergstation
 Hammetschwand Talstation
@@ -14379,7 +14493,6 @@ Haréville sous Monfort Abribus
 Hasel, Abzweigung
 Hasel, Dorfplatz
 Hasel, Wegscheide
-Haselburg, Rössle
 Hasenberg, Koch
 Hasenberg, Mendler
 Hasenberg, Mitte
@@ -15117,6 +15230,7 @@ Hohtenn
 Hohtenn, Dorf
 Holacourt
 Holderbank AG
+Holderbank AG, Hauptstr./Bhf.
 Holderbank SO, Dorfplatz
 Holderbank SO, Seblenhof
 Holderbank SO, Steinbruch
@@ -15348,7 +15462,7 @@ Huttwil, Uech
 Huttwil, Weieracker
 Huémoz, Bellevue
 Huémoz, Les Combes
-Huémoz, poste
+Huémoz, village
 Hymont Mairie
 Häfelfingen, Bad Ramsach
 Häfelfingen, Dorf
@@ -15708,8 +15822,10 @@ IC 284
 IC 285
 IC 3
 IC 30106
+IC 30270
 IC 30313
 IC 30402
+IC 30413
 IC 30455
 IC 30459
 IC 30470
@@ -15718,6 +15834,7 @@ IC 30492
 IC 30502
 IC 30506
 IC 30545
+IC 30559
 IC 30800
 IC 30802
 IC 30900
@@ -15731,6 +15848,7 @@ IC 30909
 IC 31021
 IC 31190
 IC 31202
+IC 31215
 IC 31260
 IC 31308
 IC 31310
@@ -15766,6 +15884,8 @@ IC 488
 IC 489
 IC 5
 IC 51
+IC 5248
+IC 5249
 IC 6
 IC 61
 IC 639
@@ -15947,6 +16067,7 @@ IR 36
 IR 37
 IR 38
 IR 46
+IR 5249
 IR 57
 IR 65
 IR 66
@@ -17343,7 +17464,6 @@ Köniz, Stapfenrain
 Köniz, Weiermatt
 Köniz, Zentrum
 Küblis
-Küblis Ariesch (Abzw)
 Küblis, Abzw. innerer Stutz
 Küblis, Bahnhof
 Küblis, Dalvazza
@@ -17753,6 +17873,7 @@ La Roche FR, Villaret
 La Roche FR, village
 La Roche FR, école
 La Roche-sur-Foron
+La Rochelle-Ville
 La Rogivue
 La Rougève, village
 La Roulaz
@@ -19157,6 +19278,7 @@ Les Marécottes (télécabine)
 Les Marécottes, Le Bossenet
 Les Marécottes, Les Bettex
 Les Marécottes, Les Perrons
+Les Marécottes, Zoo
 Les Marécottes, gare
 Les Marécottes, télécabine
 Les Masses, Chémô
@@ -19341,7 +19463,6 @@ Leutkirch, Haid
 Leutkirch, Hofs
 Leutkirch, Holbeinstrasse
 Leutkirch, Im Anger
-Leutkirch, Isnyer Strasse
 Leutkirch, Kreiskrankenhaus
 Leutkirch, Krähloweg
 Leutkirch, Lauben
@@ -19369,6 +19490,7 @@ Leutkirch, Steinbeisstrasse
 Leutkirch, Stephanuswerk
 Leutkirch, Sudetenstrasse
 Leutkirch, Säntisstrasse
+Leutkirch, Urlau Süd
 Leutkirch, Waldfriedhof
 Leutkirch, Weiherweg
 Leutkirch, Weissenbauren
@@ -21669,6 +21791,8 @@ Mollis, Haltli
 Mollis, Kanalstrasse
 Mollis, Kirchplatz
 Mollis, Oberrütelistrasse
+Mollis, P3 Mitte
+Mollis, P3 Süd
 Mollis, Post
 Mollis, Vorderdorf
 Mollis, Winden
@@ -22162,7 +22286,6 @@ Mund, Brunnen
 Mund, Dorf
 Mund, Kummegga
 Mund, untere Wartfluh
-Mundaditsch (Abzw)
 Munderkingen
 Mundolsheim
 Munster
@@ -22754,6 +22877,8 @@ NJ 1465
 NJ 1484
 NJ 1485
 NJ 17766
+NJ 30270
+NJ 30402
 NJ 31402
 NJ 31470
 NJ 402
@@ -23335,6 +23460,7 @@ Niederösch, Unterdorf
 Nierlet-les-Bois, Prali Simon
 Nierlet-les-Bois, centre
 Niesen Kulm
+Niort
 Niouc, Les Saints Innocents
 Niouc, village
 Niva (Vallemaggia)
@@ -23502,6 +23628,7 @@ Näfels, Lintharena
 Näfels, Oberdorf
 Näfels, Post
 Näfels, Schönegg
+Näfels, Shuttle-Terminal
 Näfels-Mollis
 Näfels-Mollis, Bahnhof
 Nänikon
@@ -24629,14 +24756,10 @@ PB 16
 PB 160
 PB 1601
 PB 1602
-PB 161
-PB 162
 PB 17
 PB 170
 PB 1701
 PB 1702
-PB 171
-PB 172
 PB 175
 PB 18
 PB 19
@@ -25924,10 +26047,10 @@ R 12
 R 13
 R 15
 R 16
-R 18
 R 19
 R 2
 R 20
+R 201
 R 203
 R 205
 R 206
@@ -25964,7 +26087,6 @@ R 23293
 R 23294
 R 234
 R 236
-R 238
 R 24
 R 25
 R 28
@@ -26045,6 +26167,7 @@ R 9
 R 91
 R1
 R30
+R60
 RB 27
 RB 3
 RB 30
@@ -26066,6 +26189,7 @@ RE 10595
 RE 11
 RE 12
 RE 13
+RE 1660
 RE 18494
 RE 18495
 RE 2
@@ -26271,6 +26395,7 @@ RE 4509
 RE 4511
 RE 4532
 RE 4544
+RE 4645
 RE 48
 RE 5
 RE 50
@@ -26437,6 +26562,7 @@ Rafz, Usserdorf
 Ragol
 Raich
 Raich, Oberdorf
+RailCoaster
 Rain, Dorf
 Rain, Rüti
 Rain, Sandblatten
@@ -26576,6 +26702,7 @@ Ravensburg, Schornreute
 Ravensburg, Schussenstrasse
 Ravensburg, Sickenried
 Ravensburg, Torkenweiler
+Ravensburg, Ulmer Strasse
 Ravensburg, Weinberg
 Ravensburg, Weingartshof
 Ravensburg, Weissenauer Str.
@@ -26720,6 +26847,7 @@ Reims Saint-Symphorien
 Reinach AG
 Reinach AG Mitte
 Reinach AG Nord
+Reinach AG Nord, Bahnhof
 Reinach AG, Alte Strasse
 Reinach AG, Bahnhof
 Reinach AG, Beinwiler Höhe
@@ -26810,6 +26938,7 @@ Rennes
 Reppaz
 Repperweiler
 Reppischhof
+Reppischhof, Bahnhof
 Ressudens
 Resti
 Rethel
@@ -27739,6 +27868,8 @@ Rudersberg
 Rudolfingen, Dorf
 Rudolfstetten
 Rudolfstetten Hofacker
+Rudolfstetten, Bahnhof
+Rudolfstetten, Hofacker Bhf
 Rudswil
 Rue, Chez Cottet
 Rue, L'Abergement
@@ -28472,6 +28603,42 @@ S 30382
 S 30389
 S 30393
 S 30588
+S 30615
+S 30618
+S 30619
+S 30622
+S 30623
+S 30626
+S 30627
+S 30630
+S 30631
+S 30634
+S 30635
+S 30638
+S 30639
+S 30642
+S 30643
+S 30646
+S 30647
+S 30650
+S 30651
+S 30654
+S 30655
+S 30658
+S 30659
+S 30662
+S 30663
+S 30666
+S 30667
+S 30670
+S 30671
+S 30674
+S 30675
+S 30678
+S 30679
+S 30682
+S 30683
+S 30686
 S 30695
 S 30696
 S 30745
@@ -28635,7 +28802,6 @@ S24
 S3
 S4
 S5
-S62
 SBB Kleider und Schuhe
 SBB RailCoaster
 SCO
@@ -31722,6 +31888,7 @@ SN 21
 SN 22
 SN 3
 SN 30
+SN 30787
 SN 30790
 SN 30791
 SN 30792
@@ -31739,6 +31906,12 @@ SN 30845
 SN 30846
 SN 30847
 SN 30849
+SN 31000
+SN 31002
+SN 31004
+SN 31006
+SN 31008
+SN 31010
 SN 31033
 SN 31035
 SN 31042
@@ -32257,6 +32430,7 @@ Sarnen, Kreuzstrasse
 Sarnen, Ried
 Sarnen, Seefeld Park/Spital
 Sarnen, Sonnenberg
+Sarralbe
 Sarralbe Hôtel de Ville
 Sarraltroff Gare
 Sarraltroff Mairie
@@ -32736,7 +32910,6 @@ Scheyenholz
 Schienen, Schienerbergstrasse
 Schienen, Schrotzburg Abzw.
 Schiers
-Schiers Schlangenboden (Abzw)
 Schiers, Bahnhof
 Schiers, Bazolis
 Schiers, Büel
@@ -32774,6 +32947,7 @@ Schindellegi-Feusisberg, Bhf.
 Schinznach Bad
 Schinznach Bad, Aquarena
 Schinznach Bad, Kurzentrum
+Schinznach Bad, Steinbruch
 Schinznach Dorf, Ausserdorf
 Schinznach Dorf, Baumschule
 Schinznach Dorf, Gemeindehaus
@@ -33178,6 +33352,7 @@ Schwörstadt, Oberdorf
 Schwörstadt, Unterdorf
 Schynige Platte
 Schänis
+Schänis SG, Ersatzhst Bahnhof
 Schänis, Mühlegasse
 Schänis, Oberbirg
 Schänis, Rathausplatz
@@ -33976,12 +34151,12 @@ Sisikon
 Sisikon (See)
 Sisikon, Bahnhof
 Sisikon, Binzenegg
-Sisikon, Hauptstrasse
 Sissach
 Sissach, Allmend
 Sissach, Bahnhof
 Sissach, Bergweg
 Sissach, Brüel
+Sissach, Bützenen
 Sissach, Grienmatt
 Sissach, Güterstrasse
 Sissach, Hinteregg
@@ -35842,9 +36017,8 @@ TGV 9784
 TGV 9789
 TGV Haute-Picardie
 TX 103
+TX 104
 TX 105
-TX 32
-TX 34
 TX 449
 TX 6
 TX 626
@@ -38007,7 +38181,6 @@ Vernéaz, croisée
 Verrey
 Vers-Chez-Grosjean
 Vers-Cort
-Vers-Morey
 Vers-chez-Perrin, Etrabloz
 Vers-chez-Perrin, bif.
 Vers-l'Eglise
@@ -39311,7 +39484,10 @@ Weberei Matzingen
 Weesen
 Weesen (See)
 Weesen, Autis
+Weesen, Bahnhof
 Weesen, Biäsche
+Weesen, P4 Nord
+Weesen, P4 Süd
 Weesen, Post
 Weesen, Restaurant Bahnhof
 Weesen, See
@@ -39472,8 +39648,10 @@ Weingarten, Brunnenwies
 Weingarten, Brücke
 Weingarten, Burachstrasse
 Weingarten, Charlottenplatz
+Weingarten, Ettishofer Strasse
 Weingarten, Gewerbegebiet
 Weingarten, Krankenhaus 14
+Weingarten, Schulzentrum
 Weingarten,Welte Nord/Bechters
 Weingarten-Kalthäusern,Dorfstr
 Weiningen TG, Dorfplatz
@@ -39683,6 +39861,7 @@ Wichtrach, Thalgutstrasse
 Widen Heinrüti
 Widen, Burkertsmatt
 Widen, Dorf
+Widen, Heinrüti Bahnhof
 Widen, Imbismatt
 Widnau, Auenstrasse
 Widnau, Bünteli
@@ -40261,6 +40440,7 @@ Wohlen AG, Wehrlistrasse
 Wohlen AG, Zürcherhof
 Wohlen AG, obere Haldenstrasse
 Wohlen AG, untere Farnbühlstr.
+Wohlen Fulenbach
 Wohlen Oberdorf
 Wohlen b. Bern, Gemeindehaus
 Wohlen b. Bern, Illiswil
@@ -40515,6 +40695,7 @@ Wölflinswil, Mühlmatt
 Wölflinswil, Unterdorf
 Wöschnau
 Wünnewil
+Wünnewil, Bahnhof
 Wünnewil, Dorf
 Wünnewil, Felsenegg
 Wünnewil, Hagnet
@@ -40883,8 +41064,11 @@ Zufikon Belvédère
 Zufikon Hammergut
 Zufikon, Algier
 Zufikon, Bachhalde
+Zufikon, Bahnhof
+Zufikon, Belvédère Bahnhof
 Zufikon, Emaus
 Zufikon, Haldenstrasse
+Zufikon, Hammergut Bahnhof
 Zufikon, Schulanlage
 Zufikon, Volg
 Zug
@@ -41595,12 +41779,10 @@ m2
 Überlingen, Haus Rengold
 Überlingen, Helios Spital/ P&R
 Überlingen, Hildegardring
-Überlingen, Hotel Alpenblick
 Überlingen, Hotel Ochsen
 Überlingen, Hägerstrasse
 Überlingen, Im Allikron
 Überlingen, Im Guggenbühl
-Überlingen, Jugendherberge
 Überlingen, Kiblersteige
 Überlingen, La Piazza
 Überlingen, Landungsplatz
@@ -41610,7 +41792,6 @@ m2
 Überlingen, Museum
 Überlingen, Naturata
 Überlingen, Nellenbachstrasse
-Überlingen, Nussdorfer Strasse
 Überlingen, O. St.-Leonh.-Str.
 Überlingen, Pflummernplatz
 Überlingen, Rauensteinstrasse

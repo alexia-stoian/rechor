@@ -28,6 +28,7 @@ public final class StopIndex {
     }
 
     public List<String> stopsMatching(String query, int maximum) {
+        if(query==null||query.isEmpty()) return List.of();
         String[] subquery = query.split(" ");
         List<Pattern> patterns = Arrays.stream(subquery).map(this::patternMatching).toList();
 
