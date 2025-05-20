@@ -38,7 +38,7 @@ public record StopField(TextField textField, ObservableValue<String> stopO) {
             if (!results.isEmpty()) {
                 listView.getSelectionModel().select(0);
                 popup.setAnchorX(textField.localToScreen(textField.getBoundsInLocal()).getMinX());
-                popup.setAnchorY(textField.localToScreen(textField.getBoundsInLocal()).getMinY());
+                popup.setAnchorY(textField.localToScreen(textField.getBoundsInLocal()).getMaxY());
             }
         };
         textField.textProperty().addListener(listenerText);
