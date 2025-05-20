@@ -53,7 +53,4 @@ public class TestDetailUI extends Application {
         primaryStage.setMinHeight(600);
         primaryStage.show();
     }
-
-
-
 }

@@ -68,14 +68,23 @@ public record StopField(TextField textField, ObservableValue<String> stopO) {
                 listView.scrollTo(index);
                 e.consume();
             }
+            else if(e.getCode()== KeyCode.ENTER&&!listView.getSelectionModel().getSelectedItem().isEmpty())
+            {
+                stopProperty.set(listView.getSelectionModel().getSelectedItem());
+                textField.setText(listView.getSelectionModel().getSelectedItem());
+                popup.hide();
+                e.consume();
+            }
         });
         textField.focusedProperty().addListener((obs, oldValue, newValue) -> {
-            if (!newValue) {
-                if (!listView.getSelectionModel().isEmpty()) {
-                    textField.setText(listView.getSelectionModel().getSelectedItem());
-                }
-                popup.hide();
+            String selected = listView.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                textField.setText(selected);
+                stopProperty.set(selected);
+            } else {
+                stopProperty.set("");
             }
+            popup.hide();
         });
         return new StopField(textField, stopProperty);
     }
