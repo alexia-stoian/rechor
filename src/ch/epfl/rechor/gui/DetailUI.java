@@ -37,7 +37,10 @@ import static java.time.format.DateTimeFormatter.ISO_LOCAL_DATE;
  * @author Alexia Teodora Stoian (400482)
  * @author Diana-Andreea Ionita (392170)
  */
-public record DetailUI(Node rootNode) {
+public record
+DetailUI(Node rootNode) {
+    static MyGridPane gridPane;
+    static ScrollPane scrollPane;
     /**
      * Creates the scene graph and return an instance of DetailUI containing a reference to its root.
      *
@@ -46,7 +49,7 @@ public record DetailUI(Node rootNode) {
      */
     public static DetailUI create(ObservableValue<Journey> journeyO) {
         Pane linePane = new Pane();
-        MyGridPane gridPane = new MyGridPane(linePane);
+        gridPane = new MyGridPane(linePane);
         linePane.setId("annotations");
 
         VBox vbox = getvBox(journeyO, linePane, gridPane);
@@ -59,20 +62,30 @@ public record DetailUI(Node rootNode) {
 
         StackPane stackPane1 = new StackPane(vbox, noJourneyVBox);
 
-        ScrollPane scrollPane = new ScrollPane(stackPane1);
+         scrollPane = new ScrollPane(stackPane1);
         scrollPane.getStylesheets().add("detail.css");
         scrollPane.setId("detail");
 
         gridPane.setId("legs");
         gridPane.getStylesheets().add("detail.css");
+
+        journeyO.subscribe((newValue)->{
+            linePane.getChildren().clear();
+            gridPane.getChildren().clear();
+            gridPane.clearCircles();
+            if (newValue != null)
+            {
+                journeyDraw(newValue);
+            }
+        });
+
+        return (new DetailUI(scrollPane));
+    }
+    public static void journeyDraw(Journey journeyO)
+    {
         int rowIndex = 0;
-        if (journeyO.getValue() == null) {
-            return (new DetailUI(scrollPane));
 
-        }
-
-
-        for (Journey.Leg leg : journeyO.getValue().legs()) {
+        for (Journey.Leg leg : journeyO.legs()) {
             if (leg instanceof Journey.Leg.Foot) {
                 gridPane.add(new Text(FormatterFr.formatLeg((Journey.Leg.Foot) leg)), 2, rowIndex++, 2, 1);
             } else if (leg instanceof Journey.Leg.Transport) {
@@ -141,7 +154,6 @@ public record DetailUI(Node rootNode) {
                 rowIndex++;
             }
         }
-        return (new DetailUI(scrollPane));
     }
 
     /**
@@ -229,6 +241,10 @@ public record DetailUI(Node rootNode) {
             circlePairs.add(new Pair<>(circle1, circle2));
         }
 
+        private void clearCircles()
+        {
+            circlePairs.clear();
+        }
         /**
          * Overrides the layoutChildren method to draw lines between all registered
          * circle pairs. This method is automatically called during layout passes.

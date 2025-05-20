@@ -5,10 +5,12 @@ import ch.epfl.rechor.journey.Journey;
 import ch.epfl.rechor.journey.JourneyExtractor;
 import ch.epfl.rechor.journey.Profile;
 import ch.epfl.rechor.journey.Router;
+import ch.epfl.rechor.timetable.CachedTimeTable;
 import ch.epfl.rechor.timetable.Stations;
 import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.mapped.FileTimeTable;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.ObjectBinding;
 import javafx.beans.property.ObjectProperty;
@@ -45,8 +47,7 @@ public final class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        // 1. Load timetable
-        TimeTable timeTable = FileTimeTable.in(Path.of("timetable"));
+        TimeTable timeTable = new CachedTimeTable(FileTimeTable.in(Path.of("timetable")));
 
         List<String> stationNames = new ArrayList<>();
         Map<String, String> map = new HashMap<>();
@@ -79,20 +80,17 @@ public final class Main extends Application {
                     int arr = stationId(timeTable.stations(), to.getValue());
                     if (arr < 0 || dep < 0) return List.of();
 
-                    LocalDate date = LocalDate.of(2025, Month.APRIL, 15);
                     Router router = new Router(timeTable);
 
-                    Profile profile = router.profile(date, arr);
+                    Profile profile = router.profile(queryUI.dateO().getValue(), arr);
 
                     return JourneyExtractor.journeys(profile, dep);
 
-
                 },
 
-                queryUI.depStopO(), queryUI.arrStopO(), queryUI.dateO()
+                queryUI.depStopO(), queryUI.arrStopO(), queryUI.dateO(),queryUI.timeO()
         );
         SummaryUI summaryUI = SummaryUI.create(journeysO, queryUI.timeO());
-        
 
         selectedJourney.bind(summaryUI.selectedJourneyO());
         DetailUI detailUI = DetailUI.create(selectedJourney);
@@ -106,6 +104,7 @@ public final class Main extends Application {
         primaryStage.setMinWidth(800);
         primaryStage.setMinHeight(600);
         primaryStage.show();
+        Platform.runLater(()->scene.lookup("#depStop").requestFocus());
 
     }
 }

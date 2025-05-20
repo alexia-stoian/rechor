@@ -21,16 +21,16 @@ public class RouterTest {
         TimeTable timeTable =
                 new CachedTimeTable(FileTimeTable.in(Path.of("timetable")));
         Stations stations = timeTable.stations();
-        LocalDate date = LocalDate.of(2025, Month.APRIL, 15);
-        int depStationId = stationId(stations, "Lausanne");
-        int arrStationId = stationId(stations, "Gruyères");
+        LocalDate date = LocalDate.of(2025, Month.MAY, 5);
+        int depStationId = stationId(stations, "Bern, Wyler");
+        int arrStationId = stationId(stations, "Ins");
         Router router = new Router(timeTable);
         Profile profile = router.profile(date, arrStationId);
         System.out.println(timeTable.stations().name(profile.arrStationId()));
 
         Journey journey = JourneyExtractor
                 .journeys(profile, depStationId)
-                .get(36);
+                .get(23);
         System.out.println(journey.depStop().name());
         System.out.println(JourneyIcalConverter.toIcalendar(journey));
 

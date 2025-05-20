@@ -28,23 +28,12 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
     public static SummaryUI create(ObservableValue<List<Journey>> listObservableJourney, ObservableValue<LocalTime> timeJourney) {
 
         List<Journey> journeys = listObservableJourney.getValue();
-        ObservableList<String> names = FXCollections.observableArrayList();
 
         ListView<Journey> listView = new ListView<>();
         listView.getStylesheets().add("summary.css");
-//
         listView.setItems(FXCollections.observableArrayList(journeys));
-           listView.setCellFactory(lv -> new MyListCell());
+        listView.setCellFactory(lv -> new MyListCell());
 
-        //
-//        for (Journey journey : listObservableJourney.getValue()) {
-//            if (timeJourney.getValue().isBefore(journey.depTime().toLocalTime())) {
-//
-//                index = listObservableJourney.getValue().indexOf(journey);
-//                break;
-//            }
-//        }
-//        listView.getSelectionModel().select(index);
         SimpleObjectProperty<Journey> selected = new SimpleObjectProperty<>();
 
         listObservableJourney.addListener((obs, oldList, newList) -> {
@@ -64,6 +53,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                     }
                 }
                 listView.getSelectionModel().select(index);
+                listView.scrollTo(index);
                 selected.set(newList.get(index));
             }
         });
@@ -71,11 +61,8 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         listView.getSelectionModel().selectedItemProperty().addListener(
                 (obs, oldVal, newVal) -> selected.set((Journey) newVal)
         );
-        listView.setCellFactory(lv -> new MyListCell());
 
-        listView.getSelectionModel().selectedItemProperty().addListener(
-                (obs, oldVal, newVal) -> selected.set(newVal)
-        );
+        listView.setCellFactory(lv -> new MyListCell());
 
         return new SummaryUI(listView, selected);
     }
