@@ -75,22 +75,22 @@ public final class StopIndex {
                 matches.merge(allNames.get(key), totalScore, Math::max);
             }
         }
-        return matches.entrySet().stream()
-                .sorted(Comparator.comparing(Map.Entry<String, Integer>::getValue, Comparator.reverseOrder())
-                        .thenComparing(e -> java.text.Normalizer.normalize(e.getKey(), java.text.Normalizer.Form.NFD)
-                                .replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT)))
-                .map(Map.Entry::getKey)
-                .distinct()
-                .limit(maximum)
-                .toList();
-
 //        return matches.entrySet().stream()
 //                .sorted(Comparator.comparing(Map.Entry<String, Integer>::getValue, Comparator.reverseOrder())
-//                        .thenComparing(e -> e.getKey().toLowerCase(Locale.ROOT)))
+//                        .thenComparing(e -> java.text.Normalizer.normalize(e.getKey(), java.text.Normalizer.Form.NFD)
+//                                .replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT)))
 //                .map(Map.Entry::getKey)
 //                .distinct()
 //                .limit(maximum)
 //                .toList();
+
+        return matches.entrySet().stream()
+                .sorted(Comparator.comparing(Map.Entry<String, Integer>::getValue, Comparator.reverseOrder())
+                        .thenComparing(e -> e.getKey().toLowerCase(Locale.ROOT)))
+                .map(Map.Entry::getKey)
+                .distinct()
+                .limit(maximum)
+                .toList();
     }
 
     /**
