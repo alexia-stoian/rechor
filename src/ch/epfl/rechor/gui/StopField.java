@@ -9,6 +9,7 @@ import javafx.collections.ObservableList;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Popup;
 
 import static javafx.scene.input.KeyEvent.KEY_PRESSED;
@@ -16,14 +17,12 @@ import static javafx.scene.input.KeyEvent.KEY_PRESSED;
 
 public record StopField(TextField textField, ObservableValue<String> stopO) {
 
-
     public static StopField create(StopIndex stopIndex) {
         TextField textField = new TextField();
         SimpleStringProperty stopProperty = new SimpleStringProperty("");
 
         Popup popup = new javafx.stage.Popup();
         popup.setHideOnEscape(true);
-        popup.setAutoHide(true);//nush daca asta trb
         ListView<String> listView = new ListView<>();
         listView.setFocusTraversable(false);
         listView.setMaxHeight(240);
@@ -44,12 +43,14 @@ public record StopField(TextField textField, ObservableValue<String> stopO) {
         textField.textProperty().addListener(listenerText);
         textField.textProperty().addListener((obs, oldVal, newVal) -> {
             stopProperty.set(newVal);
-            results.setAll(stopIndex.stopsMatching(newVal, 30));//nu stiu ce nr trb pus aici
+            results.setAll(stopIndex.stopsMatching(newVal, 30));
             if (!results.isEmpty()) {
                 listView.getSelectionModel().select(0);
-                if (!popup.isShowing())
+                if (!popup.isShowing()) {
                     popup.show(textField, textField.localToScreen(0, textField.getHeight()).getX(),
                             textField.localToScreen(0, textField.getHeight()).getY());
+                }
+
             } else popup.hide();
 
         });

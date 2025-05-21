@@ -52,9 +52,12 @@ public record QueryUI(Node rootNode,
 
         Button button = new Button("⇄");
         button.setOnAction(e -> {
-            String aux = textFieldDeparture.getText();
-            textFieldDeparture.setText(textFieldArrival.getText());
-            textFieldArrival.setText(aux);
+            String aux = departureStopField.textField().getText();
+            departureStopField.setTo(arrivalStopField.textField().getText());
+            arrivalStopField.setTo(aux);
+//            textFieldDeparture.setText(textFieldArrival.getText());
+//            textFieldArrival.setText(aux);
+          //  arrivalStopField.textField().
         });
 
 

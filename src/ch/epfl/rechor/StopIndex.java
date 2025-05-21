@@ -46,7 +46,7 @@ public final class StopIndex {
      */
     public List<String> stopsMatching(String query, int maximum) {
         if(query==null||query.isEmpty()) return List.of();
-        String[] subquery = query.split(" ");
+        String[] subquery = query.strip().split(" ");
         List<Pattern> patterns = Arrays.stream(subquery).map(this::patternMatching).toList();
 
         Map<String, Integer> matches = new HashMap<>();
@@ -106,16 +106,19 @@ public final class StopIndex {
         isCapitalised = !(string.equals(string.toLowerCase()));
         if(allNames.containsKey(string)) string=allNames.get(string);
 
-        StringBuilder r = new StringBuilder();
+        StringBuilder r = new StringBuilder("\\b");
 
         for (char c : string.toCharArray()) {
 
             if (ER.containsKey(c)) {
-                r.append("[").append(ER.get(c)).append("]");
+                r.append("[").append(Pattern.quote(ER.get(c))).append("]");
             } else {
                 r.append(Pattern.quote(Character.toString(c)));
             }
         }
         return Pattern.compile(r.toString(), flags);
+
+
+
     }
 }
