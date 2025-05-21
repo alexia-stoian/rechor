@@ -82,13 +82,13 @@ public final class Main extends Application {
 
                     Router router = new Router(timeTable);
 
-                    Profile profile = router.profile(queryUI.dateO().getValue(), arr);
+                    Profile profile  = router.profile(queryUI.dateO().getValue(), arr);
 
                     return JourneyExtractor.journeys(profile, dep);
 
                 },
 
-                queryUI.depStopO(), queryUI.arrStopO(), queryUI.dateO(),queryUI.timeO()
+                queryUI.depStopO(), queryUI.arrStopO(), queryUI.dateO(), queryUI.timeO()
         );
         SummaryUI summaryUI = SummaryUI.create(journeysO, queryUI.timeO());
 
@@ -101,6 +101,7 @@ public final class Main extends Application {
         root.setCenter(splitPane);
         Scene scene = new Scene(root);
         primaryStage.setScene(scene);
+        primaryStage.setTitle("ReCHor");
         primaryStage.setMinWidth(800);
         primaryStage.setMinHeight(600);
         primaryStage.show();
