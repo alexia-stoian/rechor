@@ -5,7 +5,6 @@ import ch.epfl.rechor.journey.Journey;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.control.ListCell;
@@ -35,27 +34,44 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         listView.setCellFactory(lv -> new MyListCell());
 
         SimpleObjectProperty<Journey> selected = new SimpleObjectProperty<>();
-
-        listObservableJourney.addListener((obs, oldList, newList) -> {
-            if (newList == null || newList.isEmpty()) {
-                listView.setItems(FXCollections.observableArrayList());
-                selected.set(null);
-            } else {
-                listView.setItems(FXCollections.observableArrayList(newList));
-                LocalTime time = timeJourney.getValue();
+        timeJourney.addListener((obs, oldTime, newTime) -> {
+            if (newTime != oldTime) {
+                LocalTime time = newTime;
                 int index = 0;
                 if (time != null) {
-                    for (Journey journey : newList) {
+                    for (Journey journey : listObservableJourney.getValue()) {
                         if (time.isBefore(journey.depTime().toLocalTime())) {
-                            index = newList.indexOf(journey);
+                            index = listObservableJourney.getValue().indexOf(journey);
                             break;
                         }
                     }
                 }
                 listView.getSelectionModel().select(index);
                 listView.scrollTo(index);
-                selected.set(newList.get(index));
+                selected.set(listObservableJourney.getValue().get(index));
             }
+        });
+        listObservableJourney.addListener((obs, oldList, newList) -> {
+                if (newList == null || newList.isEmpty()) {
+                    listView.setItems(FXCollections.observableArrayList());
+                    selected.set(null);
+                } else {
+                    listView.setItems(FXCollections.observableArrayList(newList));
+                    LocalTime time = timeJourney.getValue();
+                    int index = 0;
+                    if (time != null) {
+                        for (Journey journey : newList) {
+                            if (time.isBefore(journey.depTime().toLocalTime())) {
+                                index = newList.indexOf(journey);
+                                break;
+                            }
+                        }
+                    }
+                    listView.getSelectionModel().select(index);
+                    listView.scrollTo(index);
+                    selected.set(newList.get(index));
+                }
+
         });
 
         listView.getSelectionModel().selectedItemProperty().addListener(

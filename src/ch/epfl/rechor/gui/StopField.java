@@ -12,6 +12,8 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Popup;
 
+import java.awt.event.MouseListener;
+
 import static javafx.scene.input.KeyEvent.KEY_PRESSED;
 
 
@@ -58,6 +60,14 @@ public record StopField(TextField textField, ObservableValue<String> stopO) {
         popup.getContent().add(listView);
 
         listView.setItems(results);
+        listView.setOnMouseClicked(e->{
+          if(e.getClickCount()==1) {
+              textField.setText(listView.getSelectionModel().getSelectedItem());
+              stopProperty.set(listView.getSelectionModel().getSelectedItem());
+              popup.hide();
+              textField.requestFocus();
+          }
+        });
         textField.addEventHandler(KEY_PRESSED, e -> {
             int index = listView.getSelectionModel().getSelectedIndex();
             if (e.getCode() == KeyCode.DOWN && index < listView.getItems().size() - 1) {

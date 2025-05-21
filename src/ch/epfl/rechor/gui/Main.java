@@ -22,8 +22,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.nio.file.Path;
-import java.time.LocalDate;
-import java.time.Month;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -47,7 +46,7 @@ public final class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        TimeTable timeTable = new CachedTimeTable(FileTimeTable.in(Path.of("timetable")));
+        CachedTimeTable timeTable = new CachedTimeTable(FileTimeTable.in(Path.of("timetable")));
 
         List<String> stationNames = new ArrayList<>();
         Map<String, String> map = new HashMap<>();
@@ -72,7 +71,6 @@ public final class Main extends Application {
                 () -> {
                     ObservableValue<String> from = queryUI.depStopO();
                     ObservableValue<String> to = queryUI.arrStopO();
-
                     if (from.getValue() == null || to.getValue() == null) {
                         return List.of();
                     }
@@ -82,7 +80,7 @@ public final class Main extends Application {
 
                     Router router = new Router(timeTable);
 
-                    Profile profile  = router.profile(queryUI.dateO().getValue(), arr);
+                    Profile profile = router.profile(queryUI.dateO().getValue(), arr);
 
                     return JourneyExtractor.journeys(profile, dep);
 
@@ -90,11 +88,17 @@ public final class Main extends Application {
 
                 queryUI.depStopO(), queryUI.arrStopO(), queryUI.dateO(), queryUI.timeO()
         );
-        SummaryUI summaryUI = SummaryUI.create(journeysO, queryUI.timeO());
+        ObjectBinding<SummaryUI> summaryUI = Bindings.createObjectBinding(() -> {
+                    ObservableValue<LocalTime> time= queryUI.timeO();
+                    return SummaryUI.create(journeysO, time);
+                },
+                queryUI.depStopO(), queryUI.arrStopO(), queryUI.dateO(), queryUI.timeO()
+        );
 
-        selectedJourney.bind(summaryUI.selectedJourneyO());
+
+        selectedJourney.bind(summaryUI.getValue().selectedJourneyO());
         DetailUI detailUI = DetailUI.create(selectedJourney);
-        SplitPane splitPane = new SplitPane(summaryUI.rootNode(), detailUI.rootNode());
+        SplitPane splitPane = new SplitPane(summaryUI.getValue().rootNode(), detailUI.rootNode());
 
         BorderPane root = new BorderPane();
         root.setTop(queryUI.rootNode());
@@ -105,7 +109,7 @@ public final class Main extends Application {
         primaryStage.setMinWidth(800);
         primaryStage.setMinHeight(600);
         primaryStage.show();
-        Platform.runLater(()->scene.lookup("#depStop").requestFocus());
+        Platform.runLater(() -> scene.lookup("#depStop").requestFocus());
 
     }
 }

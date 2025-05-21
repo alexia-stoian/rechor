@@ -7,6 +7,7 @@ import ch.epfl.rechor.timetable.TimeTable;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Represents the profile of all the optimal journeys to get from any station
@@ -21,7 +22,7 @@ public record Router(TimeTable timeTable) {
      * Returns the profile of all the optimal trips to get from any station
      * in the network to the destination on the given day
      *
-     * @param date the given date
+     * @param date          the given date
      * @param destinationId the given destination index
      * @return the profile of all the optimal trips to get from any station
      * in the network to the destination on the given day
@@ -97,6 +98,8 @@ public record Router(TimeTable timeTable) {
             profile.forTrip(thisTripId).addAll(frontier);
 
             // Update station frontiers
+
+            if (allAreDominated(frontier, profile.forStation(timeTable.stationId(connections.depStopId(l))),connections.depMins(l))) continue;
             int packedRange = timeTable.transfers().arrivingAt(
                     timeTable.stationId(connections.depStopId(l)));
 
@@ -129,4 +132,25 @@ public record Router(TimeTable timeTable) {
         }
         return profile.build();
     }
+    private boolean allAreDominated(ParetoFront.Builder f, ParetoFront.Builder p, int dep) {
+        if (f == null || f.isEmpty()) return true;
+        if (p == null || p.isEmpty()) return false;
+
+        final boolean[] allDominated = {true};
+
+        f.forEach(c -> {
+            final boolean[] dominated = {false};
+            p.forEach(t -> {
+                if (PackedCriteria.dominatesOrIsEqual(t, PackedCriteria.withDepMins(c,dep))) {
+                    dominated[0] = true;
+                }
+            });
+            if (!dominated[0]) {
+                allDominated[0] = false;
+            }
+        });
+
+        return allDominated[0];
+    }
+
 }
