@@ -59,7 +59,7 @@ public final class Main extends Application {
         for (int j = 0; j < timeTable.stationAliases().size(); j++) {
             String alias = timeTable.stationAliases().alias(j);
             String realName = timeTable.stationAliases().stationName(j);
-            map.put(realName, alias);
+            map.put(alias, realName);
         }
 
         StopIndex stopIndex = new StopIndex(stationNames, map);

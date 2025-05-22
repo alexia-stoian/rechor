@@ -3,6 +3,7 @@ package ch.epfl.rechor;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
 /**
  * Represents a searchable index of stop names
  *
@@ -11,26 +12,48 @@ import java.util.regex.Pattern;
  */
 public final class StopIndex {
     private static final Map<Character, String> ER = Map.of('a', "aáàâä", 'e', "eéèêë", 'i', "iíìîï", 'o', "oóòôö", 'u', "uúùûü", 'c', "cç");
-    private final List<String> stopNames;
-    private final Map<String, String> altNames;
     private final Map<String, String> allNames;
+    private final Map<String, Integer> orginalOrder;
     private boolean isCapitalised;
 
     /**
      * Constructs a StopIndex with a list of stop names and a map of alternate names.
      *
      * @param stopNames the given stop names
-     * @param altNames the given alternative names
+     * @param altNames  the given alternative names
      */
     public StopIndex(List<String> stopNames, Map<String, String> altNames) {
-        this.stopNames = List.copyOf(stopNames);
-        this.altNames = Map.copyOf(altNames);
-        allNames=new HashMap<>();
+        // key=alias
+        // value= real name
+        allNames = new HashMap<>();
+        orginalOrder = new HashMap<>();
+        for (int i = 0; i < stopNames.size(); i++) {
+            orginalOrder.put(stopNames.get(i), i);
+        }
+        int index = stopNames.size();
         for (String e : stopNames) {
             allNames.put(e, e);
+            orginalOrder.put(e, index++);
+
         }
         for (Map.Entry<String, String> e : altNames.entrySet()) {
-            allNames.put(e.getValue(), e.getKey());
+         //   if(e.getKey().startsWith(e.getValue()))continue;
+
+      //      if(e.getValue().startsWith(e.getKey()))continue;
+          //  if(e.getKey().startsWith(e.getValue()))continue;
+
+//            if (e.getKey().length() <= e.getValue().length() &&
+//                    !e.getValue().startsWith(e.getKey())) {
+                allNames.put(e.getKey(), e.getValue());
+
+               // if (!orginalOrder.containsKey(e.getKey()))
+//                    orginalOrder.put(e.getKey(), index++);
+//            } else if (e.getKey().length() >= e.getValue().length()) {
+//
+//                allNames.put(e.getKey(), e.getValue());
+//            //    if (!orginalOrder.containsKey(e.getKey()))
+//                    orginalOrder.put(e.getKey(), index++);
+//            }
         }
 
     }
@@ -39,13 +62,13 @@ public final class StopIndex {
      * Returns the list of stop names matching the query, sorted by
      * decreasing relevance and without duplicates.
      *
-     * @param query the given string
+     * @param query   the given string
      * @param maximum the maximum
      * @return the list of stop names matching the query, sorted by
      * decreasing relevance and without duplicates
      */
     public List<String> stopsMatching(String query, int maximum) {
-        if(query==null||query.isEmpty()) return List.of();
+        if (query == null || query.isEmpty()) return List.of();
         String[] subquery = query.strip().split(" ");
         List<Pattern> patterns = Arrays.stream(subquery).map(this::patternMatching).toList();
 
@@ -53,7 +76,6 @@ public final class StopIndex {
 
         for (Map.Entry<String, String> e : allNames.entrySet()) {
             String key = e.getKey();
-
             boolean keyContains = true;
             int totalScore = 0;
 
@@ -65,28 +87,27 @@ public final class StopIndex {
                 }
                 int start = matcher.start();
                 int end = matcher.end();
-                int score = (end - start) * 100 / (key.length());
+                int score = (int) Math.floor((100.0 * (end - start)) / key.length());
 
-                if (start == 0 || !Character.isLetter(key.charAt(start - 1))) score *= 4;
-                if (end == key.length() || !Character.isLetter(key.charAt(end))) score *= 2;
+                if (start == 0 || (start > 0 && !Character.isLetter(key.charAt(start - 1)))) score *= 4;
+                if (end == key.length() || (key.length() > end && !Character.isLetter(key.charAt(end)))) score *= 2;
                 totalScore += score;
             }
             if (keyContains) {
-                matches.merge(allNames.get(key), totalScore, Math::max);
+           //      if ((matches.containsKey(allNames.get(key)) && matches.get(allNames.get(key)) < totalScore))
+                if (!matches.containsKey(allNames.get(key))) {
+                    matches.put(allNames.get(key), totalScore);
+                 }
             }
         }
-//        return matches.entrySet().stream()
-//                .sorted(Comparator.comparing(Map.Entry<String, Integer>::getValue, Comparator.reverseOrder())
-//                        .thenComparing(e -> java.text.Normalizer.normalize(e.getKey(), java.text.Normalizer.Form.NFD)
-//                                .replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT)))
-//                .map(Map.Entry::getKey)
-//                .distinct()
-//                .limit(maximum)
-//                .toList();
-
         return matches.entrySet().stream()
-                .sorted(Comparator.comparing(Map.Entry<String, Integer>::getValue, Comparator.reverseOrder())
-                        .thenComparing(e -> e.getKey().toLowerCase(Locale.ROOT)))
+                .sorted(
+                        Comparator.comparingInt(
+                                (Map.Entry<String, Integer> e) ->
+                                        e.getValue()).reversed().
+                                thenComparing(e -> orginalOrder.get(e.getKey())))
+                //  .sorted(Comparator.comparing(Map.Entry<String, Integer>::getValue, Comparator::))
+                //.thenComparing(e -> e.getKey().toLowerCase(Locale.ROOT)))
                 .map(Map.Entry::getKey)
                 .distinct()
                 .limit(maximum)
@@ -104,12 +125,11 @@ public final class StopIndex {
     private Pattern patternMatching(String string) {
         int flags = isCapitalised ? 0 : Pattern.UNICODE_CASE | Pattern.CASE_INSENSITIVE;
         isCapitalised = !(string.equals(string.toLowerCase()));
-        if(allNames.containsKey(string)) string=allNames.get(string);
+        if (allNames.containsKey(string)) string = allNames.get(string);
 
-        StringBuilder r = new StringBuilder("\\b");
+        StringBuilder r = new StringBuilder();
 
         for (char c : string.toCharArray()) {
-
             if (ER.containsKey(c)) {
                 r.append("[").append(Pattern.quote(ER.get(c))).append("]");
             } else {
@@ -118,7 +138,6 @@ public final class StopIndex {
         }
         return Pattern.compile(r.toString(), flags);
 
-
-
     }
+
 }
