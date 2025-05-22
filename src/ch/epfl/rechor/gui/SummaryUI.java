@@ -5,7 +5,6 @@ import ch.epfl.rechor.journey.Journey;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
-import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -22,9 +21,29 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
 
-    public static SummaryUI create(ObservableValue<List<Journey>> listObservableJourney, ObservableValue<LocalTime> timeJourney) {
+/**
+ * Represents the part of the GUI that shows the details of a journey
+ *
+ * @param rootNode the given root node
+ * @param selectedJourneyO the current selected journey
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
+public record SummaryUI(Node rootNode,
+                        ObservableValue<Journey> selectedJourneyO) {
+    /**
+     * Creates a new SummaryUI instance bound to observable lists of
+     * journeys and selected time. Automatically synchronizes the
+     * selected journey based on the time and journey list.
+     *
+     * @param listObservableJourney the list of journeys to display
+     * @param timeJourney the time used to determine which journey to select
+     * @return an instance of SummaryUI
+     */
+    public static SummaryUI create(ObservableValue<List<Journey>> listObservableJourney,
+                                   ObservableValue<LocalTime> timeJourney) {
 
         List<Journey> journeys = listObservableJourney.getValue();
 
@@ -36,11 +55,10 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         SimpleObjectProperty<Journey> selected = new SimpleObjectProperty<>();
         timeJourney.addListener((obs, oldTime, newTime) -> {
             if (newTime != oldTime) {
-                LocalTime time = newTime;
                 int index = 0;
-                if (time != null) {
+                if (newTime != null) {
                     for (Journey journey : listObservableJourney.getValue()) {
-                        if (time.isBefore(journey.depTime().toLocalTime())) {
+                        if (newTime.isBefore(journey.depTime().toLocalTime())) {
                             index = listObservableJourney.getValue().indexOf(journey);
                             break;
                         }
@@ -75,7 +93,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         });
 
         listView.getSelectionModel().selectedItemProperty().addListener(
-                (obs, oldVal, newVal) -> selected.set((Journey) newVal)
+                (obs, oldVal, newVal) -> selected.set(newVal)
         );
 
         listView.setCellFactory(lv -> new MyListCell());
@@ -83,22 +101,26 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         return new SummaryUI(listView, selected);
     }
 
+    /**
+     * Custom ListCell to graphically represent each journey in the list view.
+     */
     private static class MyListCell extends ListCell<Journey> {
         private final Text left;
         private final Text duration;
         private final Text direction;
         private final Text right;
-        private final HBox bottom;
-        private final HBox top;
-        private final Group group;
         private final Line line;
         private final ImageView vehicle;
-        private Pane center;
-        private BorderPane borderPane;
-        private Circle dep;
-        private Circle arr;
-        private List<Circle> transferCircle;
+        private final Pane center;
+        private final BorderPane borderPane;
+        private final Circle dep;
+        private final Circle arr;
+        private final List<Circle> transferCircle;
 
+        /**
+         * Constructs a custom cell with graphical elements
+         * for journey display.
+         */
         private MyListCell() {
             direction = new Text();
             right = new Text();
@@ -106,16 +128,14 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             left.getStyleClass().add("departure");
 
             duration = new Text();
-            bottom = new HBox(duration);
+            HBox bottom = new HBox(duration);
             bottom.getStyleClass().add("duration");
             line = new Line();
 
             center = new Pane() {
-
                 {
                     getChildren().add(line);
                 }
-
                 @Override
                 protected void layoutChildren() {
                     super.layoutChildren();
@@ -161,15 +181,22 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             arr = new Circle();
             arr.getStyleClass().add("dep-arr");
 
-            group = new Group(dep, arr);
             transferCircle = new ArrayList<>();
             vehicle = new ImageView();
-            top = new HBox(vehicle, direction);
+            HBox top = new HBox(vehicle, direction);
             top.getStyleClass().add("route");
             borderPane = new BorderPane(center, top, right, bottom, left);
             borderPane.getStyleClass().add("journey");
         }
 
+        /**
+         * Updates the graphical content of the cell based on the journey data.
+         *
+         * @param journey The new item for the cell.
+         * @param empty whether this cell represents data from the list. If it
+         *        is empty, then it does not represent any domain data,
+         *        but is a cell being used to render an "empty" row.
+         */
         @Override
         protected void updateItem(Journey journey, boolean empty) {
             super.updateItem(journey, empty);
@@ -186,13 +213,16 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                     index++;
                 }
                 duration.setText(FormatterFr.formatDuration(journey.duration()));
-                direction.setText(FormatterFr.formatRouteDestination((Journey.Leg.Transport) journey.legs().get(index)));
+                direction.setText(FormatterFr.formatRouteDestination(
+                        (Journey.Leg.Transport) journey.legs().get(index)));
                 transferCircle.clear();
                 for (Journey.Leg leg : journey.legs()) {
                     if (leg instanceof Journey.Leg.Transport) {
                         Circle transfer = new Circle(3);
                         transfer.getStyleClass().add("transfer");
-                        double position = (double) (Duration.between(journey.depTime(), leg.arrTime()).toMinutes())
+                        double position = (double) (Duration.between(
+                                journey.depTime(),
+                                leg.arrTime()).toMinutes())
                                 / (journey.duration().toMinutes());
                         transfer.setUserData(position);
                         transferCircle.add(transfer);

@@ -30,18 +30,17 @@ public final class JourneyGeoJsonConverter {
      */
     public static String toGeoJson(Journey journey) {
         List<Stop> allStops = new ArrayList<>();
-        allStops.add(journey.depStop()); //NU STIU DACA E BINE SI CU ASTA
-        //nici eu
+        allStops.add(journey.depStop());
 
         for (Journey.Leg leg : journey.legs()) {
-            allStops.add(leg.depStop()); //NU STIU DACA E BINE SI CU ASTA
-            for (Journey.Leg.IntermediateStop interStop : leg.intermediateStops()) {
+            allStops.add(leg.depStop());
+            for (Journey.Leg.IntermediateStop interStop : leg.intermediateStops()){
                 allStops.add(interStop.stop());
             }
-            allStops.add(leg.arrStop()); // NU STIU DACA E BINE SI CU ASTA
+            allStops.add(leg.arrStop());
         }
 
-        allStops.add(journey.arrStop()); // NU STIU DACA E BINE SI CU ASTA
+        allStops.add(journey.arrStop());
 
         List<Json> allCoord = getCoord(allStops);
 
@@ -62,21 +61,15 @@ public final class JourneyGeoJsonConverter {
      */
     private static List<Json> getCoord(List<Stop> allStops) {
         List<Json> allCoord = new ArrayList<>();
-        List<Double> last = null;
 
         for (Stop stop : allStops) {
             System.out.println(stop.name());
             double power = Math.pow(10, 5);
             double longitude = Math.round(stop.longitude() * power) / power;
             double latitude = Math.round(stop.latitude() * power) / power;
-            List<Double> current = List.of(longitude, latitude);
-
-         //   if (last == null || last.equals(current)) {
-                allCoord.add(new Json.JArray(List.of(
-                        new Json.JNumber(longitude),
-                        new Json.JNumber(latitude))));
-//                last = current;
-//            }
+            allCoord.add(new Json.JArray(List.of(
+                    new Json.JNumber(longitude),
+                    new Json.JNumber(latitude))));
         }
 
         return allCoord;

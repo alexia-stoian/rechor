@@ -14,9 +14,26 @@ import javafx.stage.Popup;
 
 import static javafx.scene.input.KeyEvent.KEY_PRESSED;
 
-
-public record StopField(TextField textField, ObservableValue<String> stopO) {
-
+/**
+ * Represents the combination of a text field and a window,
+ * which allows choosing a public transport stop
+ *
+ * @param textField the text field used for user input
+ * @param stopO an observable property representing the selected stop
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
+public record StopField(TextField textField,
+                        ObservableValue<String> stopO) {
+    /**
+     * Creates a StopField component bound to a given StopIndex
+     * for autocomplete. It listens for user input and keyboard/mouse
+     * events to manage a popup list of suggestions.
+     *
+     * @param stopIndex the stop index used to retrieve matching stop names
+     * @return a StopField instance
+     */
     public static StopField create(StopIndex stopIndex) {
         TextField textField = new TextField();
         SimpleStringProperty stopProperty = new SimpleStringProperty("");
@@ -26,9 +43,7 @@ public record StopField(TextField textField, ObservableValue<String> stopO) {
         ListView<String> listView = new ListView<>();
         listView.setFocusTraversable(false);
         listView.setMaxHeight(240);
-        textField.textProperty().addListener((obs, oldVal, newVal) -> {
-            stopProperty.set(newVal);
-        });
+        textField.textProperty().addListener((obs, oldVal, newVal) -> stopProperty.set(newVal));
 
         ObservableList<String> results = FXCollections.observableArrayList();
         ChangeListener<String> listenerText = (obs, oldValue, newValue) -> {
@@ -100,6 +115,13 @@ public record StopField(TextField textField, ObservableValue<String> stopO) {
         });
         return new StopField(textField, stopProperty);
     }
+
+    /**
+     * Sets the stop field text and updates the
+     * observable value.
+     * @param name the name to set in the text field
+     *            and the stop observable.
+     */
     public void setTo(String name) {
         textField.setText(name);
         if (stopO instanceof StringProperty)

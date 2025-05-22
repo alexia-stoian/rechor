@@ -96,10 +96,12 @@ public class CachedTimeTable implements TimeTable {
     }
 
     /**
-     * Returns the indexed connections of the active timetable on the given day.
+     * Returns the indexed connections of the active
+     * timetable on the given day.
      *
      * @param date the given day
-     * @return the indexed connections of the active timetable on the given day
+     * @return the indexed connections of the active
+     * timetable on the given day
      */
     @Override
     public Connections connectionsFor(LocalDate date) {

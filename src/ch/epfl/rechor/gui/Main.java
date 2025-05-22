@@ -7,7 +7,6 @@ import ch.epfl.rechor.journey.Profile;
 import ch.epfl.rechor.journey.Router;
 import ch.epfl.rechor.timetable.CachedTimeTable;
 import ch.epfl.rechor.timetable.Stations;
-import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.mapped.FileTimeTable;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -28,13 +27,32 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Main class of the project.
+ * It sets up the GUI components, binds input queries to journey results,
+ * and connects everything to the underlying timetable data.
+ *
+ * @author Alexia Teodora Stoian (400482)
+ * @author Diana-Andreea Ionita (392170)
+ */
 public final class Main extends Application {
     private ObjectBinding<List<Journey>> journeysO;
 
+    /**
+     * Entry point for the application.
+     *
+     * @param args command line arguments
+     */
     public static void main(String[] args) {
         launch(args);
     }
 
+    /**
+     * Finds the station ID for a given station name in the timetable.
+     * @param stations list of stations
+     * @param name name of the station to find
+     * @return the index of the station, or -1 if not found.
+     */
     private static int stationId(Stations stations, String name) {
         for (int i = 0; i < stations.size(); i++) {
             if (stations.name(i).equals(name)) {
@@ -44,9 +62,17 @@ public final class Main extends Application {
         return -1;
     }
 
+    /**
+     * Initializes and starts the JavaFX application. Loads the
+     * timetable, sets up the user interface and reactive bindings.
+     *
+     * @param primaryStage the primary stage for this application,
+     *                    onto which the application scene can be set.
+     */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        CachedTimeTable timeTable = new CachedTimeTable(FileTimeTable.in(Path.of("timetable")));
+        CachedTimeTable timeTable = new CachedTimeTable(
+                FileTimeTable.in(Path.of("timetable")));
 
         List<String> stationNames = new ArrayList<>();
         Map<String, String> map = new HashMap<>();
@@ -80,25 +106,35 @@ public final class Main extends Application {
 
                     Router router = new Router(timeTable);
 
-                    Profile profile = router.profile(queryUI.dateO().getValue(), arr);
+                    Profile profile = router.profile(
+                            queryUI.dateO().getValue(),
+                            arr);
 
                     return JourneyExtractor.journeys(profile, dep);
 
                 },
 
-                queryUI.depStopO(), queryUI.arrStopO(), queryUI.dateO(), queryUI.timeO()
+                queryUI.depStopO(),
+                queryUI.arrStopO(),
+                queryUI.dateO(),
+                queryUI.timeO()
         );
         ObjectBinding<SummaryUI> summaryUI = Bindings.createObjectBinding(() -> {
                     ObservableValue<LocalTime> time= queryUI.timeO();
                     return SummaryUI.create(journeysO, time);
                 },
-                queryUI.depStopO(), queryUI.arrStopO(), queryUI.dateO(), queryUI.timeO()
+                queryUI.depStopO(),
+                queryUI.arrStopO(),
+                queryUI.dateO(),
+                queryUI.timeO()
         );
 
 
         selectedJourney.bind(summaryUI.getValue().selectedJourneyO());
         DetailUI detailUI = DetailUI.create(selectedJourney);
-        SplitPane splitPane = new SplitPane(summaryUI.getValue().rootNode(), detailUI.rootNode());
+        SplitPane splitPane = new SplitPane(
+                summaryUI.getValue().rootNode(),
+                detailUI.rootNode());
 
         BorderPane root = new BorderPane();
         root.setTop(queryUI.rootNode());

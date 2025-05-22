@@ -54,10 +54,12 @@ public sealed interface Json {
         public String toString() {
             StringBuilder builder = new StringBuilder();
             builder.append("{");
-            Iterator<Map.Entry<JString, Json>> it = jObject.entrySet().iterator();
+            Iterator<Map.Entry<JString, Json>> it =
+                    jObject.entrySet().iterator();
             while (it.hasNext()) {
                 Map.Entry<JString, Json> current = it.next();
-                builder.append(current.getKey()).append(": ").append(current.getValue());
+                builder.append(current.getKey()).append(": ")
+                        .append(current.getValue());
                 if (it.hasNext()) {
                     builder.append(",");
                 }

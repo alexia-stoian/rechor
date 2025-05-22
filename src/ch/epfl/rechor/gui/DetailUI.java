@@ -37,15 +37,17 @@ import static java.time.format.DateTimeFormatter.ISO_LOCAL_DATE;
  * @author Alexia Teodora Stoian (400482)
  * @author Diana-Andreea Ionita (392170)
  */
-public record
-DetailUI(Node rootNode) {
+public record DetailUI(Node rootNode) {
     static MyGridPane gridPane;
     static ScrollPane scrollPane;
     /**
-     * Creates the scene graph and return an instance of DetailUI containing a reference to its root.
+     * Creates the scene graph and return an instance of DetailUI
+     * containing a reference to its root.
      *
-     * @param journeyO the observable journey whose details are to be displayed in the GUI
-     * @return an instance of DetailUI containing a reference to its root
+     * @param journeyO the observable journey whose details are
+     *                to be displayed in the GUI
+     * @return an instance of DetailUI containing a reference
+     * to its root
      */
     public static DetailUI create(ObservableValue<Journey> journeyO) {
         Pane linePane = new Pane();
@@ -81,6 +83,13 @@ DetailUI(Node rootNode) {
 
         return (new DetailUI(scrollPane));
     }
+
+
+    /**
+     * Constructs the journey
+     *
+     * @param journeyO the given journey
+     */
     public static void journeyDraw(Journey journeyO)
     {
         int rowIndex = 0;
@@ -241,6 +250,9 @@ DetailUI(Node rootNode) {
             circlePairs.add(new Pair<>(circle1, circle2));
         }
 
+        /**
+         * Clears the circles
+         */
         private void clearCircles()
         {
             circlePairs.clear();

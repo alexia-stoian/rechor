@@ -11,13 +11,31 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-
+/**
+ * Represents the "query interface", the part of the graphical
+ * interface that allows the user to choose the desired
+ * departure and arrival stops, and the desired travel date/time
+ *
+ * @param rootNode node at the root of its scene graph
+ * @param depStopO  observable value containing the name
+ *                 of the starting stop
+ * @param arrStopO observable value containing the name
+ *                of the arrival stop
+ * @param dateO observable value containing the date of travel
+ * @param timeO observable value containing the time of travel
+ */
 public record QueryUI(Node rootNode,
                       ObservableValue<String> depStopO,
                       ObservableValue<String> arrStopO,
                       ObservableValue<LocalDate> dateO,
                       ObservableValue<LocalTime> timeO){
-
+    /**
+     * Creates the scene graph of the query interface.
+     *
+     * @param stopIndex the stop index used to provide
+     *                 autocomplete suggestions for stop names
+     * @return a QueryUI instance
+     */
     public static QueryUI create(StopIndex stopIndex){
         Label labelDate = new Label("Date\u202f:");
         DatePicker datePicker = new DatePicker(LocalDate.now());
@@ -55,9 +73,6 @@ public record QueryUI(Node rootNode,
             String aux = departureStopField.textField().getText();
             departureStopField.setTo(arrivalStopField.textField().getText());
             arrivalStopField.setTo(aux);
-//            textFieldDeparture.setText(textFieldArrival.getText());
-//            textFieldArrival.setText(aux);
-          //  arrivalStopField.textField().
         });
 
 

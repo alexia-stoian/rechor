@@ -7,7 +7,6 @@ import ch.epfl.rechor.timetable.TimeTable;
 
 import java.time.LocalDate;
 import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Represents the profile of all the optimal journeys to get from any station
@@ -132,6 +131,17 @@ public record Router(TimeTable timeTable) {
         }
         return profile.build();
     }
+
+    /**
+     * Checks if all the elements in the given ParetoFront `f` are dominated by at least
+     * one element in another ParetoFront `p` when adjusted to a common departure time.
+     *
+     * @param f the ParetoFront whose elements we want to check for domination
+     * @param p the ParetoFront used as the reference set for domination
+     * @param dep he departure time used to normalize tuples from `f`
+     * @return true if every tuple in `f` is dominated (or equal) to at least one tuple
+     * in `p`, false otherwise
+     */
     private boolean allAreDominated(ParetoFront.Builder f, ParetoFront.Builder p, int dep) {
         if (f == null || f.isEmpty()) return true;
         if (p == null || p.isEmpty()) return false;
