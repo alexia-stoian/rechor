@@ -79,7 +79,7 @@ public class ParetoFront {
      */
 
     public static class Builder {
-        private static final int capacity = 0;
+        private  int capacity = 1;
         private long[] tuples;
         private int size;
 
@@ -130,7 +130,7 @@ public class ParetoFront {
          * @return the new builder
          */
         public Builder add(long packedTuple) {
-            boolean isDominated = false;
+
             boolean[] mustErase = new boolean[this.size];
             int noErased = 0;
 
@@ -138,13 +138,13 @@ public class ParetoFront {
             // keep original payload of the new tuple intact for storage
             long packedTupleWithoutPayload = PackedCriteria.withPayload(packedTuple, 0xFFFFFFFF);
 
-            for (int i = 0; i < this.size; i++) {
+            for (int i = 0; i < this.size ; i++) {
                 long existingTupleWithoutPayload = PackedCriteria.withPayload(tuples[i], 0xFFFFFFFF);
 
                 if (!(PackedCriteria.dominatesOrIsEqual(existingTupleWithoutPayload, packedTupleWithoutPayload)
                         && PackedCriteria.dominatesOrIsEqual(packedTupleWithoutPayload, existingTupleWithoutPayload))) {
                     if (PackedCriteria.dominatesOrIsEqual(existingTupleWithoutPayload, packedTupleWithoutPayload)) {
-                        isDominated = true;
+                        return this;
                     } else if (PackedCriteria.dominatesOrIsEqual(packedTupleWithoutPayload, existingTupleWithoutPayload)) {
                         mustErase[i] = true;
                         noErased++;
@@ -153,9 +153,7 @@ public class ParetoFront {
                     // Tuples are equal, so don't add duplicate
                     return this;
                 }
-            }
-            if (isDominated) {
-                return this;
+
             }
 
             long[] newTuples = new long[this.size - noErased + 1];
@@ -168,80 +166,9 @@ public class ParetoFront {
             newTuples[index] = packedTuple;  // Store the original tuple WITH its payload intact!
             this.size = this.size - noErased + 1;
             this.tuples = Arrays.copyOf(newTuples, this.size);
-
-            Arrays.sort(tuples);
-
             return this;
         }
-//        public Builder add(long packedTuple) {
-//            boolean isDominated = false;
-//            boolean[] mustErase = new boolean[this.size];
-//            int noErased = 0;
-//            long newPackedTuple = PackedCriteria.withPayload(packedTuple, 0xFFFFFFFF);
-//
-//            for (int i = 0; i < this.size; i++) {
-//                long payloadTuple = PackedCriteria.withPayload(tuples[i], 0xFFFFFFFF);
-//                if (!(PackedCriteria.dominatesOrIsEqual(tuples[i], packedTuple) &&PackedCriteria.dominatesOrIsEqual(packedTuple, tuples[i]))) {
-//                    if (PackedCriteria.dominatesOrIsEqual(tuples[i], packedTuple)) {
-//                        isDominated = true;
-//                    } else if (PackedCriteria.dominatesOrIsEqual(packedTuple, tuples[i])) {
-//                        mustErase[i] = true;
-//                        noErased++;
-//                    }
-//                } else {
-//                    return this;
-//                }
-//            }
-//            if (isDominated) {
-//                return this;
-//            }
-//            long[] newTuples = new long[this.size - noErased + 1];
-//            int index = 0;
-//            for (int i = 0; i < this.size; i++) {
-//                if (!mustErase[i]) {
-//                    newTuples[index++] = tuples[i];
-//                }
-//            }
-//            newTuples[index] = packedTuple;
-//            this.size = this.size - noErased + 1;
-//            this.tuples = Arrays.copyOf(newTuples, this.size);
-//            Arrays.sort(tuples);
-//            return this;
-//        }
-//        public Builder add(long newTuple) {
-//            int payload = PackedCriteria.payload(newTuple);
-//            newTuple = withPayload(newTuple, Integer.MAX_VALUE);
-//            int insertPos = 0;
-//            while (insertPos < size && tuples[insertPos] < newTuple) {
-//                if (dominatesOrIsEqual(tuples[insertPos], newTuple)) {
-//                    return this;
-//                }
-//                insertPos++;
-//            }
-//
-//            if (size == tuples.length) {
-//                tuples = Arrays.copyOf(tuples, tuples.length * 3 / 2 + 1);
-//            }
-//
-//            System.arraycopy(tuples, insertPos, tuples, insertPos + 1, size - insertPos);
-//
-//            newTuple = withPayload(newTuple, payload);
-//
-//            tuples[insertPos] = newTuple;
-//
-//            size++;
-//
-//            int j = insertPos + 1;
-//            for (int i = insertPos + 1; i < size; i++) {
-//                if (dominatesOrIsEqual(tuples[insertPos], tuples[i])) {
-//                    continue;
-//                }
-//                if (j != i) tuples[j] = tuples[i];
-//                j++;
-//            }
-//            size = j;
-//            return this;
-//        }
+
         /**
          * Adds to the boundary a tuple of augmented criteria having the given arrival
          * time, number of changes and payload, but no departure time; the addition
