@@ -42,6 +42,7 @@ public record DetailUI(Node rootNode) {
     private static final int width = 2;
     private static final int radius = 3;
     private static final int sizePixels = 31;
+    private static final String paint = "FF0000";
 
 
     /**
@@ -74,7 +75,6 @@ public record DetailUI(Node rootNode) {
         scrollPane.setId("detail");
 
         gridPane.setId("legs");
-        gridPane.getStylesheets().add("detail.css");
 
         journeyO.subscribe((newValue)->{
             linePane.getChildren().clear();
@@ -323,7 +323,7 @@ public record DetailUI(Node rootNode) {
                 double xEnd = arr.getBoundsInParent().getCenterX();
                 double yEnd = arr.getBoundsInParent().getCenterY();
                 Line line = new Line(xStart, yStart, xEnd, yEnd);
-                line.setStroke(Paint.valueOf("FF0000"));
+                line.setStroke(Paint.valueOf(paint));
                 line.setStrokeWidth(width);
                 linePane.getChildren().add(line);
             }

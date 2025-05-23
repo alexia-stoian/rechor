@@ -77,6 +77,7 @@ public record SummaryUI(Node rootNode,
                 selected.set(listObservableJourney.getValue().get(index));
             }
         });
+
         listObservableJourney.addListener((obs, oldList, newList) -> {
                 if (newList == null || newList.isEmpty()) {
                     listView.setItems(FXCollections.observableArrayList());
