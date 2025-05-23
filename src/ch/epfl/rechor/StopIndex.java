@@ -33,19 +33,14 @@ public final class StopIndex {
         int index = stopNames.size();
         for (String e : stopNames) {
             allNames.put(e, e);
-            orginalOrder.put(e, index++);
-
         }
         for (Map.Entry<String, String> e : altNames.entrySet()) {
-         //   if(e.getKey().startsWith(e.getValue()))continue;
+           // if(e.getKey().startsWith(e.getValue()))continue;
 
-      //      if(e.getValue().startsWith(e.getKey()))continue;
-          //  if(e.getKey().startsWith(e.getValue()))continue;
 
 //            if (e.getKey().length() <= e.getValue().length() &&
 //                    !e.getValue().startsWith(e.getKey())) {
                 allNames.put(e.getKey(), e.getValue());
-
                // if (!orginalOrder.containsKey(e.getKey()))
 //                    orginalOrder.put(e.getKey(), index++);
 //            } else if (e.getKey().length() >= e.getValue().length()) {
@@ -76,6 +71,7 @@ public final class StopIndex {
 
         for (Map.Entry<String, String> e : allNames.entrySet()) {
             String key = e.getKey();
+
             boolean keyContains = true;
             int totalScore = 0;
 
@@ -91,21 +87,19 @@ public final class StopIndex {
 
                 if (start == 0 || (start > 0 && !Character.isLetter(key.charAt(start - 1)))) score *= 4;
                 if (end == key.length() || (key.length() > end && !Character.isLetter(key.charAt(end)))) score *= 2;
+
                 totalScore += score;
             }
             if (keyContains) {
            //      if ((matches.containsKey(allNames.get(key)) && matches.get(allNames.get(key)) < totalScore))
-                if (!matches.containsKey(allNames.get(key))) {
+                if (!matches.containsKey(allNames.get(key))||matches.get(allNames.get(key))<totalScore) {
                     matches.put(allNames.get(key), totalScore);
-                 }
+               }
             }
         }
         return matches.entrySet().stream()
                 .sorted(
-                        Comparator.comparingInt(
-                                (Map.Entry<String, Integer> e) ->
-                                        e.getValue()).reversed().
-                                thenComparing(e -> orginalOrder.get(e.getKey())))
+                        Comparator.comparingInt((Map.Entry<String, Integer> e) -> e.getValue()).reversed().thenComparing(e -> orginalOrder.get(e.getKey())))
                 //  .sorted(Comparator.comparing(Map.Entry<String, Integer>::getValue, Comparator::))
                 //.thenComparing(e -> e.getKey().toLowerCase(Locale.ROOT)))
                 .map(Map.Entry::getKey)
@@ -130,6 +124,7 @@ public final class StopIndex {
         StringBuilder r = new StringBuilder();
 
         for (char c : string.toCharArray()) {
+
             if (ER.containsKey(c)) {
                 r.append("[").append(Pattern.quote(ER.get(c))).append("]");
             } else {

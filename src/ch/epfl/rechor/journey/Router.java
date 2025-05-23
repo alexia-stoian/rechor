@@ -87,11 +87,6 @@ public record Router(TimeTable timeTable) {
 
             int depStatId = timeTable.stationId(connections.depStopId(l));
             ParetoFront.Builder depStatFront = profile.forStation(depStatId);
-            if (profile.forStation((timeTable.stationId
-                    (connections.depStopId(l)))) != null &&
-                    depStatFront.fullyDominates(frontier, connections.depMins(l))) {
-                continue;
-            }
 
             // Update trip frontier
             profile.forTrip(thisTripId).addAll(frontier);
@@ -118,12 +113,10 @@ public record Router(TimeTable timeTable) {
                     long newTuple;
                     int noIntStops = connections.tripPos(PackedCriteria.payload(tuple))
                             - connections.tripPos(finalI2);
-                    newTuple = PackedCriteria.withDepMins(PackedCriteria.withPayload
-                            (tuple, Bits32_24_8.pack(finalI2, noIntStops)), d);
-
-
-                    newTuple = PackedCriteria.withPayload(newTuple,
-                            Bits32_24_8.pack(finalI2, noIntStops));
+                    newTuple = PackedCriteria.withDepMins(
+                            PackedCriteria.withPayload(tuple, Bits32_24_8.pack(finalI2, noIntStops)),
+                            d
+                    );;
                     depFrontier.add(newTuple);
                 });
                 profile.forStation(fromStationId).addAll(depFrontier);

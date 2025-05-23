@@ -102,9 +102,9 @@ public class PackedCriteria {
      */
     public static boolean dominatesOrIsEqual(long criteria1, long criteria2) {
         Preconditions.checkArgument(criteria1, criteria2);
-        if (!hasDepMins(criteria1) && !hasDepMins(criteria2)) {
-            return (arrMins(criteria1) <= arrMins(criteria2))
-                    && (changes(criteria1) <= changes(criteria2));
+        if (!hasDepMins(criteria1) && !hasDepMins(criteria2)) {return (arrMins(criteria1) <= arrMins(criteria2))
+                && (changes(criteria1) <= changes(criteria2));
+
         }
         return (depMins(criteria1) >= depMins(criteria2))
                 && (arrMins(criteria1) <= arrMins(criteria2))
