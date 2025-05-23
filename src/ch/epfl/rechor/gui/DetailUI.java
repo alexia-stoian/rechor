@@ -42,6 +42,7 @@ public record DetailUI(Node rootNode) {
     private static final int width = 2;
     private static final int radius = 3;
     private static final int sizePixels = 31;
+    private static final String paint = "FF0000";
 
 
     /**
@@ -74,7 +75,6 @@ public record DetailUI(Node rootNode) {
         scrollPane.setId("detail");
 
         gridPane.setId("legs");
-        gridPane.getStylesheets().add("detail.css");
 
         journeyO.subscribe((newValue)->{
             linePane.getChildren().clear();
@@ -101,7 +101,7 @@ public record DetailUI(Node rootNode) {
         for (Journey.Leg leg : journeyO.legs()) {
             if (leg instanceof Journey.Leg.Foot) {
                 gridPane.add(new Text(FormatterFr
-                        .formatLeg((Journey.Leg.Foot) leg)),
+                                .formatLeg((Journey.Leg.Foot) leg)),
                         2, rowIndex++, 2, 1);
             } else if (leg instanceof Journey.Leg.Transport) {
                 Text dep = new Text(FormatterFr
@@ -139,7 +139,7 @@ public record DetailUI(Node rootNode) {
                 }
 
                 gridPane.add(new Text(FormatterFr.formatRouteDestination
-                        (((Journey.Leg.Transport) leg))),
+                                (((Journey.Leg.Transport) leg))),
                         2, rowIndex, 2, 1);
                 rowIndex++;
                 if (!leg.intermediateStops().isEmpty()) {
@@ -156,13 +156,13 @@ public record DetailUI(Node rootNode) {
                         Journey.Leg.IntermediateStop intermediateStop =
                                 leg.intermediateStops().get(rowInterStops);
                         intermediateStopPane.add(new Text(FormatterFr.formatTime
-                                (intermediateStop.arrTime())),
+                                        (intermediateStop.arrTime())),
                                 0, rowInterStops);
                         intermediateStopPane.add(new Text(FormatterFr.formatTime
-                                (intermediateStop.depTime())),
+                                        (intermediateStop.depTime())),
                                 1, rowInterStops);
                         intermediateStopPane.add(new Text(
-                                intermediateStop.stop().name()),
+                                        intermediateStop.stop().name()),
                                 2, rowInterStops);
                         intermediateStopPane.getStyleClass()
                                 .add("intermediate-stops");
@@ -188,8 +188,8 @@ public record DetailUI(Node rootNode) {
                 gridPane.add(circleDeparture, circleArrival);
                 if (leg.arrStop().platformName() != null) {
                     gridPane.add(new Text(new StringBuilder()
-                            .append("voie ")
-                            .append(leg.arrStop().platformName())
+                                    .append("voie ")
+                                    .append(leg.arrStop().platformName())
                                     .toString()),
                             3, rowIndex);
                 }
@@ -323,7 +323,7 @@ public record DetailUI(Node rootNode) {
                 double xEnd = arr.getBoundsInParent().getCenterX();
                 double yEnd = arr.getBoundsInParent().getCenterY();
                 Line line = new Line(xStart, yStart, xEnd, yEnd);
-                line.setStroke(Paint.valueOf("FF0000"));
+                line.setStroke(Paint.valueOf(paint));
                 line.setStrokeWidth(width);
                 linePane.getChildren().add(line);
             }

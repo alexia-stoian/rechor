@@ -36,11 +36,9 @@ import java.util.Map;
  * @author Diana-Andreea Ionita (392170)
  */
 public final class Main extends Application {
-    private ObjectBinding<List<Journey>> journeysO;
-
     private static final int minWidth = 800;
     private static final int minHeight = 600;
-
+    private ObjectBinding<List<Journey>> journeysO;
 
     /**
      * Entry point for the application.
@@ -53,8 +51,9 @@ public final class Main extends Application {
 
     /**
      * Finds the station ID for a given station name in the timetable.
+     *
      * @param stations list of stations
-     * @param name name of the station to find
+     * @param name     name of the station to find
      * @return the index of the station, or -1 if not found.
      */
     private static int stationId(Stations stations, String name) {
@@ -71,7 +70,7 @@ public final class Main extends Application {
      * timetable, sets up the user interface and reactive bindings.
      *
      * @param primaryStage the primary stage for this application,
-     *                    onto which the application scene can be set.
+     *                     onto which the application scene can be set.
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
@@ -97,11 +96,26 @@ public final class Main extends Application {
         ObjectProperty<Journey> selectedJourney =
                 new SimpleObjectProperty<>();
         QueryUI queryUI = QueryUI.create(stopIndex);
+        Router router = new Router(timeTable);
+        ObjectBinding<Profile> profileObjectBinding = Bindings.createObjectBinding(
+                () -> {
+                    ObservableValue<String> to = queryUI.arrStopO();
+                    if (to.getValue() == null) {
+                        return null;
+                    }
+                    int arr = stationId(timeTable.stations(),
+                            to.getValue());
+                    if (arr < 0) return null;
 
+                    return router.profile(queryUI.dateO().getValue(), arr);
+                },
+                queryUI.dateO(), queryUI.arrStopO()
+        );
         journeysO = Bindings.createObjectBinding(
                 () -> {
-                    ObservableValue<String> from = queryUI.depStopO();
                     ObservableValue<String> to = queryUI.arrStopO();
+                    ObservableValue<String> from = queryUI.depStopO();
+
                     if (from.getValue() == null || to.getValue() == null) {
                         return List.of();
                     }
@@ -111,30 +125,18 @@ public final class Main extends Application {
                             to.getValue());
                     if (arr < 0 || dep < 0) return List.of();
 
-                    Router router = new Router(timeTable);
-
-                    Profile profile = router.profile(
-                            queryUI.dateO().getValue(),
-                            arr);
-
-                    return JourneyExtractor.journeys(profile, dep);
+                    return JourneyExtractor.journeys(profileObjectBinding.getValue(), dep);
                 },
-
-                queryUI.depStopO(),
-                queryUI.arrStopO(),
-                queryUI.dateO(),
-                queryUI.timeO()
+                queryUI.arrStopO(), queryUI.depStopO(), profileObjectBinding
         );
+
         ObjectBinding<SummaryUI> summaryUI =
                 Bindings.createObjectBinding(() -> {
-                    ObservableValue<LocalTime> time= queryUI.timeO();
-                    return SummaryUI.create(journeysO, time);
-                },
-                queryUI.depStopO(),
-                queryUI.arrStopO(),
-                queryUI.dateO(),
-                queryUI.timeO()
-        );
+                            ObservableValue<LocalTime> time = queryUI.timeO();
+                            return SummaryUI.create(journeysO, time);
+                        },
+                        queryUI.timeO(), journeysO
+                );
 
 
         selectedJourney.bind(summaryUI.getValue()

@@ -81,7 +81,7 @@ public record Router(TimeTable timeTable) {
                 if (depMinsTuple >= arrMinsConnection) {
                     long newTuple = PackedCriteria.pack
                             (PackedCriteria.arrMins(tuple),
-                            PackedCriteria.changes(tuple) + 1, finalI1);
+                                    PackedCriteria.changes(tuple) + 1, finalI1);
                     frontier.add(newTuple);
                 }
             });
@@ -93,7 +93,7 @@ public record Router(TimeTable timeTable) {
 
             // Update station frontiers
             if (allAreDominated(frontier, profile.forStation
-                    (timeTable.stationId(connections.depStopId(l))),
+                            (timeTable.stationId(connections.depStopId(l))),
                     connections.depMins(l)))
                 continue;
             int packedRange = timeTable.transfers().arrivingAt(
@@ -131,34 +131,32 @@ public record Router(TimeTable timeTable) {
      * dominated by at least one element in another ParetoFront `p`
      * when adjusted to a common departure time.
      *
-     * @param f the ParetoFront whose elements we want to check for domination
-     * @param p the ParetoFront used as the reference set for domination
-     * @param dep he departure time used to normalize tuples from `f`
+     * @param f         the ParetoFront whose elements we want to check for domination
+     * @param p         the ParetoFront used as the reference set for domination
+     * @param departure he departure time used to normalize tuples from `f`
      * @return true if every tuple in `f` is dominated (or equal) to
      * at least one tuple in `p`, false otherwise
      */
-    private boolean allAreDominated(ParetoFront.Builder f,
-                                    ParetoFront.Builder p,
-                                    int dep) {
+    private boolean allAreDominated(ParetoFront.Builder f, ParetoFront.Builder p, int departure) {
         if (f == null || f.isEmpty()) return true;
         if (p == null || p.isEmpty()) return false;
-
-        final boolean[] allDominated = {true};
-
-        f.forEach(c -> {
+        final boolean[] allDominated = {false};
+        f.forEach(criteria -> {
             final boolean[] dominated = {false};
-            p.forEach(t -> {
-                if (PackedCriteria.dominatesOrIsEqual(t,
-                        PackedCriteria.withDepMins(c,dep))) {
-                    dominated[0] = true;
+            if (!allDominated[0]) {
+                p.forEach(tuple -> {
+                    if (!dominated[0] && PackedCriteria.dominatesOrIsEqual(tuple, PackedCriteria.withDepMins(criteria, departure))) {
+                        dominated[0] = true;
+                    }
+                });
+                if (dominated[0]) {
+                    allDominated[0] = true;
                 }
-            });
-            if (!dominated[0]) {
-                allDominated[0] = false;
             }
-        });
 
+        });
         return allDominated[0];
+
     }
 
 }
