@@ -38,8 +38,12 @@ import static java.time.format.DateTimeFormatter.ISO_LOCAL_DATE;
  * @author Diana-Andreea Ionita (392170)
  */
 public record DetailUI(Node rootNode) {
-    static MyGridPane gridPane;
-    static ScrollPane scrollPane;
+    private static MyGridPane gridPane;
+    private static final int width = 2;
+    private static final int radius = 3;
+    private static final int sizePixels = 31;
+
+
     /**
      * Creates the scene graph and return an instance of DetailUI
      * containing a reference to its root.
@@ -60,11 +64,12 @@ public record DetailUI(Node rootNode) {
 
         noJourneyVBox.setId("no-journey");
         noJourneyVBox.visibleProperty().bind
-                (Bindings.createBooleanBinding(() -> journeyO.getValue() == null, journeyO));
+                (Bindings.createBooleanBinding(()
+                        -> journeyO.getValue() == null, journeyO));
 
         StackPane stackPane1 = new StackPane(vbox, noJourneyVBox);
 
-         scrollPane = new ScrollPane(stackPane1);
+        ScrollPane scrollPane = new ScrollPane(stackPane1);
         scrollPane.getStylesheets().add("detail.css");
         scrollPane.setId("detail");
 
@@ -84,7 +89,6 @@ public record DetailUI(Node rootNode) {
         return (new DetailUI(scrollPane));
     }
 
-
     /**
      * Constructs the journey
      *
@@ -96,18 +100,25 @@ public record DetailUI(Node rootNode) {
 
         for (Journey.Leg leg : journeyO.legs()) {
             if (leg instanceof Journey.Leg.Foot) {
-                gridPane.add(new Text(FormatterFr.formatLeg((Journey.Leg.Foot) leg)), 2, rowIndex++, 2, 1);
+                gridPane.add(new Text(FormatterFr
+                        .formatLeg((Journey.Leg.Foot) leg)),
+                        2, rowIndex++, 2, 1);
             } else if (leg instanceof Journey.Leg.Transport) {
-                Text dep = new Text(FormatterFr.formatTime(leg.depTime()));
+                Text dep = new Text(FormatterFr
+                        .formatTime(leg.depTime()));
                 dep.getStyleClass().add("departure");
                 gridPane.add(dep, 0, rowIndex);
-                Circle circleDeparture = new Circle(3);
+                Circle circleDeparture = new Circle(radius);
 
                 gridPane.add(circleDeparture, 1, rowIndex);
-                gridPane.add(new Text(leg.depStop().name()), 2, rowIndex);
+                gridPane.add(new Text(leg.depStop().name()),
+                        2, rowIndex);
 
                 if (!leg.depStop().platformName().isEmpty()) {
-                    Text voie = new Text(new StringBuilder().append("voie ").append(leg.depStop().platformName()).toString());
+                    Text voie = new Text(new StringBuilder()
+                            .append("voie ")
+                            .append(leg.depStop().platformName())
+                            .toString());
                     voie.getStyleClass().add("departure");
                     gridPane.add(voie, 3, rowIndex);
                 }
@@ -115,50 +126,72 @@ public record DetailUI(Node rootNode) {
                 rowIndex++;
                 Accordion accordion = new Accordion();
 
-                ImageView vehicle = new ImageView(VehicleIcons.iconFor(((Journey.Leg.Transport) leg).vehicle()));
-                vehicle.setFitHeight(31);
-                vehicle.setFitWidth(31);
+                ImageView vehicle = new ImageView(VehicleIcons.iconFor
+                        (((Journey.Leg.Transport) leg).vehicle()));
+                vehicle.setFitHeight(sizePixels);
+                vehicle.setFitWidth(sizePixels);
                 vehicle.setPreserveRatio(true);
                 if (!leg.intermediateStops().isEmpty()) {
-                    gridPane.add(vehicle, 0, rowIndex, 1, 2);
+                    gridPane.add(vehicle, 0, rowIndex,
+                            1, 2);
                 } else {
                     gridPane.add(vehicle, 0, rowIndex);
-
                 }
 
-                gridPane.add(new Text(FormatterFr.formatRouteDestination(((Journey.Leg.Transport) leg))), 2, rowIndex, 2, 1);
+                gridPane.add(new Text(FormatterFr.formatRouteDestination
+                        (((Journey.Leg.Transport) leg))),
+                        2, rowIndex, 2, 1);
                 rowIndex++;
                 if (!leg.intermediateStops().isEmpty()) {
                     StringBuilder title = new StringBuilder();
                     title.append(leg.intermediateStops().size()).
-                            append(leg.intermediateStops().size() == 1 ? " arrêt, " : " arrêts, ").
+                            append(leg.intermediateStops().size() == 1
+                                    ? " arrêt, "
+                                    : " arrêts, ").
                             append(FormatterFr.formatDuration(leg.duration()));
 
                     GridPane intermediateStopPane = new GridPane();
                     int rowInterStops = 0;
                     while (rowInterStops < leg.intermediateStops().size()) {
-                        Journey.Leg.IntermediateStop intermediateStop = leg.intermediateStops().get(rowInterStops);
-                        intermediateStopPane.add(new Text(FormatterFr.formatTime(intermediateStop.arrTime())), 0, rowInterStops);
-                        intermediateStopPane.add(new Text(FormatterFr.formatTime(intermediateStop.depTime())), 1, rowInterStops);
-                        intermediateStopPane.add(new Text(intermediateStop.stop().name()), 2, rowInterStops);
-                        intermediateStopPane.getStyleClass().add("intermediate-stops");
+                        Journey.Leg.IntermediateStop intermediateStop =
+                                leg.intermediateStops().get(rowInterStops);
+                        intermediateStopPane.add(new Text(FormatterFr.formatTime
+                                (intermediateStop.arrTime())),
+                                0, rowInterStops);
+                        intermediateStopPane.add(new Text(FormatterFr.formatTime
+                                (intermediateStop.depTime())),
+                                1, rowInterStops);
+                        intermediateStopPane.add(new Text(
+                                intermediateStop.stop().name()),
+                                2, rowInterStops);
+                        intermediateStopPane.getStyleClass()
+                                .add("intermediate-stops");
                         rowInterStops++;
                     }
-                    accordion.getPanes().add(new TitledPane(title.toString(), intermediateStopPane));
-                    accordion.setExpandedPane(new TitledPane(title.toString(), intermediateStopPane));
-                    gridPane.add(accordion, 2, rowIndex, 2, 1);
+                    accordion.getPanes().add(new TitledPane
+                            (title.toString(), intermediateStopPane));
+                    accordion.setExpandedPane(new TitledPane
+                            (title.toString(), intermediateStopPane));
+                    gridPane.add(accordion, 2,
+                            rowIndex, 2, 1);
                     rowIndex++;
                 }
 
-                gridPane.add(new Text(FormatterFr.formatTime(leg.arrTime())), 0, rowIndex);
-                Circle circleArrival = new Circle(3);
+                gridPane.add(new Text(FormatterFr.formatTime(leg.arrTime())),
+                        0, rowIndex);
+                Circle circleArrival = new Circle(radius);
 
                 gridPane.add(circleArrival, 1, rowIndex);
-                gridPane.add(new Text(leg.arrStop().name()), 2, rowIndex);
+                gridPane.add(new Text(leg.arrStop().name()),
+                        2, rowIndex);
 
                 gridPane.add(circleDeparture, circleArrival);
                 if (leg.arrStop().platformName() != null) {
-                    gridPane.add(new Text(new StringBuilder().append("voie ").append(leg.arrStop().platformName()).toString()), 3, rowIndex);
+                    gridPane.add(new Text(new StringBuilder()
+                            .append("voie ")
+                            .append(leg.arrStop().platformName())
+                                    .toString()),
+                            3, rowIndex);
                 }
                 rowIndex++;
             }
@@ -166,27 +199,33 @@ public record DetailUI(Node rootNode) {
     }
 
     /**
-     * Creates the VBox with the journey detail view and map and calendar buttons.
+     * Creates the VBox with the journey detail view
+     * and map and calendar buttons.
      *
      * @param journeyO the given journey
      * @param linePane the given Pane for line
      * @param gridPane the given MyGridPane
      * @return the constructed VBox
      */
-    private static VBox getvBox(ObservableValue<Journey> journeyO, Pane linePane, MyGridPane gridPane) {
+    private static VBox getvBox(ObservableValue<Journey> journeyO,
+                                Pane linePane,
+                                MyGridPane gridPane) {
+
         StackPane stackPane2 = new StackPane(linePane, gridPane);
 
         Button buttonMap = new Button("Carte");
         buttonMap.setOnAction(e -> {
-            String g = JourneyGeoJsonConverter.toGeoJson(journeyO.getValue());
+            String g = JourneyGeoJsonConverter.toGeoJson
+                    (journeyO.getValue());
 
             try {
-                URI uri = new URI("https", "umap.osm.ch", "/fr/map", "data=" + g, null);
+                URI uri = new URI("https",
+                        "umap.osm.ch", "/fr/map",
+                        "data=" + g, null);
                 Desktop.getDesktop().browse(uri);
             } catch (URISyntaxException | IOException ex) {
                 throw new RuntimeException(ex);
             }
-
         });
         Button buttonCalendar = getCalendarButton(journeyO);
         HBox hBox = new HBox(buttonMap, buttonCalendar);
@@ -207,14 +246,20 @@ public record DetailUI(Node rootNode) {
             FileChooser fileChooser = new FileChooser();
             StringBuilder title = new StringBuilder();
             ISO_LOCAL_DATE.format(journeyO.getValue().depTime());
-            title.append("voyage_").append(ISO_LOCAL_DATE.format(journeyO.getValue().depTime()));
+            title.append("voyage_").append(ISO_LOCAL_DATE.format
+                    (journeyO.getValue().depTime()));
             fileChooser.setInitialFileName(title.toString());
             fileChooser.setTitle(title.toString());
-            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("iCalendar Files", "*.ics"));
+            fileChooser.getExtensionFilters().add(new FileChooser
+                    .ExtensionFilter("iCalendar Files",
+                    "*.ics"));
 
-            File file = fileChooser.showSaveDialog(((Button) e.getSource()).getScene().getWindow());
+            File file = fileChooser.showSaveDialog(((Button)
+                    e.getSource()).getScene().getWindow());
             try {
-                Files.writeString(file.toPath(), JourneyIcalConverter.toIcalendar(journeyO.getValue()));
+                Files.writeString(file.toPath(),
+                        JourneyIcalConverter.toIcalendar
+                                (journeyO.getValue()));
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -223,25 +268,30 @@ public record DetailUI(Node rootNode) {
     }
 
     /**
-     * Custom GridPane to manage drawing connection lines between stops.
+     * Custom GridPane to manage drawing connection
+     * lines between stops.
      */
 
     private static class MyGridPane extends GridPane {
-        private static final List<Pair<Circle, Circle>> circlePairs = new ArrayList<>();
-        Pane linePane;
+        private static final List<Pair<Circle, Circle>> circlePairs =
+                new ArrayList<>();
+        private static Pane linePane;
 
         /**
-         * Constructs a MyGridPane with the specified pane for drawing lines.
+         * Constructs a MyGridPane with the specified pane
+         * for drawing lines.
          *
-         * @param linePane the Pane on which connection lines between journey stops will be drawn
+         * @param linePane the Pane on which connection lines
+         *                between journey stops will be drawn
          */
         private MyGridPane(Pane linePane) {
-            this.linePane = linePane;
+            MyGridPane.linePane = linePane;
         }
 
         /**
-         * Adds a pair of circles representing a connection between two journey points.
-         * These circles will later be used to draw a line between them.
+         * Adds a pair of circles representing a connection
+         * between two journey points. These circles will later be
+         * used to draw a line between them.
          *
          * @param circle1 the departure circle
          * @param circle2 the arrival circle
@@ -253,13 +303,13 @@ public record DetailUI(Node rootNode) {
         /**
          * Clears the circles
          */
-        private void clearCircles()
-        {
+        private void clearCircles(){
             circlePairs.clear();
         }
         /**
-         * Overrides the layoutChildren method to draw lines between all registered
-         * circle pairs. This method is automatically called during layout passes.
+         * Overrides the layoutChildren method to draw lines between
+         * all registered circle pairs. This method is automatically
+         * called during layout passes.
          */
         @Override
         protected void layoutChildren() {
@@ -274,7 +324,7 @@ public record DetailUI(Node rootNode) {
                 double yEnd = arr.getBoundsInParent().getCenterY();
                 Line line = new Line(xStart, yStart, xEnd, yEnd);
                 line.setStroke(Paint.valueOf("FF0000"));
-                line.setStrokeWidth(2);
+                line.setStrokeWidth(width);
                 linePane.getChildren().add(line);
             }
         }

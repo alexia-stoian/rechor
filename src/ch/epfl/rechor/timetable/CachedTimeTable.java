@@ -40,9 +40,11 @@ public class CachedTimeTable implements TimeTable {
     }
 
     /**
-     * Returns the alternative indexed names of stations of the timetable.
+     * Returns the alternative indexed names of stations
+     * of the timetable.
      *
-     * @return the alternative indexed names of stations of the timetable
+     * @return the alternative indexed names of stations
+     * of the timetable
      */
     @Override
     public StationAliases stationAliases() {
@@ -80,10 +82,12 @@ public class CachedTimeTable implements TimeTable {
     }
 
     /**
-     * Returns the indexed trips of the active timetable on the given day.
+     * Returns the indexed trips of the active timetable
+     * on the given day.
      *
      * @param date the given day
-     * @return the indexed trips of the active timetable on the given day
+     * @return the indexed trips of the active timetable
+     * on the given day
      */
     @Override
     public Trips tripsFor(LocalDate date) {

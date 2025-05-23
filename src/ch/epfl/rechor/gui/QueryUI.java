@@ -29,6 +29,15 @@ public record QueryUI(Node rootNode,
                       ObservableValue<String> arrStopO,
                       ObservableValue<LocalDate> dateO,
                       ObservableValue<LocalTime> timeO){
+
+    private static final DateTimeFormatter timeFormatter0 =
+            DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter timeFormatter1 =
+            DateTimeFormatter.ofPattern("H:mm");
+    private static final LocalTimeStringConverter localTimeStringConverter =
+            new LocalTimeStringConverter(timeFormatter0, timeFormatter1);
+    private static final TextFormatter<LocalTime> textFormatter =
+            new TextFormatter<>(localTimeStringConverter);
     /**
      * Creates the scene graph of the query interface.
      *
@@ -45,16 +54,11 @@ public record QueryUI(Node rootNode,
         TextField textFieldHour = new TextField();
         textFieldHour.setId("time");
 
-        DateTimeFormatter timeFormatter0 = DateTimeFormatter.ofPattern("HH:mm");
-        DateTimeFormatter timeFormatter1 = DateTimeFormatter.ofPattern("H:mm");
-        LocalTimeStringConverter localTimeStringConverter =
-                new LocalTimeStringConverter(timeFormatter0, timeFormatter1);
-        TextFormatter<LocalTime> textFormatter =
-                new TextFormatter<>(localTimeStringConverter);
         textFieldHour.setTextFormatter(textFormatter);
         textFormatter.setValue(LocalTime.now());
 
-        HBox hBoxDown = new HBox(labelDate, datePicker, labelHour, textFieldHour);
+        HBox hBoxDown = new HBox(labelDate, datePicker,
+                labelHour, textFieldHour);
 
         Label labelDeparture = new Label("Départ\u202f:");
         StopField departureStopField = StopField.create(stopIndex);
@@ -71,7 +75,8 @@ public record QueryUI(Node rootNode,
         Button button = new Button("⇄");
         button.setOnAction(e -> {
             String aux = departureStopField.textField().getText();
-            departureStopField.setTo(arrivalStopField.textField().getText());
+            departureStopField.setTo(arrivalStopField.textField()
+                    .getText());
             arrivalStopField.setTo(aux);
         });
 

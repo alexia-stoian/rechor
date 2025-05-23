@@ -46,7 +46,7 @@ public sealed interface Json {
      */
     record JObject(Map<JString, Json> jObject) implements Json {
         /**
-         * The redefinition of the toString method to a JSON-type object.
+         * The redefinition of the toString method to a JSON object.
          *
          * @return the specific representation of the JSON object
          */
@@ -76,7 +76,7 @@ public sealed interface Json {
      */
     record JString(String jString) implements Json {
         /**
-         * The redefinition of the toString method to a JSON-type string.
+         * The redefinition of the toString method to a JSON string.
          *
          * @return the specific representation of the JSON string
          */
@@ -93,7 +93,7 @@ public sealed interface Json {
      */
     record JNumber(double jNumber) implements Json {
         /**
-         * The redefinition of the toString method to a JSON-type number.
+         * The redefinition of the toString method to a JSON number.
          *
          * @return the specific representation of the JSON number
          */

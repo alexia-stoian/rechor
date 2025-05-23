@@ -26,33 +26,41 @@ import static javafx.scene.input.KeyEvent.KEY_PRESSED;
  */
 public record StopField(TextField textField,
                         ObservableValue<String> stopO) {
+    private static final int searchResults = 30;
+    private static final int maxHeight = 240;
+
     /**
      * Creates a StopField component bound to a given StopIndex
      * for autocomplete. It listens for user input and keyboard/mouse
      * events to manage a popup list of suggestions.
      *
-     * @param stopIndex the stop index used to retrieve matching stop names
+     * @param stopIndex the stop index used to retrieve
+     *                 matching stop names
      * @return a StopField instance
      */
     public static StopField create(StopIndex stopIndex) {
         TextField textField = new TextField();
-        SimpleStringProperty stopProperty = new SimpleStringProperty("");
+        SimpleStringProperty stopProperty =
+                new SimpleStringProperty("");
 
         Popup popup = new javafx.stage.Popup();
         popup.setHideOnEscape(true);
         ListView<String> listView = new ListView<>();
         listView.setFocusTraversable(false);
-        listView.setMaxHeight(240);
-        textField.textProperty().addListener((obs, oldVal, newVal) -> stopProperty.set(newVal));
+        listView.setMaxHeight(maxHeight);
+        textField.textProperty().addListener(
+                (obs, oldVal, newVal) -> stopProperty.set(newVal));
 
-        ObservableList<String> results = FXCollections.observableArrayList();
+        ObservableList<String> results = FXCollections
+                .observableArrayList();
         ChangeListener<String> listenerText = (obs, oldValue, newValue) -> {
-
-            results.setAll(stopIndex.stopsMatching(newValue, 30));
+            results.setAll(stopIndex.stopsMatching(newValue, searchResults));
             if (!results.isEmpty()) {
                 listView.getSelectionModel().select(0);
-                popup.setAnchorX(textField.localToScreen(textField.getBoundsInLocal()).getMinX());
-                popup.setAnchorY(textField.localToScreen(textField.getBoundsInLocal()).getMaxY());
+                popup.setAnchorX(textField.localToScreen
+                        (textField.getBoundsInLocal()).getMinX());
+                popup.setAnchorY(textField.localToScreen
+                        (textField.getBoundsInLocal()).getMaxY());
             }
         };
         textField.textProperty().addListener(listenerText);
@@ -60,15 +68,19 @@ public record StopField(TextField textField,
         listView.setItems(results);
         listView.setOnMouseClicked(e -> {
             if (e.getClickCount() == 1) {
-                textField.setText(listView.getSelectionModel().getSelectedItem());
-                stopProperty.set(listView.getSelectionModel().getSelectedItem());
+                textField.setText(listView.getSelectionModel()
+                        .getSelectedItem());
+                stopProperty.set(listView.getSelectionModel()
+                        .getSelectedItem());
                 popup.hide();
                 textField.requestFocus();
             }
         });
         textField.addEventHandler(KEY_PRESSED, e -> {
-            int index = listView.getSelectionModel().getSelectedIndex();
-            if (e.getCode() == KeyCode.DOWN && index < listView.getItems().size() - 1) {
+            int index = listView.getSelectionModel()
+                    .getSelectedIndex();
+            if (e.getCode() == KeyCode.DOWN && index
+                    < listView.getItems().size() - 1) {
                 listView.getSelectionModel().select(++index);
                 listView.scrollTo(index);
                 e.consume();
@@ -76,23 +88,33 @@ public record StopField(TextField textField,
                 listView.getSelectionModel().select(--index);
                 listView.scrollTo(index);
                 e.consume();
-            } else if (e.getCode() == KeyCode.ENTER && !listView.getSelectionModel().getSelectedItem().isEmpty()) {
-                stopProperty.set(listView.getSelectionModel().getSelectedItem());
-                textField.setText(listView.getSelectionModel().getSelectedItem());
+            } else if (e.getCode() == KeyCode.ENTER &&
+                    !listView.getSelectionModel().
+                            getSelectedItem().isEmpty()) {
+                stopProperty.set(listView.getSelectionModel()
+                        .getSelectedItem());
+                textField.setText(listView.getSelectionModel()
+                        .getSelectedItem());
                 popup.hide();
                 e.consume();
             }
         });
+
         textField.focusedProperty().subscribe(focused -> {
             if (focused) {
-                String selected = listView.getSelectionModel().getSelectedItem();
+                String selected = listView.getSelectionModel()
+                        .getSelectedItem();
 
-                results.setAll(stopIndex.stopsMatching(stopProperty.get(), 30));
+                results.setAll(stopIndex.stopsMatching
+                        (stopProperty.get(), searchResults));
 
-                popup.setAnchorX(textField.localToScreen(textField.getBoundsInLocal()).getMinX());
-                popup.setAnchorY(textField.localToScreen(textField.getBoundsInLocal()).getMaxY());
-                popup.show(textField, popup.getAnchorX(), popup.getAnchorY());
-
+                popup.setAnchorX(textField.localToScreen
+                        (textField.getBoundsInLocal()).getMinX());
+                popup.setAnchorY(textField.localToScreen
+                        (textField.getBoundsInLocal()).getMaxY());
+                popup.show(textField,
+                        popup.getAnchorX(),
+                        popup.getAnchorY());
                 if (selected != null) {
                     textField.setText(selected);
                     stopProperty.set(selected);
@@ -103,10 +125,15 @@ public record StopField(TextField textField,
                 if (!results.isEmpty()) {
                     listView.getSelectionModel().select(0);
                 } else {
-                    listView.getItems().addAll(stopIndex.stopsMatching(" ", 30));
-                    popup.setAnchorX(textField.localToScreen(textField.getBoundsInLocal()).getMinX());
-                    popup.setAnchorY(textField.localToScreen(textField.getBoundsInLocal()).getMaxY());
-                    popup.show(textField, popup.getAnchorX(), popup.getAnchorY());
+                    listView.getItems().addAll(stopIndex
+                            .stopsMatching(" ", searchResults));
+                    popup.setAnchorX(textField.localToScreen(
+                            textField.getBoundsInLocal()).getMinX());
+                    popup.setAnchorY(textField.localToScreen(
+                            textField.getBoundsInLocal()).getMaxY());
+                    popup.show(textField,
+                            popup.getAnchorX(),
+                            popup.getAnchorY());
 
                 }
             } else {

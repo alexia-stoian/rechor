@@ -38,6 +38,10 @@ import java.util.Map;
 public final class Main extends Application {
     private ObjectBinding<List<Journey>> journeysO;
 
+    private static final int minWidth = 800;
+    private static final int minHeight = 600;
+
+
     /**
      * Entry point for the application.
      *
@@ -90,7 +94,8 @@ public final class Main extends Application {
 
         StopIndex stopIndex = new StopIndex(stationNames, map);
 
-        ObjectProperty<Journey> selectedJourney = new SimpleObjectProperty<>();
+        ObjectProperty<Journey> selectedJourney =
+                new SimpleObjectProperty<>();
         QueryUI queryUI = QueryUI.create(stopIndex);
 
         journeysO = Bindings.createObjectBinding(
@@ -100,8 +105,10 @@ public final class Main extends Application {
                     if (from.getValue() == null || to.getValue() == null) {
                         return List.of();
                     }
-                    int dep = stationId(timeTable.stations(), from.getValue());
-                    int arr = stationId(timeTable.stations(), to.getValue());
+                    int dep = stationId(timeTable.stations(),
+                            from.getValue());
+                    int arr = stationId(timeTable.stations(),
+                            to.getValue());
                     if (arr < 0 || dep < 0) return List.of();
 
                     Router router = new Router(timeTable);
@@ -111,7 +118,6 @@ public final class Main extends Application {
                             arr);
 
                     return JourneyExtractor.journeys(profile, dep);
-
                 },
 
                 queryUI.depStopO(),
@@ -119,7 +125,8 @@ public final class Main extends Application {
                 queryUI.dateO(),
                 queryUI.timeO()
         );
-        ObjectBinding<SummaryUI> summaryUI = Bindings.createObjectBinding(() -> {
+        ObjectBinding<SummaryUI> summaryUI =
+                Bindings.createObjectBinding(() -> {
                     ObservableValue<LocalTime> time= queryUI.timeO();
                     return SummaryUI.create(journeysO, time);
                 },
@@ -130,7 +137,8 @@ public final class Main extends Application {
         );
 
 
-        selectedJourney.bind(summaryUI.getValue().selectedJourneyO());
+        selectedJourney.bind(summaryUI.getValue()
+                .selectedJourneyO());
         DetailUI detailUI = DetailUI.create(selectedJourney);
         SplitPane splitPane = new SplitPane(
                 summaryUI.getValue().rootNode(),
@@ -142,10 +150,12 @@ public final class Main extends Application {
         Scene scene = new Scene(root);
         primaryStage.setScene(scene);
         primaryStage.setTitle("ReCHor");
-        primaryStage.setMinWidth(800);
-        primaryStage.setMinHeight(600);
+        primaryStage.setMinWidth(minWidth);
+        primaryStage.setMinHeight(minHeight);
         primaryStage.show();
-        Platform.runLater(() -> scene.lookup("#depStop").requestFocus());
+        Platform.runLater(() -> scene
+                .lookup("#depStop")
+                .requestFocus());
 
     }
 }

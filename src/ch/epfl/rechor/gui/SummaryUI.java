@@ -33,6 +33,12 @@ import java.util.List;
  */
 public record SummaryUI(Node rootNode,
                         ObservableValue<Journey> selectedJourneyO) {
+    private static final int size = 20;
+    private static final int marginUnits = 5;
+    private static final int marginRadius = 3;
+    private static final double value = 2.0;
+
+
     /**
      * Creates a new SummaryUI instance bound to observable lists of
      * journeys and selected time. Automatically synchronizes the
@@ -42,7 +48,8 @@ public record SummaryUI(Node rootNode,
      * @param timeJourney the time used to determine which journey to select
      * @return an instance of SummaryUI
      */
-    public static SummaryUI create(ObservableValue<List<Journey>> listObservableJourney,
+    public static SummaryUI create(ObservableValue<List<Journey>>
+                                           listObservableJourney,
                                    ObservableValue<LocalTime> timeJourney) {
 
         List<Journey> journeys = listObservableJourney.getValue();
@@ -59,7 +66,8 @@ public record SummaryUI(Node rootNode,
                 if (newTime != null) {
                     for (Journey journey : listObservableJourney.getValue()) {
                         if (newTime.isBefore(journey.depTime().toLocalTime())) {
-                            index = listObservableJourney.getValue().indexOf(journey);
+                            index = listObservableJourney.getValue()
+                                    .indexOf(journey);
                             break;
                         }
                     }
@@ -102,7 +110,8 @@ public record SummaryUI(Node rootNode,
     }
 
     /**
-     * Custom ListCell to graphically represent each journey in the list view.
+     * Custom ListCell to graphically represent each
+     * journey in the list view.
      */
     private static class MyListCell extends ListCell<Journey> {
         private final Text left;
@@ -144,29 +153,28 @@ public record SummaryUI(Node rootNode,
                     dep.getStyleClass().add("dep-arr");
                     arr.getStyleClass().add("dep-arr");
                     center.setPrefSize(0, 0);
-                    dep.setRadius(3);
-                    arr.setRadius(3);
+                    dep.setRadius(marginRadius);
+                    arr.setRadius(marginRadius);
 
-                    arr.setCenterX(getWidth() - 5);
-                    dep.setCenterX(5);
+                    arr.setCenterX(getWidth() - marginUnits);
+                    dep.setCenterX(marginUnits);
 
-                    dep.setCenterY(center.getHeight() / 2.0);
-                    arr.setCenterY(center.getHeight() / 2.0);
+                    dep.setCenterY(center.getHeight() / value);
+                    arr.setCenterY(center.getHeight() / value);
 
                     line.setStartX(dep.getCenterX());
                     line.setEndX(arr.getCenterX());
 
-                    line.setStartY(getHeight() / 2);
-                    line.setEndY(getHeight() / 2);
+                    line.setStartY(getHeight() / value);
+                    line.setEndY(getHeight() / value);
 
-                    center.getChildren().add(dep);
-                    center.getChildren().add(arr);
-                    center.getChildren().add(line);
+                    center.getChildren().addAll(dep, arr, line);
                     for (Circle node : transferCircle) {
                         Object position = node.getUserData();
                         if (position instanceof Double) {
                             double p = (double) position;
-                            double centerX = p * (arr.getCenterX() - dep.getCenterX());
+                            double centerX = p * (arr.getCenterX()
+                                    - dep.getCenterX());
                             (node).setCenterX(centerX);
                             (node).setCenterY(dep.getCenterY());
                             center.getChildren().add(node);
@@ -193,9 +201,10 @@ public record SummaryUI(Node rootNode,
          * Updates the graphical content of the cell based on the journey data.
          *
          * @param journey The new item for the cell.
-         * @param empty whether this cell represents data from the list. If it
-         *        is empty, then it does not represent any domain data,
-         *        but is a cell being used to render an "empty" row.
+         * @param empty whether this cell represents data from the list.
+         *              If it is empty, then it does not represent any
+         *              domain data, but is a cell being used to render
+         *              an "empty" row.
          */
         @Override
         protected void updateItem(Journey journey, boolean empty) {
@@ -209,7 +218,8 @@ public record SummaryUI(Node rootNode,
                 int index = 0;
                 left.setText(FormatterFr.formatTime(journey.depTime()));
                 while (index < journey.legs().size()) {
-                    if (journey.legs().get(index) instanceof Journey.Leg.Transport) break;
+                    if (journey.legs().get(index) instanceof Journey.Leg.Transport)
+                        break;
                     index++;
                 }
                 duration.setText(FormatterFr.formatDuration(journey.duration()));
@@ -218,7 +228,7 @@ public record SummaryUI(Node rootNode,
                 transferCircle.clear();
                 for (Journey.Leg leg : journey.legs()) {
                     if (leg instanceof Journey.Leg.Transport) {
-                        Circle transfer = new Circle(3);
+                        Circle transfer = new Circle(marginRadius);
                         transfer.getStyleClass().add("transfer");
                         double position = (double) (Duration.between(
                                 journey.depTime(),
@@ -230,9 +240,11 @@ public record SummaryUI(Node rootNode,
                 }
                 transferCircle.removeLast();
 
-                vehicle.setImage(VehicleIcons.iconFor(((Journey.Leg.Transport) journey.legs().get(index)).vehicle()));
-                vehicle.setFitHeight(20);
-                vehicle.setFitWidth(20);
+                vehicle.setImage(VehicleIcons.iconFor
+                        (((Journey.Leg.Transport) journey.legs()
+                                .get(index)).vehicle()));
+                vehicle.setFitHeight(size);
+                vehicle.setFitWidth(size);
                 vehicle.setPreserveRatio(true);
                 right.setText(FormatterFr.formatTime(journey.arrTime()));
             }

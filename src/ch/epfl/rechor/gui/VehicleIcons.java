@@ -15,7 +15,8 @@ import java.util.Map;
  */
 
 public class VehicleIcons {
-    private static final Map<Vehicle, Image> vehicleIcons = new EnumMap<>(Vehicle.class);
+    private static final Map<Vehicle, Image> vehicleIcons
+            = new EnumMap<>(Vehicle.class);
 
     /**
      * Private constructor for non instantiable
@@ -24,12 +25,15 @@ public class VehicleIcons {
     }
 
     /**
-     * Returns the same JavaFX image instance of the vehicle parameter
+     * Returns the same JavaFX image instance of the
+     * vehicle parameter
      *
      * @param vehicle the given vehicle
-     * @return the corresponding JavaFX image of the given vehicle
+     * @return the corresponding JavaFX image of the
+     * given vehicle
      */
     public static Image iconFor(Vehicle vehicle) {
-        return vehicleIcons.computeIfAbsent(vehicle, k -> new Image(vehicle.name() + ".png"));
+        return vehicleIcons.computeIfAbsent(vehicle,
+                k -> new Image(vehicle.name() + ".png"));
     }
 }

@@ -34,7 +34,8 @@ public final class JourneyGeoJsonConverter {
 
         for (Journey.Leg leg : journey.legs()) {
             allStops.add(leg.depStop());
-            for (Journey.Leg.IntermediateStop interStop : leg.intermediateStops()){
+            for (Journey.Leg.IntermediateStop interStop
+                    : leg.intermediateStops()){
                 allStops.add(interStop.stop());
             }
             allStops.add(leg.arrStop());
@@ -45,8 +46,10 @@ public final class JourneyGeoJsonConverter {
         List<Json> allCoord = getCoord(allStops);
 
         Map<Json.JString, Json> map = new HashMap<>();
-        map.put(new Json.JString("type"), new Json.JString("LineString"));
-        map.put(new Json.JString("coordinates"), new Json.JArray(allCoord));
+        map.put(new Json.JString("type"),
+                new Json.JString("LineString"));
+        map.put(new Json.JString("coordinates"),
+                new Json.JArray(allCoord));
         Json.JObject jSonMap = new Json.JObject(map);
 
         return jSonMap.toString();
@@ -65,8 +68,10 @@ public final class JourneyGeoJsonConverter {
         for (Stop stop : allStops) {
             System.out.println(stop.name());
             double power = Math.pow(10, 5);
-            double longitude = Math.round(stop.longitude() * power) / power;
-            double latitude = Math.round(stop.latitude() * power) / power;
+            double longitude = Math.round(stop.longitude() * power)
+                    / power;
+            double latitude = Math.round(stop.latitude() * power)
+                    / power;
             allCoord.add(new Json.JArray(List.of(
                     new Json.JNumber(longitude),
                     new Json.JNumber(latitude))));

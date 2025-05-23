@@ -9,8 +9,9 @@ import java.time.LocalDate;
 import java.util.Arrays;
 
 /**
- * Represents the profile of all the optimal journeys to get from any station
- * in the network to a given arrival station on a given day
+ * Represents the profile of all the optimal journeys to
+ * get from any station in the network to a given arrival
+ * station on a given day
  *
  * @param timeTable the given timetable
  * @author Alexia Teodora Stoian (400482)
@@ -37,7 +38,8 @@ public record Router(TimeTable timeTable) {
         int end = PackedRange.endExclusive(packedInterval);
         Connections connections = timeTable.connectionsFor(date);
 
-        Profile.Builder profile = new Profile.Builder(timeTable, date, destinationId);
+        Profile.Builder profile = new Profile.Builder(timeTable,
+                date, destinationId);
         for (int i = start; i < end; i++) {
             int stationId = timeTable.transfers().depStationId(i);
             minutesForStations[stationId] = timeTable.transfers()
@@ -77,7 +79,8 @@ public record Router(TimeTable timeTable) {
             stationFrontier.forEach((long tuple) -> {
                 int depMinsTuple = PackedCriteria.depMins(tuple);
                 if (depMinsTuple >= arrMinsConnection) {
-                    long newTuple = PackedCriteria.pack(PackedCriteria.arrMins(tuple),
+                    long newTuple = PackedCriteria.pack
+                            (PackedCriteria.arrMins(tuple),
                             PackedCriteria.changes(tuple) + 1, finalI1);
                     frontier.add(newTuple);
                 }
@@ -85,15 +88,14 @@ public record Router(TimeTable timeTable) {
 
             if (frontier.isEmpty()) continue;
 
-            int depStatId = timeTable.stationId(connections.depStopId(l));
-            ParetoFront.Builder depStatFront = profile.forStation(depStatId);
-
             // Update trip frontier
             profile.forTrip(thisTripId).addAll(frontier);
 
             // Update station frontiers
-
-            if (allAreDominated(frontier, profile.forStation(timeTable.stationId(connections.depStopId(l))),connections.depMins(l))) continue;
+            if (allAreDominated(frontier, profile.forStation
+                    (timeTable.stationId(connections.depStopId(l))),
+                    connections.depMins(l)))
+                continue;
             int packedRange = timeTable.transfers().arrivingAt(
                     timeTable.stationId(connections.depStopId(l)));
 
@@ -114,9 +116,8 @@ public record Router(TimeTable timeTable) {
                     int noIntStops = connections.tripPos(PackedCriteria.payload(tuple))
                             - connections.tripPos(finalI2);
                     newTuple = PackedCriteria.withDepMins(
-                            PackedCriteria.withPayload(tuple, Bits32_24_8.pack(finalI2, noIntStops)),
-                            d
-                    );;
+                            PackedCriteria.withPayload(tuple,
+                                    Bits32_24_8.pack(finalI2, noIntStops)), d);
                     depFrontier.add(newTuple);
                 });
                 profile.forStation(fromStationId).addAll(depFrontier);
@@ -126,16 +127,19 @@ public record Router(TimeTable timeTable) {
     }
 
     /**
-     * Checks if all the elements in the given ParetoFront `f` are dominated by at least
-     * one element in another ParetoFront `p` when adjusted to a common departure time.
+     * Checks if all the elements in the given ParetoFront `f` are
+     * dominated by at least one element in another ParetoFront `p`
+     * when adjusted to a common departure time.
      *
      * @param f the ParetoFront whose elements we want to check for domination
      * @param p the ParetoFront used as the reference set for domination
      * @param dep he departure time used to normalize tuples from `f`
-     * @return true if every tuple in `f` is dominated (or equal) to at least one tuple
-     * in `p`, false otherwise
+     * @return true if every tuple in `f` is dominated (or equal) to
+     * at least one tuple in `p`, false otherwise
      */
-    private boolean allAreDominated(ParetoFront.Builder f, ParetoFront.Builder p, int dep) {
+    private boolean allAreDominated(ParetoFront.Builder f,
+                                    ParetoFront.Builder p,
+                                    int dep) {
         if (f == null || f.isEmpty()) return true;
         if (p == null || p.isEmpty()) return false;
 
@@ -144,7 +148,8 @@ public record Router(TimeTable timeTable) {
         f.forEach(c -> {
             final boolean[] dominated = {false};
             p.forEach(t -> {
-                if (PackedCriteria.dominatesOrIsEqual(t, PackedCriteria.withDepMins(c,dep))) {
+                if (PackedCriteria.dominatesOrIsEqual(t,
+                        PackedCriteria.withDepMins(c,dep))) {
                     dominated[0] = true;
                 }
             });
