@@ -14,6 +14,8 @@ public final class StopIndex {
     private static final Map<Character, String> ER = Map.of('a', "aáàâä", 'e', "eéèêë", 'i', "iíìîï", 'o', "oóòôö", 'u', "uúùûü", 'c', "cç");
     private final Map<String, String> allNames;
     private final Map<String, Integer> orginalOrder;
+    private final Map<String, String> realNameAlias;
+
     private boolean isCapitalised;
 
     /**
@@ -27,22 +29,28 @@ public final class StopIndex {
         // value= real name
         allNames = new HashMap<>();
         orginalOrder = new HashMap<>();
+        realNameAlias = new HashMap<>();
         for (int i = 0; i < stopNames.size(); i++) {
             orginalOrder.put(stopNames.get(i), i);
         }
         int index = stopNames.size();
         for (String e : stopNames) {
+            realNameAlias.put(e,e);
             allNames.put(e, e);
         }
         for (Map.Entry<String, String> e : altNames.entrySet()) {
-           // if(e.getKey().startsWith(e.getValue()))continue;
+          // if(e.getValue().contains(e.getKey()))continue;
 
-
+        realNameAlias.put(e.getValue(),e.getKey());
 //            if (e.getKey().length() <= e.getValue().length() &&
 //                    !e.getValue().startsWith(e.getKey())) {
                 allNames.put(e.getKey(), e.getValue());
                // if (!orginalOrder.containsKey(e.getKey()))
-//                    orginalOrder.put(e.getKey(), index++);
+            if(e.getValue().equals("Zürich Enge"))
+            {
+                System.out.println(e.getKey());
+            }
+                    orginalOrder.put(e.getKey(), index++);
 //            } else if (e.getKey().length() >= e.getValue().length()) {
 //
 //                allNames.put(e.getKey(), e.getValue());
@@ -92,17 +100,18 @@ public final class StopIndex {
             }
             if (keyContains) {
            //      if ((matches.containsKey(allNames.get(key)) && matches.get(allNames.get(key)) < totalScore))
-                if (!matches.containsKey(allNames.get(key))||matches.get(allNames.get(key))<totalScore) {
-                    matches.put(allNames.get(key), totalScore);
+                if (!matches.containsKey(allNames.get(key))||-matches.get(allNames.get(key))<totalScore) {
+                    matches.put(key,-totalScore);
                }
             }
         }
         return matches.entrySet().stream()
                 .sorted(
-                        Comparator.comparingInt((Map.Entry<String, Integer> e) -> e.getValue()).reversed().thenComparing(e -> orginalOrder.get(e.getKey())))
+                        Comparator.comparingInt((Map.Entry<String, Integer> e) -> e.getValue())
+                .thenComparing(e -> orginalOrder.get(e.getKey())))
                 //  .sorted(Comparator.comparing(Map.Entry<String, Integer>::getValue, Comparator::))
                 //.thenComparing(e -> e.getKey().toLowerCase(Locale.ROOT)))
-                .map(Map.Entry::getKey)
+                .map(e-> allNames.get(e.getKey()))
                 .distinct()
                 .limit(maximum)
                 .toList();
@@ -117,9 +126,9 @@ public final class StopIndex {
      * accent-insensitive and case-insensitive matching.
      */
     private Pattern patternMatching(String string) {
-        int flags = isCapitalised ? 0 : Pattern.UNICODE_CASE | Pattern.CASE_INSENSITIVE;
         isCapitalised = !(string.equals(string.toLowerCase()));
-        if (allNames.containsKey(string)) string = allNames.get(string);
+        int flags = isCapitalised ? 0 : (Pattern.CASE_INSENSITIVE|Pattern.UNICODE_CASE) ;
+       // if (allNames.containsKey(string)) string = allNames.get(string);
 
         StringBuilder r = new StringBuilder();
 
