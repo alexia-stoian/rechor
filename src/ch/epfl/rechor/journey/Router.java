@@ -52,7 +52,7 @@ public record Router(TimeTable timeTable) {
             int thisTripId = connections.tripId(l);
             int arrStopId = connections.arrStopId(l);
             int arrStationId = timeTable.stationId(arrStopId);
-
+            int depStationId =timeTable.stationId(connections.depStopId(l));
             // Option 1: Walk from arrival station to destination
             if (minutesForStations[arrStationId] != -1) {
                 long tuple = PackedCriteria.pack(connections.arrMins(l)
@@ -91,13 +91,10 @@ public record Router(TimeTable timeTable) {
             // Update trip frontier
             profile.forTrip(thisTripId).addAll(frontier);
 
-            // Update station frontiers
-            if (allAreDominated(frontier, profile.forStation
-                            (timeTable.stationId(connections.depStopId(l))),
-                    connections.depMins(l)))
+            if(profile.forStation(depStationId)!=null&&profile.forStation(depStationId).fullyDominates(frontier,connections.depMins(l)))
                 continue;
-            int packedRange = timeTable.transfers().arrivingAt(
-                    timeTable.stationId(connections.depStopId(l)));
+            // Update station frontiers
+            int packedRange = timeTable.transfers().arrivingAt(depStationId);
 
             int startRange = PackedRange.startInclusive(packedRange);
             int endRange = PackedRange.endExclusive(packedRange);
@@ -125,38 +122,4 @@ public record Router(TimeTable timeTable) {
         }
         return profile.build();
     }
-
-    /**
-     * Checks if all the elements in the given ParetoFront `f` are
-     * dominated by at least one element in another ParetoFront `p`
-     * when adjusted to a common departure time.
-     *
-     * @param f         the ParetoFront whose elements we want to check for domination
-     * @param p         the ParetoFront used as the reference set for domination
-     * @param departure he departure time used to normalize tuples from `f`
-     * @return true if every tuple in `f` is dominated (or equal) to
-     * at least one tuple in `p`, false otherwise
-     */
-    private boolean allAreDominated(ParetoFront.Builder f, ParetoFront.Builder p, int departure) {
-        if (f == null || f.isEmpty()) return true;
-        if (p == null || p.isEmpty()) return false;
-        final boolean[] allDominated = {false};
-        f.forEach(criteria -> {
-            final boolean[] dominated = {false};
-            if (!allDominated[0]) {
-                p.forEach(tuple -> {
-                    if (!dominated[0] && PackedCriteria.dominatesOrIsEqual(tuple, PackedCriteria.withDepMins(criteria, departure))) {
-                        dominated[0] = true;
-                    }
-                });
-                if (dominated[0]) {
-                    allDominated[0] = true;
-                }
-            }
-
-        });
-        return allDominated[0];
-
-    }
-
 }
