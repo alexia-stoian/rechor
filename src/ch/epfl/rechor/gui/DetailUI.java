@@ -114,7 +114,7 @@ public record DetailUI(Node rootNode) {
                 gridPane.add(new Text(leg.depStop().name()),
                         2, rowIndex);
 
-                if (!leg.depStop().platformName().isEmpty()) {
+                if (leg.depStop().platformName()!=null&&!leg.depStop().platformName().isEmpty()) {
                     Text voie = new Text(new StringBuilder()
                             .append("voie ")
                             .append(leg.depStop().platformName())
@@ -186,7 +186,7 @@ public record DetailUI(Node rootNode) {
                         2, rowIndex);
 
                 gridPane.add(circleDeparture, circleArrival);
-                if (leg.arrStop().platformName() != null) {
+                if (leg.arrStop().platformName() != null&& !leg.arrStop().platformName().isEmpty()) {
                     gridPane.add(new Text(new StringBuilder()
                                     .append("voie ")
                                     .append(leg.arrStop().platformName())
